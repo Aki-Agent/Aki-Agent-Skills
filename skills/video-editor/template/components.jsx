@@ -106,11 +106,19 @@ const LowerThird = ({title, subtitle, position="bottom-left", color, theme, dura
   </div></Place>;
 };
 
-const Alert = ({variant="info", title, text, icon, position="top-center", theme, duration}) => {
+// Solid privacy plate. backdrop-filter looks blurred in Studio, but Remotion drops it when it
+// captures frames from @remotion/media, so a translucent tint left the text readable in the MP4.
+// x, y, w, h are percent of the frame. No fade, so nothing leaks on the first or last frame.
+const BlurBox = ({x=0, y=0, w=10, h=5}) => {
+  const u=useUnit();
+  return <div style={{position:"absolute", left:`${x}%`, top:`${y}%`, width:`${w}%`, height:`${h}%`, background:"rgb(20,24,36)", borderRadius:u*0.8}}/>;
+};
+
+const Alert = ({variant="info", title, text, icon, position="top-center", opaque=false, theme, duration}) => {
   const {frame, fps, enter, exit}=useLife(duration); const u=useUnit();
   const v=variants[variant] ?? variants.info;
   const shake=variant==="error"||variant==="warning" ? Math.sin(frame*1.3)*u*0.7*interpolate(frame,[fps*0.4,fps*1],[1,0],clamp)*(frame>fps*0.4?1:0) : 0;
-  return <Place position={position}><div style={{display:"flex", alignItems:"center", gap:u*2.4, width:"88%", boxSizing:"border-box", background:"rgba(10,15,30,.92)", borderLeft:`${u*1}px solid ${v.color}`, borderRadius:u*2, padding:`${u*2.4}px ${u*3}px`, boxShadow:"0 10px 30px rgba(0,0,0,.45)", fontFamily:theme.font, color:OVERLAY_TEXT, opacity:exit, transform:`translate(${shake}px, ${(1-enter)*-u*18}px)`}}>
+  return <Place position={position}><div style={{display:"flex", alignItems:"center", gap:u*2.4, width:"88%", boxSizing:"border-box", background:opaque?"rgb(10,15,30)":"rgba(10,15,30,.92)", borderLeft:`${u*1}px solid ${v.color}`, borderRadius:u*2, padding:`${u*2.4}px ${u*3}px`, boxShadow:"0 10px 30px rgba(0,0,0,.45)", fontFamily:theme.font, color:OVERLAY_TEXT, opacity:exit, transform:`translate(${shake}px, ${(1-enter)*-u*18}px)`}}>
     <div style={{background:v.color, borderRadius:"50%", padding:u*1.4}}><Icon name={icon??v.icon} size={u*6} color="#fff" stroke={2.6}/></div>
     <div style={{textAlign:"left"}}>
       {title && <div style={{fontWeight:800, fontSize:u*4.4}}>{title}</div>}
@@ -212,7 +220,7 @@ const ImageCard = ({src, title, subtitle, credit, shape="rounded", fit="cover", 
   </div></Place>;
 };
 
-export const OVERLAYS = {callout:Callout, lowerThird:LowerThird, alert:Alert, notification:Notification, icon:IconPop, badge:Badge, counter:Counter, cta:Cta, sidePanel:SidePanel, ticker:Ticker, image:ImageCard};
+export const OVERLAYS = {callout:Callout, lowerThird:LowerThird, alert:Alert, notification:Notification, icon:IconPop, badge:Badge, counter:Counter, cta:Cta, sidePanel:SidePanel, ticker:Ticker, image:ImageCard, blur:BlurBox};
 
 // ---------- Full-screen screens (replace the picture; speech audio continues) ----------
 // Shared theme styling: panels (list rows, compare panels), headings and shadows.

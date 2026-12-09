@@ -121,6 +121,26 @@ test("validate-edit reports a negative item duration as an error", () => {
   assert.ok(result.errors.some((e) => /screens\[0\].*unknown type/.test(e)), result.errors.join("\n"));
 });
 
+test("validate-edit accepts blur boxes without readability, budget or overlap warnings and rejects boxes outside the frame", () => {
+  const project = path.join(tmp, "project-blur"), src = path.join(project, "src");
+  fs.mkdirSync(src, {recursive: true});
+  fs.mkdirSync(path.join(project, "public"));
+  makeAudio(path.join(project, "public", "source.wav"));
+  for (const f of ["timeline.mjs", "components.jsx"]) fs.copyFileSync(path.join(SKILL, "template", f), path.join(src, f));
+  fs.writeFileSync(path.join(src, "captions.js"), "export default " + JSON.stringify(captions) + ";\n");
+  const blur = (start, end, x, w) => ({start, end, type: "blur", x, y: 40, w, h: 4, sfx: false});
+  const write = (overlays) => fs.writeFileSync(path.join(src, "edit.js"), "export default " + JSON.stringify({source: "source.wav", width: 1280, height: 720, fps: 30,
+    clips: [{start: 0, end: 2}, {start: 3, end: 4.5}], zooms: [], overlays, screens: []}) + ";\n");
+  const validate = () => JSON.parse(spawnSync(process.execPath, [path.join(SKILL, "scripts", "validate-edit.cjs"), project], {encoding: "utf8"}).stdout);
+  write([blur(0.5, 1.2, 10, 30), blur(0.5, 1.2, 50, 20), blur(1.2, 1.5, 10, 30), {start: 0.5, end: 3.5, type: "alert", title: "t", text: "x", position: "center", opaque: true}]);
+  let result = validate();
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.warnings.filter((w) => /blur|budget|overlap/.test(w)), [], result.warnings.join("\n"));
+  write([blur(0.5, 1.5, 80, 30)]);
+  result = validate();
+  assert.ok(result.errors.some((e) => /overlays\[0\] \(blur\): x\/y\/w\/h must be percentages inside the frame/.test(e)), result.errors.join("\n"));
+});
+
 const transcriptOf = (words) => ({segments: [{words: words.map(([word, start, end]) => ({word: " " + word, start, end, probability: 0.9}))}]});
 
 test("detect-noises flags an unvoiced burst between words and lists a wordless clip", () => {

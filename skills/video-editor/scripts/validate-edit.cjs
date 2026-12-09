@@ -73,9 +73,14 @@ const positionOf = (item, kind) => item.position ?? (kind === "overlay" ? ({lowe
         if (frames <= 0) errors.push(`${label} has a duration of ${frames} frames (${round(r.start)}-${round(r.end)} s)`);
         if (r.start < 0 || r.end > total + 1 / plan.fps) errors.push(`${label} ${round(r.start)}-${round(r.end)} s is outside the edit (0-${round(total)} s)`);
         if (kind !== "zoom" && types[kind] && !types[kind].includes(item.type ?? (kind === "overlay" ? "callout" : "title"))) errors.push(`${label}: unknown type; available: ${types[kind].join(", ")}`);
-        if (kind === "overlay" && r.end - r.start < 2.5) warnings.push(`${label} lasts ${round(r.end - r.start)} s; give overlays at least 2.5 s to be read`);
+        // A blur box hides data: it is not read, so the 2.5 s rule does not apply; it must stay inside the frame.
+        if (kind === "overlay" && item.type === "blur") {
+          const {x = 0, y = 0, w = 10, h = 5} = item;
+          if (![x, y, w, h].every(Number.isFinite) || x < 0 || y < 0 || w <= 0 || h <= 0 || x + w > 100.01 || y + h > 100.01) errors.push(`${label}: x/y/w/h must be percentages inside the frame (got ${x}, ${y}, ${w}, ${h})`);
+        }
+        else if (kind === "overlay" && r.end - r.start < 2.5) warnings.push(`${label} lasts ${round(r.end - r.start)} s; give overlays at least 2.5 s to be read`);
         if (kind === "zoom" && !(item.scale > 1)) warnings.push(`${label} has scale ${item.scale}; a zoom needs scale > 1`);
-        return {...r, label, kind};
+        return {...r, label, kind, type: item.type};
       }).filter(Boolean);
     }
 
@@ -140,12 +145,15 @@ const positionOf = (item, kind) => item.position ?? (kind === "overlay" ? ({lowe
       windows.push(count);
       if (count > 2) warnings.push(`window ${w * 30}-${(w + 1) * 30} s has ${count} zooms (budget 2)`);
     }
-    if (resolved.overlays.length > 2) warnings.push(`${resolved.overlays.length} overlays (budget 1-2 per video); prefer screens`);
+    // Blur boxes are privacy masks, not highlights: they do not count against the overlay budget or collide.
+    const isBlur = (o) => o.type === "blur";
+    const highlights = resolved.overlays.filter((o) => !isBlur(o));
+    if (highlights.length > 2) warnings.push(`${highlights.length} overlays (budget 1-2 per video); prefer screens`);
 
     // Collisions: overlapping screens, overlapping overlays in the same position.
     const overlap = (a, b) => a.start < b.end && b.start < a.end;
     resolved.screens.forEach((a, i) => resolved.screens.slice(i + 1).forEach((b) => { if (overlap(a, b)) warnings.push(`${a.label} overlaps ${b.label}`); }));
-    resolved.overlays.forEach((a, i) => resolved.overlays.slice(i + 1).forEach((b) => {
+    highlights.forEach((a, i) => highlights.slice(i + 1).forEach((b) => {
       if (overlap(a, b) && positionOf(a, "overlay") === positionOf(b, "overlay")) warnings.push(`${a.label} and ${b.label} overlap at ${positionOf(a, "overlay")}`);
     }));
 

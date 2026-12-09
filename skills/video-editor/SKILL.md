@@ -1,6 +1,6 @@
 ---
 name: video-editor
-description: Edit local videos with Remotion Studio in the agent harness you are working in: transcribe, cut silences and stumbles, and add captions, zooms, full-screen cards and overlays while the user reviews a headed preview. Use when the user asks to edit, cut, caption or decorate a local video file.
+description: Edit local videos with Remotion Studio in the agent harness you are working in: transcribe, cut silences and stumbles, and add captions, zooms, full-screen cards, overlays and opaque privacy masks over on-screen secrets while the user reviews a headed preview. Use when the user asks to edit, cut, caption or decorate a local video file, or to hide a key, token or URL visible in the picture.
 ---
 
 # Video editing with Remotion
@@ -30,7 +30,7 @@ First run, in order:
 3. Ask the user, then download `small` with `transcribe.py --allow-download` (a few hundred MB); `medium` only the first time a re-check needs it.
 4. `create-project.cjs` installs the pinned Remotion packages once; later projects reuse them.
 5. The first still or render downloads Chrome Headless Shell (on certificate errors see "7. Render and verify").
-6. `node --test skills/video-editor/tests/video-editor.test.cjs` (14 tests, Node and FFmpeg only; 16.1 s here).
+6. `node --test skills/video-editor/tests/video-editor.test.cjs` (16 tests, Node and FFmpeg only; 50.9 s on this run, while a render was also using the CPU. An earlier 14-test run was 16.1 s).
 
 Network is needed only for these installs, the models, sound effects and images. Here Node's `fetch` failed every HTTPS request with `UNABLE_TO_VERIFY_LEAF_SIGNATURE` while `curl.exe` (system certificate store) worked, so `scripts/net.cjs` falls back to curl. Never disable TLS verification.
 
@@ -58,7 +58,7 @@ Most of an edit's time used to go into the agent chaining steps by hand and writ
 
 ## Fixing what the user points out (surgical, no new pipeline)
 
-Every request after the preview is **locate → one dry run → one cut call → captions → reload**. Never re-run `auto-edit.cjs`, never write scan, map or fix scripts, and never guess times from `review.txt` alone. Measured on the 10-minute test video, four requests (a repeated start at 0:41, a throat clearing after a phrase, "como se… como se estaba", "pero es duro" said twice): about 10 `locate` calls of 8–11 s each with `medium`, one `cut.cjs --dry-run` and one `captions.cjs --dry-run` (215.7 → 212.8 s, every edge −55 to −76 dB).
+Every request after the preview is **locate → one dry run → one cut call → captions → reload**. Never re-run `auto-edit.cjs`, never write scan, map or fix scripts, and never guess times from `review.txt` alone. Hiding a key, token or URL is the exception: do not write a scanner, follow "Privacy masks" and run `blur-boxes.cjs`. Measured on the 10-minute test video, four requests (a repeated start at 0:41, a throat clearing after a phrase, "como se… como se estaba", "pero es duro" said twice): about 10 `locate` calls of 8–11 s each with `medium`, one `cut.cjs --dry-run` and one `captions.cjs --dry-run` (215.7 → 212.8 s, every edge −55 to −76 dB).
 
 1. **Locate each request** with what the user gave (Studio time or words):
 
@@ -122,7 +122,7 @@ A project keeps the copy of `src/components.jsx` it was created with. After a te
 | — Stills before approval | `npx.cmd remotion still --scale=0.25` | about 11 s per frame from the 4K original |
 | 7. Render after approval | `node scripts/export.cjs` (see "Render and verify") | 61 frames at `--scale=0.25`: 21.6 s from the 720 px proxy, 56.8 s from the original; a 10-minute source at 1080p 30 fps: about 3 min + 845 s |
 
-Requirements and first install: see "First run: requirements and install". Tests: `node --test skills/video-editor/tests/video-editor.test.cjs` (14 tests, synthetic audio; 16.1 s here). Every still or render copies `public/` into the bundle (475.7 MB on the sample), so keep unused media out of `public/`.
+Requirements and first install: see "First run: requirements and install". Tests: `node --test skills/video-editor/tests/video-editor.test.cjs` (16 tests, synthetic audio; 50.9 s on this run, while a render was also using the CPU. An earlier 14-test run was 16.1 s). Every still or render copies `public/` into the bundle (475.7 MB on the sample), so keep unused media out of `public/`.
 
 ## Always show the result in Remotion Studio
 
@@ -245,7 +245,7 @@ Why: each clip is its own player, so at every join Studio has to seek inside the
 
 Rules that follow:
 
-- `scripts/preview-audio.cjs` builds the full mix. `create-project.cjs` and `auto-edit.cjs` run it when creating the edit; `cut.cjs` runs it after cuts and undo; `music.cjs` runs it after adding or removing music. After manual edits to clips, music, effects, screens, overlays, zooms, anchors or captions, the agent must run it again before presenting or resuming Studio.
+- `scripts/preview-audio.cjs` builds the full mix. `create-project.cjs` and `auto-edit.cjs` run it when creating the edit; `cut.cjs` runs it after cuts and undo; `music.cjs` runs it after adding or removing music. After manual edits to clips, music, effects, screens, overlays, zooms, anchors or captions, the agent must run it again before presenting or resuming Studio. Exception: adding or moving a `blur` overlay does not change audio; skip the rebuild (see "Privacy masks").
 - The track must match the edit within half a frame; the script refuses to write it otherwise (measured: 161.683 s of audio for 9701 frames at 60 fps, 0.0003 s apart). On a real 71-clip, 215.267 s edit with music and one effect, rebuilding the full mix took 3.761 s and produced 215.267 s of audio.
 - Renders are unaffected: `previewAudio` is only mounted in Studio, so `export.cjs` keeps using each clip's own audio.
 - Do not test the preview audio by default; the fix above is already in place and this is not part of the normal workflow. Only when the user reports audio cuts in Studio, verify that the fix is actually applied: `previewAudio` present in `src/edit.js`, `public/preview-audio.wav` matching the edit, and the clips muted in `src/Video.jsx`. If any of the three is missing (a project created before this rule), rebuild as described above. Measuring is the last resort, not the first step: hook `AudioBufferSourceNode.prototype.start`, play 30 s from frame 0, and check that no two scheduled ranges leave a gap above 60 ms, on a cold play (a cache-bypassing reload glitches most).
@@ -455,7 +455,7 @@ before it. A 71-clip real-input edit with music and a 2 s outro rebuilt its 217.
 
 ## 6. Component library (`src/components.jsx`)
 
-Choose a component with `type`; the remaining fields are its props. Items without `type` use `callout` (overlay) or `title` (screen). An unknown `type`, icon or transition throws an error listing the valid names. Sizes scale with the shorter side of the video. Each item has a spring entrance and fades out during its last 0.3 s. Overlays are drawn above screens.
+Choose a component with `type`; the remaining fields are its props. Items without `type` use `callout` (overlay) or `title` (screen). An unknown `type`, icon or transition throws an error listing the valid names. Sizes scale with the shorter side of the video. Each item except `blur` has a spring entrance and fades out during its last 0.3 s. `blur` is opaque on every frame it covers. Overlays are drawn above screens, and later overlay items paint on top of earlier ones.
 
 Preview everything in the `Gallery` composition (`/Gallery`, project size) and `GalleryHorizontal` (`/GalleryHorizontal`, 1920×1080), 3 s per item, labelled with its `type`. Let the user pick styles there.
 
@@ -465,7 +465,7 @@ Preview everything in the `Gallery` composition (`/Gallery`, project size) and `
 |---|---|---|
 | `callout` | Short key-point box | `text`, `color`, `position` (`top-left`) |
 | `lowerThird` | Name/title bar that wipes in | `title`, `subtitle`, `color`, `position` (`bottom-left`) |
-| `alert` | Info/success/warning/error card; warning and error shake once | `variant` (`info`), `title`, `text`, `icon`, `position` (`top-center`) |
+| `alert` | Info/success/warning/error card; warning and error shake once | `variant` (`info`), `title`, `text`, `icon`, `position` (`top-center`), `opaque` (false; true = solid plate, use it to cover something on screen) |
 | `notification` | Phone-style push notification | `app` (`Messages`), `title`, `text`, `icon` (`bell`), `time` (`now`), `position` (`top-center`) |
 | `icon` | Large icon that pops and floats | `icon` (`star`), `label`, `color`, `size` (18), `position` (`center`) |
 | `badge` | Pulsing pill such as "NEW" | `text`, `icon`, `color` (red), `position` (`top-right`) |
@@ -474,6 +474,93 @@ Preview everything in the `Gallery` composition (`/Gallery`, project size) and `
 | `sidePanel` | Horizontal-first: panel next to the speaker, items revealed one by one | `title`, `items[]`, `icon` (`check`), `side` (`right`), `color` |
 | `ticker` | Horizontal-first: news bar with a looping scroll | `label` (`Live`), `text`, `color`, `speed` (1), `position` (`bottom` or `top`) |
 | `image` | Photo card next to the speaker (person, company logo, product) that pops in, with a name plate | `src` (file in `public/` or URL), `title`, `subtitle`, `credit`, `shape` (`rounded` or `circle`), `fit` (`cover` for photos, `contain` on white for logos), `size` (34 % of the short side), `color` (border), `position` (`top-right`) |
+| `blur` | Privacy mask: a fully opaque plate (`rgb(20,24,36)`) over a rectangle of the video (keys, tokens, URLs). No entrance, no fade, no default sound. Do not use `backdrop-filter`: Studio shows it, the MP4 render drops it and the text stays readable | `x`, `y`, `w`, `h` (percent of the frame) |
+
+### Privacy masks (`blur`)
+
+Use this when a key, token, password or URL is visible in the picture. Do not write a new OCR or box script. The two scripts below are the whole procedure. Do not put the secret, the video path, or a transcript line into this repository.
+
+`blur` is not a CSS blur. Remotion drops `backdrop-filter` when it captures frames from `@remotion/media`. Studio then looks blurred while the exported MP4 keeps a translucent tint and the secret stays readable. The component is a solid rectangle, `background: "rgb(20,24,36)"`, with no alpha, no `filter` and no fade, so the first and last frame cannot leak.
+
+```jsx
+const BlurBox = ({x=0, y=0, w=10, h=5}) => {
+  const u=useUnit();
+  return <div style={{position:"absolute", left:`${x}%`, top:`${y}%`, width:`${w}%`, height:`${h}%`, background:"rgb(20,24,36)", borderRadius:u*0.8}}/>;
+};
+```
+
+Register it as `blur:BlurBox` inside `OVERLAYS`. `create-project.cjs` copies `template/components.jsx`, so a new project already has it. An older project does not. If `src/components.jsx` has no `blur:BlurBox`, paste the block above and add that key. If an older `BlurBox` sets `backdropFilter`, `opacity` or `rgba(`, replace the whole component with the block above. Do not replace the rest of the file.
+
+An `alert` with `opaque: true` is a different tool: a message card with a solid `rgb(10,15,30)` plate. Its entrance still fades, so it does not hide a secret on every frame. Use it only when the user wants a message covering the picture.
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `--from` | required | source seconds, inclusive |
+| `--to` | required | source seconds, inclusive, greater than `--from` |
+| `--match` | required | JavaScript regex. Case-insensitive. Spaces are removed from each OCR line before the test |
+| `--step` | `0.5` | seconds between sampled frames. Use `0.25` when the text is on screen for less than a second |
+| `--pad` | `0.8` | extra percent on every side of the OCR box, clamped to the frame |
+| `--gap` | `2` | missed samples a track may skip (scroll or a blink) before it ends |
+| `--apply` | off | insert the items at the **start** of `overlays` and copy `src/edit.js` to `src/edit-history/edit-before-blur-<timestamp>.js` first |
+
+Text goes to stderr, one line per sampled frame. JSON goes to stdout. Exit `0` when `scan` finishes or when `check` finds nothing readable. Exit `2` when `check` still reads the match. Exit `1` on a bad invocation, a missing file or an OCR failure; stderr is the underlying error, unchanged.
+
+Work PNGs go to `<WORK_DIR>/blur/` (the folder next to `project/`, not inside the skill). Do not commit them.
+
+Windows only. Anywhere else the script throws `ocr-text.ps1 needs Windows (Windows.Media.Ocr); no OCR fallback is verified on this platform`. Do not install another OCR engine to get around that.
+
+1. **Confirm the component** in the project's `src/components.jsx`, as above. The validator reads that file's `OVERLAYS`. Without `blur` it reports an unknown type and nothing draws.
+2. **Turn the user's clock time into source seconds.** `blur` is anchored with `at: "source"`. A Studio time is not a source time.
+
+   ```powershell
+   node <SKILL_DIR>/scripts/locate.cjs "<WORK_DIR>/project" output:1:05
+   ```
+
+   Read the source time on that line (the column that is not the Studio clock). Do the same for the end of the range. Then subtract 2 s from the start and add 2 s to the end. If `locate` marks that instant `cut`, scan the source range of the kept clip instead. A source time that falls inside a removed part snaps to the nearest kept edge, and `check` reports `zero length` for a box that lands entirely in a cut: delete that item.
+3. **See how OCR spells the line** before choosing `--match`. OCR splits one value across words and drops characters. The regex must match a fragment that is actually in the JSON, not the string you expect.
+
+   ```powershell
+   ffmpeg -y -ss <SRC_S> -i "<WORK_DIR>/project/public/<SOURCE_FILE>" -frames:v 1 "<WORK_DIR>/blur/sample.png"
+   powershell -NoProfile -ExecutionPolicy Bypass -File <SKILL_DIR>/scripts/ocr-text.ps1 "<WORK_DIR>/blur/sample.png"
+   ```
+
+   `<SOURCE_FILE>` is `source` in `src/edit.js`. Each line is `{text, x, y, w, h}` in percent of the frame. Example patterns, not real secrets: `https?://`, `webhook`, `token`. Pass the regex only as a command argument. Do not write the secret into `edit.js` (a blur item has no text field).
+4. **Scan without `--apply`.**
+
+   ```powershell
+   node <SKILL_DIR>/scripts/blur-boxes.cjs scan "<WORK_DIR>/project" --from=<SRC_START> --to=<SRC_END> --match="<REGEX>" --step=0.5 --pad=0.8 --gap=2
+   ```
+
+   Stderr is one line per frame, for example `0.00 s: x 28.59-61.17 y 43.06-50.56`. Stdout is JSON: `items[]` entries are `{at, start, end, type, x, y, w, h, sfx}`. One item is one place the text stayed. When the same column scrolls away and comes back within `--gap`, the script adds another item covering the path between them. Empty `items` means the regex missed: open one PNG from `<WORK_DIR>/blur/<from>-<to>/` with `ocr-text.ps1` and loosen `--match`. Do not invent coordinates from a description such as "a bit below center".
+
+   Measured on a 2 s, 1280×720 synthetic clip (the word `HOOKDEMO` in Inter, no real secret): `scan --from=0 --to=1.5 --step=0.5` read 4 frames in 5.0 s, matched 4/4, and returned one item `{at:"source", start:0, end:2, x:27.79, y:42.26, w:34.18, h:9.1, sfx:false}`. Those coordinates belong to that clip only.
+5. **Apply the same command with `--apply`.** Items are inserted at the start of `overlays`, so every card written later stays sharp on top. Running `--apply` again on the same range duplicates the boxes; if the JSON is already in `edit.js`, edit that copy instead.
+
+   Hand-written item, only when you are moving a box the script already found or OCR never saw the text and the user still wants a plate. Percent of the frame, top-left origin:
+
+   ```js
+   {at: "source", start: 0, end: 2, type: "blur", x: 27.79, y: 42.26, w: 34.18, h: 9.1, sfx: false}
+   ```
+
+   That object is the synthetic measurement above. On a real video, use the numbers from your own scan.
+
+   `x >= 0`, `y >= 0`, `w > 0`, `h > 0`, `x + w <= 100`, `y + h <= 100`. Set `sfx: false`. A box may be shorter than 2.5 s. Any number of blur boxes may overlap each other and they do not count toward the 1–2 overlay budget.
+6. **Validate.**
+
+   ```powershell
+   node <SKILL_DIR>/scripts/validate-edit.cjs "<WORK_DIR>/project"
+   ```
+
+   A box outside the frame is an error: `x/y/w/h must be percentages inside the frame`.
+7. **Prove the secret is unreadable in a rendered still.** Studio is not the proof.
+
+   ```powershell
+   node <SKILL_DIR>/scripts/blur-boxes.cjs check "<WORK_DIR>/project" --match="<SAME_REGEX>"
+   ```
+
+   This renders the middle frame of every blur item (`remotion still`, `--scale=0.5`) into `<WORK_DIR>/blur/check/` and reads it with the same OCR. Exit `0`: hidden. Exit `2`: stderr prints `STILL READABLE` with the leftover line and its box. Widen that item (larger `w`/`h`, or a bigger `--pad` and a fresh scan of that window only) and run `check` again. Stop only when exit is `0`.
+8. **When the user says the plate looks transparent,** render one still on a frame inside the box and read the center pixel. It must be exactly `rgb(20, 24, 36)`. A pixel just outside the box must still be the picture. Any other center color means the project is still on the old component: replace `BlurBox` as in the block above. An MP4 exported before that fix stays transparent until the user asks for a new render.
+9. **Reload Studio.** Do not run `preview-audio.cjs`. Do not render unless the user asks.
 
 **Screens** (full frame; speech audio continues). `transition`: `fade` (default, 0.2 s), `slide` (from below), `wipe` (left to right), `zoom` (scales into place); motion transitions take 0.3 s and mirror on exit.
 
