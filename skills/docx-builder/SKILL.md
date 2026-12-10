@@ -1,6 +1,6 @@
 ---
 name: docx-builder
-description: Creates polished Word (.docx) documents locally from a Markdown draft, with preset visual themes, cover pages, page numbers, header text, a table of contents, tables, callouts and PNG figures. Use when a user asks for a Word document, report, proposal, manual or letter as a .docx file, including requests for a cover page, page numbering, an index/table of contents or a nicer-looking layout.
+description: Creates polished Word (.docx) documents locally from a Markdown draft, with preset visual themes, cover pages, page numbers, header text, a table of contents, tables, callouts and PNG figures, and exports the same draft to a print-ready PDF with the same cover, a table of contents with real page numbers and clickable bookmarks. Use when a user asks for a Word document, report, proposal, manual or letter as a .docx or .pdf file, including requests for a cover page, page numbering, an index/table of contents or a nicer-looking layout.
 ---
 
 # DOCX Builder
@@ -27,6 +27,14 @@ Write a Markdown draft, put the layout choices in a small block at the top, run 
    ```
 
    If the status is not `ok`, fix the draft and repeat steps 4 to 6. Then open `page-1.png` (the cover) and `contact-sheet.png` and look at them before delivering.
+7. If the user wants a PDF, or wants both formats, build it from the same draft (see [Export to PDF](#export-to-pdf)):
+
+   ```bash
+   python scripts/build_pdf.py --input docx-output/my-report.md --output docx-output/my-report.pdf
+   python scripts/verify_pdf.py --input docx-output/my-report.pdf --output docx-output/my-report-verify.json --cover
+   ```
+
+   `verify_pdf.py` exits with code 1 when it finds an error, so add `--cover` whenever the draft has a cover.
 
 A complete front matter looks like this:
 
@@ -197,6 +205,87 @@ First run: installs `playwright` with pip, downloads Chromium (about 330 MB) and
 
 `scripts/preview_docx.py` is an optional extra that converts the DOCX to PDF with LibreOffice (`soffice`) or Microsoft Word (Windows COM) for an exact office rendering. If neither is available it fails with `No converter found`; say that office rendering was not checked.
 
+## Export to PDF
+
+`scripts/build_pdf.py` renders the **same draft** to PDF with WeasyPrint. It reads the same front matter keys and the same body syntax as `build_docx.py`, imports the same `THEMES` and `COVERS`, and calls `cover_art.render_cover()` for the cover, so the DOCX and the PDF of one draft look like the same document. No browser, office suite or network access is involved.
+
+```bash
+python scripts/build_pdf.py --input docx-output/my-report.md --output docx-output/my-report.pdf
+```
+
+With figures, one `--image` per `Figure` line, in the same order as the DOCX build:
+
+```bash
+python scripts/build_pdf.py --input docx-output/my-report.md \
+  --image docx-output/example-flow.png --image docx-output/example-phases.png \
+  --output docx-output/my-report.pdf
+```
+
+Then verify it and read the JSON report:
+
+```bash
+python scripts/verify_pdf.py --input docx-output/my-report.pdf \
+  --output docx-output/my-report-verify.json --cover
+```
+
+### What the PDF gives you that the DOCX cannot
+
+| Feature | Detail |
+|---|---|
+| Cover | The same pre-designed artwork, rendered as a full-bleed page with no header, footer or page number. |
+| Table of contents | Real page numbers printed in the file: no "update fields" prompt, no placeholders in web viewers. |
+| Page numbers | `{page}` and `{total}` are computed at build time. With a cover, the body restarts at 1 and `{total}` counts body pages only, exactly like the DOCX. |
+| Bookmarks | One per `##` (level 1) and `###` (level 2), so the reader's sidebar works as a clickable index. |
+| Fonts | Poppins and DM Serif Display from `fonts/` are embedded, so the file looks the same on any machine. |
+| Metadata | Title, author, subject, keywords, language and generator are written into the PDF. |
+
+### Flags
+
+| Flag | Effect |
+|---|---|
+| `--input`, `--output` | Markdown draft and destination PDF. Required. |
+| `--image PNG` | One per `Figure` line, in order. Repeat the flag. |
+| `--theme`, `--cover`, `--toc`, `--page-numbers`, `--page-size`, `--logo` | Override the same front-matter key. |
+| `--keep-html` | Write the intermediate HTML next to the PDF, useful when something renders wrong. |
+
+Front-matter keys are shared with the DOCX build. Two differences: an unknown key is ignored here instead of rejected, and both `Figure 1.` and `Figura 1.` are accepted, so a draft written in Spanish keeps its own caption word.
+
+### Verify the PDF
+
+`scripts/verify_pdf.py` renders every page to pixels with pypdfium2 and measures them. It writes the JSON report to `--output` and exits with code 1 when an error is found.
+
+| Check | Level | Meaning | Fix |
+|---|---|---|---|
+| `blank_page` | error | A page has no ink at all. | Remove a doubled `[pagebreak]`, or an empty section. |
+| `toc_mismatch` | error | A printed page number differs from the page where that heading really starts. | Rebuild; if it persists, report it. |
+| `font_fallback` | error | None of the bundled fonts reached the PDF (the text fell back to a system font). | Check that `fonts/*.ttf` exist and that `FONT_CONFIG` is passed to `write_pdf()`. |
+| `font_missing` | warning | One bundled family is not used anywhere in the file. | Expected only if the draft has no headings or no body text. |
+| `margin_too_small` | warning | Text comes closer than `--margin-pt` (36 pt) to the left or right paper edge. | Shorten a table cell or use fewer columns. |
+| `cover_not_full_bleed` | warning | The cover ink does not reach the paper edge. | Report it; the cover renderer should never cause this. |
+| note | note | DejaVu Sans supplies glyphs Poppins does not cover (arrows, some math signs). | Nothing: it is reported as a note, not an issue. |
+
+Pass `--cover` when the draft has a cover. The cover is unnumbered and does not count, so body numbering is one lower than the absolute page index of the file; without the flag every table-of-contents entry looks off by one.
+
+### Measured
+
+A4, 13 pages (cover, index, 11 body pages), 22 table-of-contents entries, 5 PNG figures, 7 tables:
+
+| Task | Time |
+|---|---|
+| `build_pdf.py`, 13-page draft | 5.2-5.6 s (3 runs each) |
+| `verify_pdf.py`, same file | 1.2-1.5 s (3 runs each) |
+| `build_pdf.py` on `examples/pdf_export.md` (4 pages) | 3.1-3.8 s (3 runs each) |
+| `verify_pdf.py` on `examples/pdf_export.md` | 0.6 s (3 runs each) |
+
+The first run on a fresh machine installs `weasyprint` and `pypdf` (about 60 s) and needs pango/cairo present; later runs install nothing. Dependencies are checked by `scripts/_bootstrap.py`, which tries a plain pip install, then `--user`, then `--break-system-packages`, because `--user` fails inside a virtualenv and a PEP 668 Python refuses a plain install.
+
+### Limitations
+
+- The PDF is not editable: to change text, edit the draft and rebuild. The DOCX remains the editable version.
+- The cover text still cannot be edited in the output file; it is part of the rendered artwork.
+- No form fields, no annotations, no automatic cross-references beyond the table of contents.
+- WeasyPrint 70 ignores `counter-reset: page` on block elements and returns 0 for `target-counter()` inside flex containers. The cover is therefore rendered as its own single-page PDF and merged in front of the body with pypdf, and the index numbers come from a measuring pass, not from CSS. The output is still one file.
+
 ## Table of contents and page numbers: how they update
 
 - `{page}` and `{total}` are Word fields. Word and LibreOffice compute them when the document is displayed.
@@ -215,6 +304,12 @@ First run: installs `playwright` with pip, downloads Chromium (about 330 MB) and
 | `has no matching --image argument` | More `Figure` lines than `--image` flags | Add the missing `--image` or remove the marker. |
 | Text shows `**` or `#` literally | Unsupported syntax, for example `####` or `*` bullets | Use only the forms in [Body syntax](#body-syntax). |
 | Title appears twice | `# ` heading text differs from `title:` | Make them identical, or delete the `# ` line. |
+| `Input not found` (PDF) | Wrong `--input` path | Point it at the Markdown draft, not at the DOCX. |
+| `Figure 1 has no matching --image argument` (PDF) | A `Figure` line without an image | Add the `--image` in order, or delete the marker. |
+| `N --image argument(s) left over` (PDF) | More images than `Figure` lines | Add the missing `Figure n.` line or drop the flag. |
+| `A cover needs a title` (PDF) | `cover:` set without `title:` | Add `title: ...`. |
+| PDF text is generic sans-serif | The bundled fonts did not load | Keep `FONT_CONFIG` passed to both `CSS()` and `write_pdf()`. |
+| `toc_mismatch` for every entry | `verify_pdf.py` run without `--cover` on a document that has one | Add `--cover`. |
 
 ## Privacy requirements
 
@@ -231,4 +326,6 @@ First run: installs `playwright` with pip, downloads Chromium (about 330 MB) and
 - Usability tests with a smaller model (GPT-6-Luna) given only this file: (1) a Spanish proposal (corporate + sidebar, logo, TOC, `Página {page} de {total}`, A4, `es-AR`) built on the first attempt about 3 minutes after starting; (2) four different requests (support report, one-page English brief, user manual, academic report) each built on the first attempt in under a minute, with four different theme and cover choices that match [Choosing a combination](#choosing-a-combination).
 - Verified: all packages parse as XML; `inspect_docx.py` reports `ok` for the four test documents and flags `markdown_leak` and `blank_page` on a deliberately broken draft. Not verified in this repository: rendering in Microsoft Word or LibreOffice, because neither converter was usable on the test machine.
 - To add a theme, add one entry to `THEMES` in `build_docx.py` with the same keys. To add a cover, add a function to `DESIGNS` in `cover_art.py` that draws on the canvas and uses `fit()` for every text element.
+- `scripts/build_pdf.py` renders the body HTML twice with WeasyPrint: the first pass records the page of every heading anchor, the second prints those numbers in a fixed-width column so pagination does not shift. `target-counter()` is not used because it returns 0 inside flex containers in WeasyPrint 70, and `counter-reset: page` is ignored on block elements, so the cover is a separate single-page PDF merged with `pypdf`. `@font-face` is ignored unless the same `FontConfiguration` object is passed to every `CSS()` and to `write_pdf()`; without it the embedded Poppins is silently replaced by DejaVu.
+- `scripts/verify_pdf.py` measures instead of guessing: it rasterizes each page with pypdfium2 at 72 dpi and looks for pixels darker than 245. Page numbers are checked against the page where the heading text is actually found, and the header and footer bands are excluded from the margin check because they sit inside the margins by design.
 - The cover section references its own 1pt header and footer (`header2.xml`, `footer2.xml`). A cover built without them spilled onto a second page when opened in Word; the likely cause is the empty default header and footer, one text line high each, that Word adds to a section without references.
