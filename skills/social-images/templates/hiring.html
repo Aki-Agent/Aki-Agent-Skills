@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hiring</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Clean light card with outlined rings, live hiring chip, large role title, perk chips, location and contract with icons, apply button",
+  "best_for": "Job openings, internships, volunteer calls, team announcements, LinkedIn recruiting",
+  "fields": ["brand", "handle", "eyebrow", "title", "subtitle", "location", "employment", "cta"],
+  "lists": { "items": "2-6 perks or requirements, short strings (chips)" },
+  "images": { "logo": "optional" },
+  "accent": "*word* in title: primary color",
+  "colors": "primary is the button, rings and icons; secondary is the live dot and chip accent; tertiary tints the background, keep it light"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#2563eb;--secondary:#10b981;--tertiary:#e0ecff}
+/* DESIGN */
+#canvas{--bg:color-mix(in srgb,var(--tertiary) 45%,#fff);--ink:#0f172a;--muted:#475569;background:var(--bg);color:var(--ink);--pad:calc(var(--s)*7.4)}
+.f-story{--pad-y:calc(var(--s)*25)}
+.f-landscape{--pad:calc(var(--s)*6)}
+.ring{position:absolute;border-radius:50%;aspect-ratio:1;border:calc(var(--s)*.3) solid color-mix(in srgb,var(--primary) 16%,transparent)}
+.r1{width:calc(var(--s)*64);right:calc(var(--s)*-26);top:calc(var(--s)*-26)}
+.r2{width:calc(var(--s)*42);right:calc(var(--s)*-15);top:calc(var(--s)*-15)}
+.r3{width:calc(var(--s)*20);right:calc(var(--s)*-4);top:calc(var(--s)*-4);background:color-mix(in srgb,var(--primary) 12%,transparent);border:0}
+.f-story .r1,.f-story .r2,.f-story .r3{translate:0 calc(var(--s)*18)}
+.grain{opacity:.08;mix-blend-mode:multiply}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--s)*3)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*3)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:700;font-size:calc(var(--s)*2.6);letter-spacing:-.01em}
+.brand img{height:calc(var(--s)*5);max-width:calc(var(--s)*28)}
+.eyebrow{display:inline-flex;align-items:center;gap:calc(var(--s)*1.2);padding:calc(var(--s)*1) calc(var(--s)*2.2);border-radius:99px;background:#fff;color:var(--ink);
+  font-size:max(calc(var(--s)*1.9),19px);font-weight:600;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 calc(var(--s)*.6) calc(var(--s)*2) color-mix(in srgb,var(--primary) 14%,transparent)}
+.eyebrow::before{content:"";width:calc(var(--s)*1.3);aspect-ratio:1;border-radius:50%;background:var(--secondary);box-shadow:0 0 0 calc(var(--s)*.6) color-mix(in srgb,var(--secondary) 28%,transparent)}
+.main{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*2.2)}
+.title{font-size:calc(var(--s)*8.4);font-weight:700;line-height:1;letter-spacing:-.04em}
+.f-story .title{font-size:calc(var(--s)*9.4)}
+.f-landscape .title{font-size:calc(var(--s)*6.4)}
+.title em{font-style:normal;color:var(--primary)}
+.subtitle{font-size:calc(var(--s)*2.8);line-height:1.4;color:var(--muted);max-width:90%}
+.f-landscape .subtitle{font-size:calc(var(--s)*2.4)}
+.chips{display:flex;flex-wrap:wrap;gap:calc(var(--s)*1.2);margin-top:calc(var(--s)*.6)}
+.chip{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1) calc(var(--s)*1.8);border-radius:calc(var(--s)*1.2);background:#fff;
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--primary) 22%,transparent);font-size:calc(var(--s)*2.1);font-weight:600;color:var(--ink)}
+.chip::before{content:"";width:calc(var(--s)*.9);aspect-ratio:1;border-radius:2px;rotate:45deg;background:var(--secondary)}
+.chip span{display:block;white-space:nowrap}
+.meta{display:flex;flex-wrap:wrap;gap:calc(var(--s)*1.4) calc(var(--s)*4);font-size:calc(var(--s)*2.4);font-weight:600}
+.meta div{display:flex;align-items:center;gap:calc(var(--s)*1.2)}
+.meta svg{width:calc(var(--s)*3);height:calc(var(--s)*3);color:var(--primary);flex:none}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*3);padding-top:calc(var(--s)*2.6);border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1.2);padding:calc(var(--s)*1.7) calc(var(--s)*3);border-radius:99px;background:var(--primary);color:var(--on-primary);font-size:calc(var(--s)*2.3);font-weight:600}
+.cta svg{width:1.1em;height:1.1em}
+.handle{font-size:calc(var(--s)*2.2);font-weight:500;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="hiring">
+  <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Fieldnote</span></div>
+      <span class="eyebrow" data-field="eyebrow">We're hiring</span>
+    </header>
+    <main class="main">
+      <h1 class="title" data-field="title" data-fit="3">Senior <em>Product</em> Designer</h1>
+      <p class="subtitle" data-field="subtitle" data-fit="2">Shape the tools 40,000 field teams use every day.</p>
+      <div class="chips" data-list="items" data-min="2" data-max="6">
+        <span class="chip" data-item><span data-item-field="text" data-fit="1">Remote-first</span></span>
+        <span class="chip" data-item><span data-item-field="text" data-fit="1">4-day week</span></span>
+        <span class="chip" data-item><span data-item-field="text" data-fit="1">Learning budget</span></span>
+        <span class="chip" data-item><span data-item-field="text" data-fit="1">Equity</span></span>
+      </div>
+    </main>
+    <section class="meta" data-if="location employment">
+      <div data-if="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-field="location">Lisbon or remote (EU)</span></div>
+      <div data-if="employment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span data-field="employment">Full-time</span></div>
+    </section>
+    <footer class="bottom">
+      <span class="cta" data-if="cta"><span data-field="cta">Apply via the link in bio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <span class="handle" data-field="handle">@fieldnote</span>
+    </footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

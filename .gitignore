@@ -18,6 +18,7 @@ docx-output/
 document-ocr-output/
 presentation-output/
 video-output/
+social-output/
 *.mp4
 *.pdf
 *.pptx

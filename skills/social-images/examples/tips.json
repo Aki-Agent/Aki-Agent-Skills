@@ -1,0 +1,20 @@
+{
+  "template": "tips-list",
+  "format": "portrait",
+  "lang": "en",
+  "colors": { "primary": "#db2777", "secondary": "#0ea5e9", "tertiary": "#fdf2f8" },
+  "texts": {
+    "eyebrow": "Productivity",
+    "title": "5 habits that *protect* your focus",
+    "brand": "Focus Lab",
+    "handle": "@focuslab",
+    "cta": "Save for later"
+  },
+  "items": [
+    { "title": "Batch your messages", "text": "Check them three times a day, not every ten minutes." },
+    { "title": "Plan tomorrow tonight", "text": "Three priorities, written before you close the laptop." },
+    { "title": "Block deep-work hours", "text": "Put them on the calendar like any other meeting." },
+    { "title": "Silence by default", "text": "Notifications on only for people, never for apps." },
+    { "title": "Close the day with a list", "text": "Whatever is pending is written down, so your head can rest." }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "template": "bold-promo",
+  "format": "all",
+  "lang": "en",
+  "colors": { "primary": "#2563eb", "secondary": "#facc15", "tertiary": "#0b1020" },
+  "texts": {
+    "brand": "Kora",
+    "handle": "@korastore",
+    "eyebrow": "Long weekend sale",
+    "stat": "-40%",
+    "stat_label": "Off",
+    "title": "Everything for summer *has to go*",
+    "body": "Sneakers, jackets and backpacks from the summer collection.",
+    "price": "$39.990",
+    "old_price": "$66.650",
+    "cta": "Shop now",
+    "ticker": "Free shipping over $50.000"
+  }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bold Type</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Solid color poster with a giant uppercase statement, highlighted words, oversized index number and an arrow button",
+  "best_for": "Hot takes, opinions, manifestos, carousel covers, one-line announcements, myths vs facts",
+  "fields": ["brand", "handle", "badge", "eyebrow", "title", "body"],
+  "images": { "logo": "optional" },
+  "accent": "*word* in title: block highlight in the secondary color",
+  "colors": "primary is the background; secondary is the highlight block, keep it in contrast with primary; tertiary is the arrow button"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#e8461f;--secondary:#16120f;--tertiary:#fff1e0}
+/* DESIGN */
+#canvas{background:var(--primary);color:var(--on-primary);--pad:calc(var(--s)*7);--line:color-mix(in srgb,var(--on-primary) 35%,transparent)}
+.f-story{--pad-y:calc(var(--s)*25)}
+.f-landscape{--pad:calc(var(--s)*6)}
+.tone{background:radial-gradient(80% 60% at 0% 100%,color-mix(in srgb,var(--primary) 78%,#000) 0%,transparent 65%)}
+.index{position:absolute;right:calc(var(--s)*-2);top:calc(var(--s)*-7);font-size:calc(var(--s)*44);font-weight:700;line-height:1;letter-spacing:-.08em;color:color-mix(in srgb,var(--on-primary) 9%,transparent)}
+.f-story .index{top:calc(var(--s)*10)}
+.f-landscape .index{font-size:calc(var(--s)*40);top:calc(var(--s)*-9)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column}
+.top,.bottom{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*3)}
+.top{padding-bottom:calc(var(--s)*2);border-bottom:2px solid var(--line)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:700;font-size:calc(var(--s)*2.5);letter-spacing:-.01em}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:calc(var(--s)*2.2);font-weight:600}
+.main{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:calc(var(--s)*2.6);padding:calc(var(--s)*4) 0 calc(var(--s)*3.4)}
+.eyebrow{display:flex;align-items:center;gap:calc(var(--s)*1.4);font-size:max(calc(var(--s)*2),19px);font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.eyebrow::before{content:"";width:calc(var(--s)*1.4);aspect-ratio:1;border-radius:50%;background:var(--on-primary)}
+.title{font-size:calc(var(--s)*12);font-weight:700;line-height:.94;letter-spacing:-.05em;text-transform:uppercase;text-wrap:pretty}
+.f-story .title{font-size:calc(var(--s)*13.5)}
+.f-landscape .title{font-size:calc(var(--s)*9.6)}
+.title em{font-style:normal;background:var(--secondary);color:var(--on-secondary);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.bottom{padding-top:calc(var(--s)*2.6);border-top:2px solid var(--line);align-items:flex-end}
+.body{font-size:max(calc(var(--s)*2.6),24px);line-height:1.4;font-weight:500;max-width:72%}
+.arrow{flex:none;display:grid;place-items:center;width:calc(var(--s)*9);aspect-ratio:1;border-radius:50%;background:var(--tertiary);color:var(--on-tertiary)}
+.arrow svg{width:44%;height:44%}
+.f-landscape .arrow{width:calc(var(--s)*7.4)}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="bold-type">
+  <div class="layer tone"></div>
+  <div class="index" data-field="badge" data-qa-ignore>01</div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Northbound</span></div>
+      <span class="handle" data-field="handle">@northbound</span>
+    </header>
+    <main class="main">
+      <span class="eyebrow" data-field="eyebrow">Unpopular opinion</span>
+      <h1 class="title" data-field="title" data-fit="5">Meetings are not <em>work</em>. Decisions are.</h1>
+    </main>
+    <footer class="bottom">
+      <p class="body" data-field="body" data-fit="3">If it could have been a message, it should have been a message.</p>
+      <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+    </footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

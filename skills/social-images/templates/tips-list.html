@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tips List</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Soft light card, colored glow, numbered badges, item titles with short explanations, save-for-later button",
+  "best_for": "Tips, how-to steps, checklists, mistakes to avoid, carousel covers, educational posts",
+  "fields": ["eyebrow", "title", "brand", "handle", "cta"],
+  "lists": { "items": "3-5 items: \"text\" or { \"title\", \"text\" }" },
+  "images": { "logo": "optional" },
+  "accent": "*word* in title: primary color with a secondary underline",
+  "colors": "primary fills the numbers; secondary is the glow and the button; tertiary tints the background, keep it light"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#4f46e5;--secondary:#f59e0b;--tertiary:#ede9fe}
+/* DESIGN */
+#canvas{--bg:color-mix(in srgb,var(--tertiary) 45%,#fff);--ink:color-mix(in srgb,var(--primary) 22%,#0b0b14);background:var(--bg);color:var(--ink);--pad:calc(var(--s)*7.4)}
+.f-story{--pad-y:calc(var(--s)*25)}
+.f-landscape{--pad:calc(var(--s)*6.2)}
+.glow{background:radial-gradient(55% 40% at 100% 0%,color-mix(in srgb,var(--secondary) 30%,transparent),transparent 70%),radial-gradient(45% 35% at 0% 100%,color-mix(in srgb,var(--primary) 14%,transparent),transparent 70%)}
+.grain{opacity:.1;mix-blend-mode:multiply}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column;gap:calc(var(--s)*3.6)}
+.f-landscape .frame{display:grid;grid-template-columns:40% 1fr;grid-template-rows:1fr auto;column-gap:calc(var(--s)*5);row-gap:0}
+.head{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*2)}
+.f-landscape .head{justify-content:center}
+.eyebrow{padding:calc(var(--s)*.9) calc(var(--s)*2);border-radius:99px;background:var(--primary);color:var(--on-primary);font-size:max(calc(var(--s)*1.9),19px);font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.title{font-size:calc(var(--s)*6.4);font-weight:700;line-height:1.04;letter-spacing:-.035em}
+.f-story .title{font-size:calc(var(--s)*7.4)}
+.f-landscape .title{font-size:calc(var(--s)*5.6)}
+.title em{font-style:normal;color:var(--primary);background:linear-gradient(transparent 80%,color-mix(in srgb,var(--secondary) 35%,transparent) 80%)}
+.list{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;min-height:0}
+.f-landscape .list{grid-column:2;grid-row:1/-1;justify-content:center;gap:calc(var(--s)*1.4)}
+.item{display:grid;grid-template-columns:auto 1fr;column-gap:calc(var(--s)*2.6);align-items:start;padding:calc(var(--s)*2) 0;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.item:first-child{border-top:0}
+.f-landscape .item{padding:calc(var(--s)*1.5) calc(var(--s)*2);border:0;border-radius:calc(var(--s)*2);background:color-mix(in srgb,#fff 70%,transparent);box-shadow:0 calc(var(--s)*.6) calc(var(--s)*2) color-mix(in srgb,var(--primary) 10%,transparent)}
+.n{display:grid;place-items:center;width:calc(var(--s)*6.4);aspect-ratio:1;border-radius:calc(var(--s)*1.8);background:var(--primary);color:var(--on-primary);font-size:calc(var(--s)*2.4);font-weight:700;letter-spacing:.02em;
+  box-shadow:0 calc(var(--s)*.8) calc(var(--s)*2) color-mix(in srgb,var(--primary) 30%,transparent)}
+.it-title{font-size:calc(var(--s)*3);font-weight:600;line-height:1.2;letter-spacing:-.015em}
+.it-text{font-size:calc(var(--s)*2.3);line-height:1.4;color:color-mix(in srgb,var(--ink) 72%,transparent);margin-top:calc(var(--s)*.5)}
+.it-title[hidden]+.it-text{font-size:calc(var(--s)*2.8);color:var(--ink);font-weight:500;margin-top:calc(var(--s)*.6)}
+.list[data-count="5"] .item{padding:calc(var(--s)*1.4) 0}
+.list[data-count="5"] .n{width:calc(var(--s)*5.6)}
+.list[data-count="5"] .it-title{font-size:calc(var(--s)*2.7)}
+.list[data-count="5"] .it-text{font-size:calc(var(--s)*2.1)}
+.f-landscape .list[data-count="5"] .item{padding:calc(var(--s)*1) calc(var(--s)*1.8)}
+.f-landscape .list .n{width:calc(var(--s)*5)}
+.f-landscape .it-title{font-size:calc(var(--s)*2.5)}
+.f-landscape .it-text{font-size:calc(var(--s)*2)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*3)}
+.f-landscape .foot{grid-column:1;grid-row:2;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*1.6)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.4);font-size:calc(var(--s)*2.2);font-weight:600}
+.brand img{height:calc(var(--s)*4.6);max-width:calc(var(--s)*24)}
+.brand .handle{font-weight:500;color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1.2);padding:calc(var(--s)*1.5) calc(var(--s)*2.8);border-radius:99px;background:var(--secondary);color:var(--on-secondary);font-size:calc(var(--s)*2.2);font-weight:600}
+.cta svg{width:1.1em;height:1.1em}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="tips-list">
+  <div class="layer glow"></div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="head">
+      <span class="eyebrow" data-field="eyebrow">Productivity</span>
+      <h1 class="title" data-field="title" data-fit="3">4 habits that <em>protect</em> your focus</h1>
+    </header>
+    <section class="list" data-list="items" data-min="3" data-max="5">
+      <div class="item" data-item><span class="n" data-item-field="n">01</span><div><p class="it-title" data-item-field="title" data-fit="2">Batch your messages</p><p class="it-text" data-item-field="text" data-fit="2">Check them three times a day, not every ten minutes.</p></div></div>
+      <div class="item" data-item><span class="n" data-item-field="n">02</span><div><p class="it-title" data-item-field="title" data-fit="2">Plan tomorrow tonight</p><p class="it-text" data-item-field="text" data-fit="2">Three priorities, written before you close the laptop.</p></div></div>
+      <div class="item" data-item><span class="n" data-item-field="n">03</span><div><p class="it-title" data-item-field="title" data-fit="2">Block deep-work hours</p><p class="it-text" data-item-field="text" data-fit="2">Put them on the calendar like any other meeting.</p></div></div>
+      <div class="item" data-item><span class="n" data-item-field="n">04</span><div><p class="it-title" data-item-field="title" data-fit="2">Silence by default</p><p class="it-text" data-item-field="text" data-fit="2">Notifications on only for people, never for apps.</p></div></div>
+    </section>
+    <footer class="foot">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Focus Lab</span><span class="handle" data-field="handle">@focuslab</span></div>
+      <span class="cta" data-if="cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-field="cta">Save for later</span></span>
+    </footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

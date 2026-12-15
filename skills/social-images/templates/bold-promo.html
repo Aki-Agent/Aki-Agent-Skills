@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bold Promo</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Saturated color field, rotating discount sticker, heavy uppercase type, price with strike-through, ticker strip",
+  "best_for": "Sales, discounts, coupons, flash offers, retail and e-commerce",
+  "fields": ["brand", "handle", "eyebrow", "stat", "stat_label", "title", "body", "price", "old_price", "cta", "ticker"],
+  "images": { "background": "optional, turned into a duotone of the primary color", "logo": "optional" },
+  "accent": "*word* in title: secondary color",
+  "colors": "primary is the background; secondary is the sticker and accent; tertiary is the ticker and button, keep it dark"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#e11d48;--secondary:#fde047;--tertiary:#14111a}
+/* DESIGN */
+#canvas{background:var(--primary);color:var(--on-primary);--pad:calc(var(--s)*7)}
+.f-story{--pad-y:calc(var(--s)*24)}
+.f-landscape{--pad:calc(var(--s)*6)}
+.photo{opacity:0;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+.has-background .photo{opacity:.6}
+.stripes{background:repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 calc(var(--s)*1.2),transparent calc(var(--s)*1.2) calc(var(--s)*3.6));
+  -webkit-mask-image:linear-gradient(200deg,#000,transparent 55%);mask-image:linear-gradient(200deg,#000,transparent 55%)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;column-gap:calc(var(--s)*3)}
+.f-portrait .frame,.f-story .frame{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto}
+.top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*3)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:700;font-size:calc(var(--s)*2.6);letter-spacing:-.01em}
+.brand img{height:calc(var(--s)*5);max-width:calc(var(--s)*28)}
+.handle{font-size:calc(var(--s)*2.2);font-weight:600;color:var(--on-primary)}
+.copy{align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*2.2);min-width:0}
+.f-portrait .copy,.f-story .copy{align-self:end}
+.eyebrow{font-size:calc(var(--s)*2);font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding-bottom:calc(var(--s)*1);border-bottom:3px solid var(--secondary)}
+.title{font-size:calc(var(--s)*8.6);font-weight:700;line-height:.98;letter-spacing:-.035em;text-transform:uppercase}
+.f-story .title{font-size:calc(var(--s)*10)}
+.f-landscape .title{font-size:calc(var(--s)*7.4)}
+.title em{font-style:normal;color:var(--secondary)}
+.body{font-size:calc(var(--s)*2.5);line-height:1.4;max-width:95%}
+.prices{display:flex;align-items:baseline;gap:calc(var(--s)*2)}
+.price{font-size:calc(var(--s)*6);font-weight:700;letter-spacing:-.03em}
+.old{font-size:calc(var(--s)*3);font-weight:500;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--secondary);color:color-mix(in srgb,var(--on-primary) 80%,transparent)}
+.sticker{grid-column:2;grid-row:2;align-self:center;position:relative;width:calc(var(--s)*40);aspect-ratio:1;border-radius:50%;background:var(--secondary);color:var(--on-secondary);
+  display:grid;place-items:center;rotate:-10deg;box-shadow:calc(var(--s)*1.4) calc(var(--s)*1.8) 0 var(--tertiary)}
+.f-portrait .sticker,.f-story .sticker{grid-column:1;grid-row:2;justify-self:end;margin-top:calc(var(--s)*3)}
+.f-story .sticker{width:calc(var(--s)*42);margin-top:calc(var(--s)*4)}
+.f-landscape .sticker{width:calc(var(--s)*36)}
+.f-square .sticker{width:calc(var(--s)*35)}
+.f-square .title{font-size:calc(var(--s)*7.6)}
+.f-square .stat{font-size:calc(var(--s)*12)}
+.f-landscape .stat{font-size:calc(var(--s)*11)}
+.sticker::before{content:"";position:absolute;inset:calc(var(--s)*1.8);border-radius:50%;border:2px dashed color-mix(in srgb,var(--on-secondary) 45%,transparent)}
+.sticker .in{width:76%;display:flex;flex-direction:column;align-items:center;line-height:.86}
+.stat{display:block;width:100%;text-align:center;white-space:nowrap;font-size:calc(var(--s)*14);font-weight:700;letter-spacing:-.06em}
+.f-story .stat{font-size:calc(var(--s)*14.5)}
+.stat-label{font-size:calc(var(--s)*4.2);font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.bottom{grid-column:1/-1;display:flex;align-items:center;gap:calc(var(--s)*3);padding-top:calc(var(--s)*3)}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1.4);padding:calc(var(--s)*1.8) calc(var(--s)*3.4);border-radius:calc(var(--s)*1);background:var(--tertiary);color:var(--on-tertiary);
+  font-size:calc(var(--s)*2.4);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.cta svg{width:1.1em;height:1.1em}
+.ticker{position:absolute;left:0;right:0;bottom:0;height:calc(var(--s)*6.4);background:var(--tertiary);color:var(--secondary);display:flex;align-items:center;gap:calc(var(--s)*3);
+  padding-left:var(--pad);white-space:nowrap;overflow:hidden;font-size:calc(var(--s)*2.1);font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.ticker > *{display:inline-flex;align-items:center;gap:calc(var(--s)*3)}
+.ticker > *::after{content:"✦";color:var(--on-tertiary);opacity:.6}
+.f-story .ticker{bottom:var(--pad-y)}
+#canvas:has(.ticker:not([hidden])) .frame{bottom:calc(var(--pad) + var(--s)*5)}
+#canvas.f-story:has(.ticker:not([hidden])) .frame{bottom:calc(var(--pad-y) + var(--s)*9.4)}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="bold-promo">
+  <div class="layer photo cover" data-image="background"></div>
+  <div class="layer stripes"></div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Kora Store</span></div>
+      <span class="handle" data-field="handle">@korastore</span>
+    </header>
+    <div class="sticker" data-if="stat stat_label"><div class="in"><span class="stat" data-field="stat" data-fit="1" data-min=".6">50%</span><span class="stat-label" data-field="stat_label">Off</span></div></div>
+    <main class="copy">
+      <span class="eyebrow" data-field="eyebrow">Weekend sale</span>
+      <h1 class="title" data-field="title" data-fit="3">Everything <em>must</em> go</h1>
+      <p class="body" data-field="body" data-fit="2">Sneakers, jackets and bags from the summer collection.</p>
+      <div class="prices" data-if="price old_price"><span class="price" data-field="price">$39</span><span class="old" data-field="old_price">$79</span></div>
+    </main>
+    <footer class="bottom" data-if="cta">
+      <span class="cta"><span data-field="cta">Shop now</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </footer>
+  </div>
+  <div class="ticker" data-if="ticker" data-repeat="6"><span data-field="ticker">Free shipping over $50</span></div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

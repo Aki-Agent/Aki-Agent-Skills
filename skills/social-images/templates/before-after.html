@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Before After</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Two cards side by side (stacked in story): a muted before card with crosses and a brand-color after card with checks, joined by an arrow badge",
+  "best_for": "Before/after, old way vs new way, without vs with a product, myths vs facts, comparisons",
+  "fields": ["eyebrow", "title", "before_label", "after_label", "brand", "handle"],
+  "lists": { "before": "2-4 strings", "after": "2-4 strings" },
+  "images": { "logo": "optional" },
+  "accent": "*word* in title: primary color",
+  "colors": "primary fills the after card; secondary is the arrow badge; tertiary tints the background, keep it light"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#4338ca;--secondary:#f59e0b;--tertiary:#e0e7ff}
+/* DESIGN */
+#canvas{--bg:color-mix(in srgb,var(--tertiary) 55%,#fff);--ink:#161a2b;background:var(--bg);color:var(--ink);--pad:calc(var(--s)*7)}
+.f-story{--pad-y:calc(var(--s)*25)}
+.f-landscape{--pad:calc(var(--s)*5.6)}
+.dots{background-image:radial-gradient(circle,color-mix(in srgb,var(--primary) 18%,transparent) 1.4px,transparent 1.6px);background-size:calc(var(--s)*3.4) calc(var(--s)*3.4);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 45%);mask-image:linear-gradient(180deg,#000,transparent 45%)}
+.grain{opacity:.08;mix-blend-mode:multiply}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column;gap:calc(var(--s)*3.4)}
+.f-landscape .frame{gap:calc(var(--s)*2.4)}
+.head{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*1.6)}
+.eyebrow{font-size:max(calc(var(--s)*1.9),19px);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--primary)}
+.title{font-size:calc(var(--s)*6.2);font-weight:700;line-height:1.04;letter-spacing:-.035em}
+.f-story .title{font-size:calc(var(--s)*7.2)}
+.f-landscape .title{font-size:calc(var(--s)*5)}
+.title em{font-style:normal;color:var(--primary)}
+.compare{position:relative;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--s)*5.4);min-height:0}
+.f-story .compare{grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:calc(var(--s)*5)}
+.card{display:flex;flex-direction:column;gap:calc(var(--s)*2.2);padding:calc(var(--s)*3.6) calc(var(--s)*3.2);border-radius:calc(var(--s)*3)}
+.f-landscape .card{padding:calc(var(--s)*2.6) calc(var(--s)*3);gap:calc(var(--s)*1.6)}
+.before{background:#fff;color:#3d4256;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 8%,transparent)}
+.after{background:var(--primary);color:var(--on-primary);box-shadow:0 calc(var(--s)*2) calc(var(--s)*6) color-mix(in srgb,var(--primary) 35%,transparent)}
+.label{align-self:flex-start;padding:calc(var(--s)*.8) calc(var(--s)*1.8);border-radius:99px;font-size:max(calc(var(--s)*1.9),19px);font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.before .label{background:#eceef3;color:#3d4256}
+.after .label{background:color-mix(in srgb,var(--on-primary) 16%,transparent);color:var(--on-primary)}
+.points{list-style:none;display:flex;flex-direction:column;gap:calc(var(--s)*1.8)}
+.f-landscape .points{gap:calc(var(--s)*1.1)}
+.points li{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--s)*1.4);align-items:start}
+.points i{display:grid;place-items:center;width:calc(var(--s)*3.6);aspect-ratio:1;border-radius:50%;margin-top:calc(var(--s)*.2)}
+.points svg{width:55%;height:55%}
+.before .points i{background:#eceef3;color:#8a8fa3}
+.after .points i{background:var(--secondary);color:var(--on-secondary)}
+.points span{display:block;font-size:calc(var(--s)*2.6);line-height:1.3;font-weight:500}
+.f-landscape .points span{font-size:calc(var(--s)*2.3)}
+.before .points span{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:color-mix(in srgb,#3d4256 45%,transparent)}
+.vs{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;display:grid;place-items:center;width:calc(var(--s)*7);aspect-ratio:1;border-radius:50%;background:var(--secondary);color:var(--on-secondary);
+  box-shadow:0 0 0 calc(var(--s)*1) var(--bg)}
+.f-story .vs{rotate:90deg}
+.vs svg{width:46%;height:46%}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*3);font-size:calc(var(--s)*2.2)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:600}
+.brand img{height:calc(var(--s)*4.4);max-width:calc(var(--s)*24)}
+.handle{font-weight:500;color:#3d4256}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="before-after">
+  <div class="layer dots"></div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="head">
+      <span class="eyebrow" data-field="eyebrow">Onboarding</span>
+      <h1 class="title" data-field="title" data-fit="2">New hires, <em>productive</em> from day one</h1>
+    </header>
+    <section class="compare">
+      <article class="card before">
+        <span class="label" data-field="before_label">Before</span>
+        <ul class="points" data-list="before" data-min="2" data-max="4">
+          <li data-item><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span data-item-field="text" data-fit="2">Ten logins sent by email</span></li>
+          <li data-item><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span data-item-field="text" data-fit="2">A 40-page PDF to read</span></li>
+          <li data-item><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span data-item-field="text" data-fit="2">Questions in five chats</span></li>
+        </ul>
+      </article>
+      <article class="card after">
+        <span class="label" data-field="after_label">After</span>
+        <ul class="points" data-list="after" data-min="2" data-max="4">
+          <li data-item><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span data-item-field="text" data-fit="2">One account, ready on day one</span></li>
+          <li data-item><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span data-item-field="text" data-fit="2">A guided first week</span></li>
+          <li data-item><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span data-item-field="text" data-fit="2">A buddy for every question</span></li>
+        </ul>
+      </article>
+      <span class="vs" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </section>
+    <footer class="foot">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Teamly</span></div>
+      <span class="handle" data-field="handle">@teamly</span>
+    </footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

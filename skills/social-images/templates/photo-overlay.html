@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Photo Overlay</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Full-bleed photo, deep tinted scrim, serif headline, colored tag; a painted landscape when there is no photo",
+  "best_for": "Travel, real estate, food, articles, blog posts, stories with a strong photo",
+  "fields": ["brand", "handle", "eyebrow", "title", "subtitle", "cta"],
+  "images": { "background": "recommended, the main photo", "logo": "optional" },
+  "accent": "*word* in title: italic in the tertiary color"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#1e3a5f;--secondary:#f97316;--tertiary:#fde68a}
+/* DESIGN */
+#canvas{--ink:color-mix(in srgb,var(--primary) 38%,#04060b);background:var(--ink);color:#fff;--pad:calc(var(--s)*7.4)}
+.f-story{--pad-y:calc(var(--s)*25)}
+.f-landscape{--pad:calc(var(--s)*6.4)}
+.scene{background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 55%,#0b1020) 0%,color-mix(in srgb,var(--primary) 70%,var(--tertiary)) 62%,color-mix(in srgb,var(--tertiary) 60%,#fff) 100%)}
+.scene .sun{position:absolute;width:calc(var(--s)*30);aspect-ratio:1;border-radius:50%;right:16%;top:18%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--tertiary) 85%,#fff) 0 46%,color-mix(in srgb,var(--tertiary) 40%,transparent) 47%,transparent 70%)}
+.scene svg{position:absolute;left:0;bottom:0;width:100%;height:62%}
+.has-background .scene{display:none}
+.photo{opacity:0}
+.has-background .photo{opacity:1}
+.scrim{background:
+  linear-gradient(180deg,color-mix(in srgb,var(--ink) 78%,transparent) 0%,color-mix(in srgb,var(--ink) 40%,transparent) 14%,transparent 30%),
+  linear-gradient(0deg,var(--ink) 0%,color-mix(in srgb,var(--ink) 88%,transparent) 26%,color-mix(in srgb,var(--ink) 40%,transparent) 52%,transparent 72%)}
+.f-landscape .scrim{background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 78%,transparent) 0%,transparent 30%),linear-gradient(90deg,var(--ink) 0%,color-mix(in srgb,var(--ink) 85%,transparent) 38%,color-mix(in srgb,var(--ink) 20%,transparent) 68%,transparent 85%)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*3)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.4);font-weight:600;font-size:calc(var(--s)*2.5);letter-spacing:.02em}
+.brand img{height:calc(var(--s)*5);max-width:calc(var(--s)*30)}
+.handle{font-size:calc(var(--s)*2.2);font-weight:600;color:#fff}
+.copy{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*2.4)}
+.f-landscape .copy{max-width:62%}
+.tag{display:inline-block;padding:calc(var(--s)*.9) calc(var(--s)*2);border-radius:calc(var(--s)*.6);background:var(--secondary);color:var(--on-secondary);
+  font-size:max(calc(var(--s)*1.9),19px);font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.title{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:calc(var(--s)*9.4);line-height:1.02;letter-spacing:-.01em}
+.f-story .title{font-size:calc(var(--s)*10.6)}
+.f-landscape .title{font-size:calc(var(--s)*7.6)}
+.title em{font-style:italic;color:var(--tertiary)}
+.subtitle{font-size:calc(var(--s)*2.8);line-height:1.45;color:rgba(255,255,255,.86);max-width:90%}
+.f-landscape .subtitle{font-size:calc(var(--s)*2.5)}
+.meta{display:flex;align-items:center;gap:calc(var(--s)*2.4);margin-top:calc(var(--s)*1.2);width:100%}
+.meta::before{content:"";width:calc(var(--s)*7);height:2px;background:var(--tertiary)}
+.cta{font-size:calc(var(--s)*2.3);font-weight:600;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="photo-overlay">
+  <div class="layer scene">
+    <div class="sun"></div>
+    <svg viewBox="0 0 100 60" preserveAspectRatio="none">
+      <path d="M0 26 C14 18 24 22 36 16 S60 8 72 15 92 20 100 14 V60 H0Z" style="fill:color-mix(in srgb,var(--primary) 45%,var(--tertiary))"/>
+      <path d="M0 36 C18 28 30 34 46 27 S74 22 86 29 96 30 100 27 V60 H0Z" style="fill:color-mix(in srgb,var(--primary) 75%,#0b1020)"/>
+      <path d="M0 46 C20 40 36 46 54 40 S82 38 100 42 V60 H0Z" style="fill:color-mix(in srgb,var(--primary) 45%,#04060b)"/>
+    </svg>
+  </div>
+  <div class="layer photo cover" data-image="background"></div>
+  <div class="layer scrim"></div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Wander Journal</span></div>
+      <span class="handle" data-field="handle">@wanderjournal</span>
+    </header>
+    <main class="copy">
+      <span class="tag" data-field="eyebrow">Travel guide</span>
+      <h1 class="title" data-field="title" data-fit="3">Three quiet days in the <em>green valleys</em></h1>
+      <p class="subtitle" data-field="subtitle" data-fit="3">Where to stay, what to eat and the trail that locals keep to themselves.</p>
+      <div class="meta" data-if="cta"><span class="cta" data-field="cta">Read the full story →</span></div>
+    </main>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

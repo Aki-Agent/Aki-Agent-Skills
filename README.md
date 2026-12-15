@@ -15,6 +15,7 @@ Reusable skills for [Aki Agent](https://aki.ar). A skill is a self-contained fol
 | [docx-builder](skills/docx-builder/) | Creates styled DOCX documents from a Markdown draft: preset themes, cover pages, page numbers, table of contents, tables and PNG figures | stable |
 | [document-ocr](skills/document-ocr/) | Extracts page-labeled text from native, scanned, or mixed PDFs and images | experimental |
 | [motion-presentations](skills/motion-presentations/) | Builds animated HTML presentations from premade templates with configurable brand colors, and optionally renders them to MP4 or exports them to PDF and PPTX | stable |
+| [social-images](skills/social-images/) | Exports social media images (PNG or JPG) from fourteen premade templates with configurable brand colors, photo, logo and texts, in the formats each network needs, with Playwright or a local Edge/Chrome, text fitting and a QA report that measures contrast on pixels | experimental |
 | [video-editor](skills/video-editor/) | Edits video locally with Remotion Studio and FFmpeg: local word-timed transcription, aggressive silence cutting, word-level captions, punch-in zooms, and a component library of overlays, alerts, icons and full-screen text cards for vertical and horizontal video | experimental |
 
 ## Repository layout

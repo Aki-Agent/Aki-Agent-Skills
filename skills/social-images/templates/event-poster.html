@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Event Poster</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Swiss poster: paper background, column rules, geometric composition or duotone photo, huge date, details with icons",
+  "best_for": "Events, webinars, workshops, launches with a date, meetups, concerts, openings",
+  "fields": ["eyebrow", "day", "month", "title", "subtitle", "time", "location", "cta", "brand", "handle"],
+  "images": { "background": "optional, shown as a duotone block in the composition", "logo": "optional" },
+  "accent": "*word* in title: primary color",
+  "colors": "tertiary is the paper (text switches to white automatically on a dark tertiary); primary and secondary build the composition"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#ef4123;--secondary:#1d3fbb;--tertiary:#f3efe6}
+/* DESIGN */
+#canvas{background:var(--tertiary);color:var(--on-tertiary);--pad:calc(var(--s)*7.4);--rule:color-mix(in srgb,var(--on-tertiary) 16%,transparent)}
+.f-story{--pad-y:calc(var(--s)*25)}
+.f-landscape{--pad:calc(var(--s)*6.4)}
+.cols{background:linear-gradient(90deg,transparent calc(25% - .5px),var(--rule) calc(25% - .5px) calc(25% + .5px),transparent 0,transparent calc(50% - .5px),var(--rule) calc(50% - .5px) calc(50% + .5px),transparent 0,transparent calc(75% - .5px),var(--rule) calc(75% - .5px) calc(75% + .5px),transparent 0)}
+.art{position:absolute;right:calc(var(--s)*-9);top:calc(var(--s)*-11);width:calc(var(--s)*52);aspect-ratio:1}
+.f-story .art{width:calc(var(--s)*62);top:calc(var(--s)*-6);right:calc(var(--s)*-16)}
+.f-landscape .art{width:calc(var(--s)*56);top:calc(var(--s)*8);right:calc(var(--s)*-8)}
+.f-portrait .art{width:calc(var(--s)*58)}
+.art .c1{position:absolute;inset:0;border-radius:50%;background:var(--primary);overflow:hidden}
+.art .c2{position:absolute;left:-14%;bottom:-6%;width:56%;aspect-ratio:1;border-radius:0 0 0 100%;background:var(--secondary);rotate:90deg}
+.art .bar{position:absolute;left:4%;top:48%;width:66%;height:5%;background:var(--on-tertiary);rotate:-32deg;transform-origin:left center}
+.art .dot{position:absolute;right:30%;top:22%;width:12%;aspect-ratio:1;border-radius:50%;background:var(--tertiary)}
+.art .pic{position:absolute;inset:0;filter:grayscale(1) contrast(1.2);mix-blend-mode:multiply;opacity:0}
+.has-background .art .pic{opacity:.9}
+.has-background .art .bar,.has-background .art .dot{display:none}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--s)*2)}
+.f-landscape .frame{right:44%;gap:calc(var(--s)*1.2)}
+.f-landscape .date{margin-top:calc(var(--s)*1.4)}
+.f-landscape .month{font-size:calc(var(--s)*2.6);margin-top:calc(var(--s)*1)}
+.f-landscape .subtitle{font-size:calc(var(--s)*2.3)}
+.f-landscape .details{padding-top:calc(var(--s)*1.4)}
+.f-landscape .detail{font-size:calc(var(--s)*2.1)}
+.f-landscape .cta{padding:calc(var(--s)*1.3) calc(var(--s)*2.6);font-size:calc(var(--s)*2.1)}
+.eyebrow{display:inline-block;font-size:max(calc(var(--s)*1.9),19px);font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:calc(var(--s)*.8) calc(var(--s)*1.6);background:var(--on-tertiary);color:var(--tertiary)}
+.date{display:flex;flex-direction:column;margin-top:calc(var(--s)*2.4)}
+.day{font-size:calc(var(--s)*20);font-weight:700;line-height:.8;letter-spacing:-.06em;color:var(--primary)}
+.f-story .day{font-size:calc(var(--s)*24)}
+.f-landscape .day{font-size:calc(var(--s)*11)}
+.month{font-size:calc(var(--s)*3.2);font-weight:700;letter-spacing:.3em;text-transform:uppercase;margin-top:calc(var(--s)*1.6)}
+.main{display:flex;flex-direction:column;gap:calc(var(--s)*1.8)}
+.title{font-size:calc(var(--s)*7.4);font-weight:700;line-height:1;letter-spacing:-.04em}
+.f-story .title{font-size:calc(var(--s)*8.6)}
+.f-landscape .title{font-size:calc(var(--s)*5.2)}
+.title em{font-style:normal;color:var(--primary)}
+.subtitle{font-size:calc(var(--s)*2.6);line-height:1.4;color:color-mix(in srgb,var(--on-tertiary) 78%,transparent);max-width:92%}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--s)*3);padding-top:calc(var(--s)*2.2);border-top:calc(var(--s)*.4) solid var(--on-tertiary)}
+.detail{display:flex;align-items:flex-start;gap:calc(var(--s)*1.4);font-size:calc(var(--s)*2.4);font-weight:600;line-height:1.3}
+.detail span{display:block;min-width:0}
+.detail svg{flex:none;width:calc(var(--s)*3);height:calc(var(--s)*3);color:var(--primary)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*3)}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1.4);padding:calc(var(--s)*1.7) calc(var(--s)*3.2);border-radius:99px;background:var(--primary);color:var(--on-primary);font-size:calc(var(--s)*2.4);font-weight:700}
+.sig{display:flex;align-items:center;gap:calc(var(--s)*1.6);font-size:calc(var(--s)*2.1);font-weight:500;text-align:right}
+.sig img{height:calc(var(--s)*4.6);max-width:calc(var(--s)*24)}
+.sig .handle{color:color-mix(in srgb,var(--on-tertiary) 70%,transparent)}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="event-poster">
+  <div class="layer cols"></div>
+  <div class="art" aria-hidden="true"><div class="c1"><div class="pic cover" data-image="background"></div></div><div class="c2"></div><div class="bar"></div><div class="dot"></div></div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header>
+      <span class="eyebrow" data-field="eyebrow">Free workshop</span>
+      <div class="date" data-if="day month"><span class="day" data-field="day">24</span><span class="month" data-field="month">October</span></div>
+    </header>
+    <main class="main">
+      <h1 class="title" data-field="title" data-fit="3">Design systems <em>that scale</em></h1>
+      <p class="subtitle" data-field="subtitle" data-fit="2">A hands-on afternoon with the teams behind three open-source libraries.</p>
+    </main>
+    <section class="details" data-if="time location">
+      <div class="detail" data-if="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-field="time" data-fit="2">18:00 – 21:00</span></div>
+      <div class="detail" data-if="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-field="location" data-fit="2">Casa Moderna, Main Hall</span></div>
+    </section>
+    <footer class="foot">
+      <span class="cta" data-field="cta">Save your seat</span>
+      <div class="sig"><img data-image="logo" alt=""><div><div data-field="brand">Studio Grid</div><div class="handle" data-field="handle">@studiogrid</div></div></div>
+    </footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

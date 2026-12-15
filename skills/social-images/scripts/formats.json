@@ -1,0 +1,17 @@
+{
+  "formats": {
+    "square": [1080, 1080],
+    "portrait": [1080, 1350],
+    "story": [1080, 1920],
+    "landscape": [1200, 675]
+  },
+  "networks": {
+    "instagram": ["portrait", "square", "story"],
+    "facebook": ["portrait", "square", "story"],
+    "linkedin": ["square", "landscape"],
+    "x": ["landscape", "square"],
+    "tiktok": ["story"],
+    "whatsapp": ["story", "square"],
+    "youtube": ["landscape"]
+  }
+}

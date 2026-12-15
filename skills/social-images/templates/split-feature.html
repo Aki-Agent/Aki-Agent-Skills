@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Split Feature</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Half photo, half solid panel, rotated badge sticker on the seam, clean sans headline and button; geometric pattern when there is no photo",
+  "best_for": "Products, menu items, new arrivals, services, blog or podcast episodes, job openings",
+  "fields": ["brand", "handle", "badge", "eyebrow", "title", "body", "price", "cta"],
+  "images": { "photo": "recommended, the product or scene", "logo": "optional" },
+  "accent": "*word* in title: tertiary color",
+  "colors": "primary is the text panel; secondary is the button; tertiary is the badge and accent"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#1e293b;--secondary:#f97316;--tertiary:#fde68a}
+/* DESIGN */
+#canvas{background:var(--primary);color:var(--on-primary);--pad:calc(var(--s)*6.4);--split:50%}
+.media{position:absolute;left:0;top:0;bottom:0;width:var(--split);overflow:hidden;
+  background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--primary) 82%,#fff) 0 calc(var(--s)*2),color-mix(in srgb,var(--primary) 74%,#fff) calc(var(--s)*2) calc(var(--s)*4))}
+.f-portrait .media,.f-story .media{width:auto;right:0;bottom:auto;height:var(--split)}
+.f-portrait{--split:52%}
+.f-story{--split:46%}
+.media .shape{position:absolute;border-radius:50%}
+.media .s1{width:62%;aspect-ratio:1;left:19%;top:50%;translate:0 -50%;background:var(--tertiary)}
+.media .s2{width:30%;aspect-ratio:1;left:52%;top:22%;background:var(--secondary);border-radius:0 50% 50% 50%}
+.media .s3{width:70%;height:14%;left:15%;bottom:12%;border-radius:99px;background:color-mix(in srgb,var(--primary) 85%,#000)}
+.f-portrait .media .s1,.f-story .media .s1{width:44%;left:28%}
+.f-portrait .media .s2,.f-story .media .s2{width:20%;left:56%;top:16%}
+.f-portrait .media .s3,.f-story .media .s3{width:52%;left:24%}
+.media .pic{position:absolute;inset:0;opacity:0}
+.has-photo .media .pic{opacity:1}
+.has-photo .media .shape{display:none}
+.badge{position:absolute;z-index:2;left:var(--split);top:calc(var(--s)*12);translate:-50% 0;width:calc(var(--s)*17);aspect-ratio:1;border-radius:50%;background:var(--tertiary);color:var(--on-tertiary);
+  display:grid;place-items:center;text-align:center;rotate:-12deg;padding:calc(var(--s)*2);font-size:calc(var(--s)*2.5);font-weight:700;line-height:1.05;letter-spacing:.04em;text-transform:uppercase;
+  box-shadow:0 calc(var(--s)*1.2) calc(var(--s)*3) color-mix(in srgb,#000 25%,transparent);outline:calc(var(--s)*.3) dashed color-mix(in srgb,var(--on-tertiary) 35%,transparent);outline-offset:calc(var(--s)*-1.4)}
+.badge span{display:block;width:100%}
+.f-portrait .badge,.f-story .badge{left:auto;right:calc(var(--s)*8);top:var(--split);translate:0 -50%}
+.f-story .badge{width:calc(var(--s)*19)}
+.f-landscape .badge{width:calc(var(--s)*15);font-size:calc(var(--s)*2.2)}
+.panel{position:absolute;right:0;top:0;bottom:0;left:var(--split);padding:var(--pad) var(--pad) var(--pad) calc(var(--pad) + var(--s)*2);display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--s)*2.4)}
+.f-portrait .panel,.f-story .panel{left:0;top:var(--split);padding:calc(var(--s)*8) var(--pad) var(--pad)}
+.f-story .panel{padding-bottom:calc(var(--s)*25)}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*2);font-size:calc(var(--s)*2);font-weight:500}
+.f-portrait .brandrow,.f-story .brandrow{order:3}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:600;font-size:calc(var(--s)*2.3)}
+.brand img{height:calc(var(--s)*4.4);max-width:calc(var(--s)*24)}
+.handle{color:color-mix(in srgb,var(--on-primary) 80%,transparent)}
+.copy{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*2)}
+.eyebrow{font-size:max(calc(var(--s)*1.9),19px);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--tertiary)}
+.title{font-size:calc(var(--s)*6.2);font-weight:700;line-height:1.04;letter-spacing:-.035em}
+.f-story .title{font-size:calc(var(--s)*7.4)}
+.f-landscape .title{font-size:calc(var(--s)*5.4)}
+.title em{font-style:normal;color:var(--tertiary)}
+.body{font-size:calc(var(--s)*2.4);line-height:1.45;color:color-mix(in srgb,var(--on-primary) 82%,transparent)}
+.buy{display:flex;align-items:center;gap:calc(var(--s)*2.6);flex-wrap:wrap}
+.price{font-size:calc(var(--s)*4.4);font-weight:700;letter-spacing:-.02em}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1.2);padding:calc(var(--s)*1.6) calc(var(--s)*3);border-radius:99px;background:var(--secondary);color:var(--on-secondary);font-size:calc(var(--s)*2.3);font-weight:600}
+.cta svg{width:1.1em;height:1.1em}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="split-feature">
+  <div class="media"><div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div><div class="pic cover" data-image="photo"></div></div>
+  <div class="badge" data-if="badge"><span data-field="badge" data-fit="3">New in</span></div>
+  <div class="grain"></div>
+  <section class="panel">
+    <div class="brandrow"><div class="brand"><img data-image="logo" alt=""><span data-field="brand">Oro Coffee</span></div><span class="handle" data-field="handle">@orocoffee</span></div>
+    <div class="copy">
+      <span class="eyebrow" data-field="eyebrow">Seasonal blend</span>
+      <h1 class="title" data-field="title" data-fit="4">Honey process, <em>bright</em> and slow</h1>
+      <p class="body" data-field="body" data-fit="3">Notes of apricot, cane sugar and black tea. Roasted every Monday in small batches.</p>
+    </div>
+    <div class="buy" data-if="price cta">
+      <span class="price" data-field="price">$18</span>
+      <span class="cta" data-if="cta"><span data-field="cta">Order online</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </section>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

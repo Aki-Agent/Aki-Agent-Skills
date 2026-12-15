@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gradient Launch</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Dark canvas, glowing aurora blobs in the three brand colors, gradient headline, glass badge",
+  "best_for": "Product launches, new features, announcements, tech and SaaS brands",
+  "fields": ["brand", "badge", "eyebrow", "title", "subtitle", "cta", "handle"],
+  "images": { "background": "optional, blended into the aurora", "logo": "optional" },
+  "accent": "*word* in title: gradient secondary to tertiary"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#6d5dfc;--secondary:#22d3ee;--tertiary:#f472b6}
+/* DESIGN */
+#canvas{background:color-mix(in srgb,var(--primary) 16%,#06060b);color:#fff;--pad:calc(var(--s)*7.4)}
+.f-story{--pad-y:calc(var(--s)*25)}
+.f-landscape{--pad:calc(var(--s)*6.6)}
+.photo{opacity:0;mix-blend-mode:luminosity}
+.has-background .photo{opacity:.42}
+.shade{background:radial-gradient(120% 90% at 20% 100%,color-mix(in srgb,var(--primary) 30%,#06060b) 0%,transparent 70%)}
+.has-background .shade{background:linear-gradient(180deg,rgba(6,6,11,.5) 0%,rgba(6,6,11,.66) 45%,rgba(6,6,11,.92) 100%)}
+.blob{position:absolute;border-radius:50%;width:calc(var(--s)*80);aspect-ratio:1}
+.b1{background:radial-gradient(closest-side,color-mix(in srgb,var(--primary) 90%,transparent),transparent);left:44%;top:-38%}
+.b2{background:radial-gradient(closest-side,color-mix(in srgb,var(--secondary) 75%,transparent),transparent);left:76%;top:6%;width:calc(var(--s)*58)}
+.b3{background:radial-gradient(closest-side,color-mix(in srgb,var(--tertiary) 70%,transparent),transparent);left:-28%;top:-30%;width:calc(var(--s)*62)}
+.has-background .blob{opacity:.45;mix-blend-mode:screen}
+.f-story .b1{top:-14%;left:30%}.f-story .b2{top:12%;left:64%}.f-story .b3{top:-12%}
+.f-landscape .b1{left:52%;top:-60%}.f-landscape .b2{left:76%;top:5%}.f-landscape .b3{left:-20%;top:-70%}
+.rings{position:absolute;right:calc(var(--s)*-22);top:calc(var(--s)*-22);width:calc(var(--s)*74);aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.14)}
+.rings::before,.rings::after{content:"";position:absolute;inset:14%;border-radius:50%;border:1px solid rgba(255,255,255,.1)}
+.rings::after{inset:30%;border-color:rgba(255,255,255,.07)}
+.f-story .rings{top:calc(var(--s)*8)}
+.gridlines{background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+  background-size:calc(var(--s)*9) calc(var(--s)*9);-webkit-mask-image:radial-gradient(90% 70% at 70% 15%,#000 0%,transparent 75%);mask-image:radial-gradient(90% 70% at 70% 15%,#000 0%,transparent 75%)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column;justify-content:space-between}
+.top,.bottom{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*3)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.4);font-weight:600;font-size:calc(var(--s)*2.6);letter-spacing:-.01em}
+.brand img{height:calc(var(--s)*5.2);max-width:calc(var(--s)*30)}
+.badge{display:inline-flex;align-items:center;gap:calc(var(--s)*1.2);padding:calc(var(--s)*1.1) calc(var(--s)*2.4);border-radius:99px;
+  font-size:max(calc(var(--s)*1.9),19px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.has-background .badge{background:rgba(6,6,11,.45)}
+.badge::before{content:"";width:calc(var(--s)*1.1);aspect-ratio:1;border-radius:50%;background:var(--tertiary);box-shadow:0 0 calc(var(--s)*1.6) var(--tertiary)}
+.copy{display:flex;flex-direction:column;gap:calc(var(--s)*2.6);max-width:92%}
+.f-landscape .copy{max-width:74%;gap:calc(var(--s)*2)}
+.eyebrow{display:flex;align-items:center;gap:calc(var(--s)*1.6);font-size:calc(var(--s)*2.1);font-weight:600;letter-spacing:.24em;text-transform:uppercase;
+  color:color-mix(in srgb,var(--secondary) 55%,#fff)}
+.eyebrow::before{content:"";width:calc(var(--s)*5);height:2px;background:linear-gradient(90deg,var(--secondary),var(--tertiary))}
+.title{font-size:calc(var(--s)*10);font-weight:700;line-height:1.02;letter-spacing:-.04em}
+.f-story .title{font-size:calc(var(--s)*11.5)}
+.f-landscape .title{font-size:calc(var(--s)*8.6)}
+.title em{font-style:normal;background:linear-gradient(100deg,color-mix(in srgb,var(--secondary) 70%,#fff),color-mix(in srgb,var(--tertiary) 70%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.subtitle{font-size:calc(var(--s)*3);line-height:1.42;color:rgba(255,255,255,.74);max-width:88%}
+.f-landscape .subtitle{font-size:calc(var(--s)*2.7)}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1.8);padding:calc(var(--s)*1.1) calc(var(--s)*1.1) calc(var(--s)*1.1) calc(var(--s)*3.2);border-radius:99px;
+  background:#fff;color:#0b0b12;font-weight:600;font-size:calc(var(--s)*2.5);box-shadow:0 calc(var(--s)*2) calc(var(--s)*6) color-mix(in srgb,var(--primary) 45%,transparent)}
+.cta i{display:grid;place-items:center;width:calc(var(--s)*5.4);aspect-ratio:1;border-radius:50%;background:var(--primary);color:var(--on-primary)}
+.cta svg{width:46%;height:46%}
+.handle{font-size:calc(var(--s)*2.2);color:rgba(255,255,255,.7);font-weight:500}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="gradient-launch">
+  <div class="layer photo cover" data-image="background"></div>
+  <div class="layer shade"></div>
+  <div class="blob b3"></div><div class="blob b1"></div><div class="blob b2"></div>
+  <div class="rings"></div>
+  <div class="layer gridlines"></div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Northwind</span></div>
+      <span class="badge" data-field="badge">New</span>
+    </header>
+    <main class="copy">
+      <p class="eyebrow" data-field="eyebrow">Introducing Flow 2.0</p>
+      <h1 class="title" data-field="title" data-fit="3">Your busywork, <em>on autopilot</em></h1>
+      <p class="subtitle" data-field="subtitle" data-fit="3">Connect your tools once. Flow moves the data, writes the follow-ups and tells you when it is done.</p>
+    </main>
+    <footer class="bottom">
+      <span class="cta" data-if="cta"><span data-field="cta">Try it free</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
+      <span class="handle" data-field="handle">@northwind</span>
+    </footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

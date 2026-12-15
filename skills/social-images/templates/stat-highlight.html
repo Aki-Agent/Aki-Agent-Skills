@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stat Highlight</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Clean data card: dot grid, giant gradient number, insight headline, rising bar chart with the last bar highlighted, source line",
+  "best_for": "Statistics, survey results, milestones, growth numbers, reports, case-study results",
+  "fields": ["brand", "eyebrow", "stat", "stat_label", "title", "body", "source", "handle"],
+  "images": { "logo": "optional" },
+  "accent": "*word* in title: primary color",
+  "colors": "primary and secondary form the number gradient and the chart; tertiary tints the background, keep it light"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#2563eb;--secondary:#06b6d4;--tertiary:#e0f2fe}
+/* DESIGN */
+#canvas{--bg:color-mix(in srgb,var(--tertiary) 35%,#fff);--ink:#0f172a;background:var(--bg);color:var(--ink);--pad:calc(var(--s)*7.4)}
+.f-story{--pad-y:calc(var(--s)*25)}
+.f-landscape{--pad:calc(var(--s)*6.4)}
+.dots{background-image:radial-gradient(circle,color-mix(in srgb,var(--primary) 22%,transparent) 1.4px,transparent 1.6px);background-size:calc(var(--s)*3.6) calc(var(--s)*3.6);
+  -webkit-mask-image:linear-gradient(160deg,#000 0%,transparent 60%);mask-image:linear-gradient(160deg,#000 0%,transparent 60%)}
+.glow{background:radial-gradient(60% 45% at 100% 100%,color-mix(in srgb,var(--secondary) 22%,transparent),transparent 70%),radial-gradient(50% 40% at 0% 0%,color-mix(in srgb,var(--tertiary) 80%,transparent),transparent 70%)}
+.grain{opacity:.1;mix-blend-mode:multiply}
+.chart{position:absolute;right:var(--pad);bottom:calc(var(--pad-y,var(--pad)) + var(--s)*9);display:flex;align-items:flex-end;gap:calc(var(--s)*1.6);height:calc(var(--s)*30)}
+.chart i{display:block;width:calc(var(--s)*4.4);border-radius:calc(var(--s)*1) calc(var(--s)*1) 0 0;background:color-mix(in srgb,var(--primary) 16%,var(--bg))}
+.chart i:nth-child(1){height:22%}.chart i:nth-child(2){height:34%}.chart i:nth-child(3){height:30%}.chart i:nth-child(4){height:48%}.chart i:nth-child(5){height:62%}
+.chart i:last-child{height:100%;background:linear-gradient(180deg,var(--secondary),var(--primary));box-shadow:0 calc(var(--s)*2) calc(var(--s)*5) color-mix(in srgb,var(--primary) 35%,transparent)}
+.chart::after{content:"";position:absolute;left:calc(var(--s)*-2);right:calc(var(--s)*-2);bottom:0;height:2px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.f-square .chart{height:calc(var(--s)*24)}
+.f-square .chart i{width:calc(var(--s)*3.6)}
+.f-story .chart{height:calc(var(--s)*42);gap:calc(var(--s)*2)}
+.f-story .chart i{width:calc(var(--s)*6)}
+.f-landscape .chart{height:calc(var(--s)*34);bottom:calc(var(--pad) + var(--s)*8)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*3)}
+.eyebrow{display:inline-flex;align-items:center;gap:calc(var(--s)*1.2);font-size:max(calc(var(--s)*1.9),19px);font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--primary)}
+.eyebrow::before{content:"";width:calc(var(--s)*1.4);aspect-ratio:1;border-radius:50%;background:var(--secondary);box-shadow:0 0 0 calc(var(--s)*.6) color-mix(in srgb,var(--secondary) 25%,transparent)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:600;font-size:calc(var(--s)*2.3)}
+.brand img{height:calc(var(--s)*4.6);max-width:calc(var(--s)*26)}
+.main{display:flex;flex-direction:column;gap:calc(var(--s)*2.2);max-width:60%}
+.f-portrait .main,.f-story .main{max-width:100%;margin:calc(var(--s)*6) 0 auto}
+.f-landscape .main{max-width:60%}
+.figure{display:flex;align-items:baseline;gap:calc(var(--s)*1.6);flex-wrap:wrap}
+.stat{font-size:calc(var(--s)*22);font-weight:700;line-height:.9;letter-spacing:-.065em;background:linear-gradient(120deg,var(--primary) 25%,color-mix(in srgb,var(--secondary) 40%,var(--primary)));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.05em;white-space:nowrap;max-width:100%;min-width:0}
+.f-story .stat{font-size:calc(var(--s)*26)}
+.f-landscape .stat{font-size:calc(var(--s)*17)}
+.stat-label{font-size:calc(var(--s)*3.4);font-weight:600;color:var(--primary)}
+.title{font-size:calc(var(--s)*5);font-weight:600;line-height:1.12;letter-spacing:-.025em}
+.f-story .title{font-size:calc(var(--s)*5.8)}
+.f-landscape .title{font-size:calc(var(--s)*4.2)}
+.title em{font-style:normal;color:var(--primary)}
+.body{font-size:calc(var(--s)*2.5);line-height:1.45;color:#475569}
+.foot{display:flex;align-items:flex-end;justify-content:space-between;gap:calc(var(--s)*3);padding-top:calc(var(--s)*2.4);border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);font-size:calc(var(--s)*1.9);color:#475569}
+.source{max-width:70%}
+.handle{font-weight:600;color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="stat-highlight">
+  <div class="layer glow"></div>
+  <div class="layer dots"></div>
+  <div class="grain"></div>
+  <div class="chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="frame">
+    <header class="top">
+      <span class="eyebrow" data-field="eyebrow">2026 customer survey</span>
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Metricly</span></div>
+    </header>
+    <main class="main">
+      <div class="figure"><span class="stat" data-field="stat" data-fit="1" data-min=".5">87%</span><span class="stat-label" data-field="stat_label">of teams</span></div>
+      <h1 class="title" data-field="title" data-fit="3">close their books <em>two days faster</em> after automating invoices</h1>
+      <p class="body" data-field="body" data-fit="3">Median across 1,240 finance teams, measured over six months.</p>
+    </main>
+    <footer class="foot">
+      <span class="source" data-field="source">Source: Metricly Finance Report 2026</span>
+      <span class="handle" data-field="handle">@metricly</span>
+    </footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

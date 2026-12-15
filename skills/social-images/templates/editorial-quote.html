@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Editorial Quote</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Warm paper, thin editorial frame, oversized quotation mark, serif quote, author with portrait or initials",
+  "best_for": "Quotes, opinions, founder notes, book and podcast excerpts, thought leadership",
+  "fields": ["brand", "eyebrow", "title", "author", "role", "handle"],
+  "images": { "photo": "optional, author portrait (initials when missing)", "logo": "optional" },
+  "accent": "*word* in title: italic in the secondary color",
+  "colors": "tertiary tints the paper; primary is the text ink, keep it dark"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#1f3a2e;--secondary:#b5441b;--tertiary:#e9dcc6}
+/* DESIGN */
+#canvas{--paper:color-mix(in srgb,var(--tertiary) 42%,#fcfaf5);--ink:color-mix(in srgb,var(--primary) 88%,#000);background:var(--paper);color:var(--ink);--pad:calc(var(--s)*9)}
+.f-story{--pad-y:calc(var(--s)*25)}
+.f-landscape{--pad:calc(var(--s)*7)}
+.edge{position:absolute;inset:calc(var(--s)*3.4);border:1px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+.edge::after{content:"";position:absolute;inset:calc(var(--s)*.8);border:1px solid color-mix(in srgb,var(--primary) 14%,transparent)}
+.wash{background:radial-gradient(70% 55% at 100% 0%,color-mix(in srgb,var(--tertiary) 70%,transparent),transparent 70%),radial-gradient(60% 50% at 0% 100%,color-mix(in srgb,var(--secondary) 10%,transparent),transparent 70%)}
+.grain{opacity:.22;mix-blend-mode:multiply}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column;justify-content:space-between}
+.top,.bottom{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*3);font-size:calc(var(--s)*2.1);letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.bottom{justify-content:center}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2)}
+.brand img{height:calc(var(--s)*4.4);max-width:calc(var(--s)*26)}
+.eyebrow{color:var(--secondary);font-weight:600}
+.handle{color:color-mix(in srgb,var(--ink) 75%,transparent)}
+.body{display:flex;flex-direction:column;gap:calc(var(--s)*3.4)}
+.mark{font-family:'DM Serif Display',Georgia,serif;font-size:calc(var(--s)*22);line-height:.6;height:calc(var(--s)*9);color:var(--secondary)}
+.f-landscape .mark{position:absolute;left:0;top:calc(var(--s)*14);font-size:calc(var(--s)*16)}
+.f-landscape .body{padding-left:calc(var(--s)*14)}
+.title{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:calc(var(--s)*6.4);line-height:1.12;letter-spacing:-.005em}
+.f-story .title{font-size:calc(var(--s)*7.4)}
+.f-landscape .title{font-size:calc(var(--s)*5.4)}
+.title em{font-style:italic;color:var(--secondary)}
+.who{display:flex;align-items:center;gap:calc(var(--s)*2.4);padding-top:calc(var(--s)*3.2);border-top:1px solid color-mix(in srgb,var(--primary) 28%,transparent)}
+.avatar{position:relative;flex:none;width:calc(var(--s)*9);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--primary);color:var(--on-primary);
+  display:grid;place-items:center;font-family:'DM Serif Display',Georgia,serif;font-size:calc(var(--s)*3.6);box-shadow:0 0 0 calc(var(--s)*.6) var(--paper),0 0 0 calc(var(--s)*.75) color-mix(in srgb,var(--primary) 35%,transparent)}
+.avatar .pic{position:absolute;inset:0}
+.no-photo .avatar .pic{display:none}
+.author{font-size:calc(var(--s)*2.7);font-weight:600;letter-spacing:-.01em}
+.role{font-size:calc(var(--s)*2.1);color:color-mix(in srgb,var(--ink) 72%,transparent);margin-top:calc(var(--s)*.3)}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="editorial-quote">
+  <div class="layer wash"></div>
+  <div class="grain"></div>
+  <div class="edge"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">The Long Read</span></div>
+      <span class="eyebrow" data-field="eyebrow">On craft</span>
+    </header>
+    <main class="body">
+      <div class="mark" aria-hidden="true">“</div>
+      <h1 class="title" data-field="title" data-fit="5">Good design is mostly <em>patience</em>: removing things until only what matters is left.</h1>
+      <div class="who">
+        <div class="avatar"><span data-initials="author"></span><div class="pic cover" data-image="photo"></div></div>
+        <div>
+          <p class="author" data-field="author">Clara Mendes</p>
+          <p class="role" data-field="role">Creative director, Atelier Norte</p>
+        </div>
+      </div>
+    </main>
+    <footer class="bottom">
+      <span class="handle" data-field="handle">@thelongread</span>
+    </footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

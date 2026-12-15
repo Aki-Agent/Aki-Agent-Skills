@@ -1,0 +1,15 @@
+{
+  "template": "gradient-launch",
+  "format": ["square", "story"],
+  "lang": "en",
+  "colors": { "primary": "#0ea5e9", "secondary": "#a3e635", "tertiary": "#f43f5e" },
+  "texts": {
+    "brand": "Nimbus",
+    "badge": "New",
+    "eyebrow": "Introducing Nimbus Agenda",
+    "title": "Your week, planned *without lifting a finger*",
+    "subtitle": "Connect your calendar and inbox: Nimbus books the meetings, answers what is urgent and tells you when it is done.",
+    "cta": "Try it free for 14 days",
+    "handle": "@nimbus"
+  }
+}
