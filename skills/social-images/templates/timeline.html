@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timeline</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Roadmap board on a light tint: corner stripes, headline, a thick rail with numbered nodes and a glowing highlighted last milestone; vertical in square, portrait and story, horizontal in landscape",
+  "best_for": "Roadmaps, company history, project phases, event schedules and agendas, how-it-works processes, year in review",
+  "fields": ["brand", "handle", "eyebrow", "title", "cta"],
+  "lists": { "items": "3-5 milestones: { \"title\", \"text\" } (title is the date or phase: \"Q1 2027\", \"09:00\"; text is what happens)" },
+  "images": { "logo": "optional" },
+  "accent": "*word* in title: primary color",
+  "colors": "tertiary is the background (keep it light); primary is the rail, the nodes and the dates (keep it mid to dark); secondary is the highlighted last node and the stripes",
+  "notes": "The last item is highlighted as the goal or current step; keep each text under ~50 characters"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#1e40af;--secondary:#f97316;--tertiary:#eef2ff}
+/* DESIGN */
+#canvas{--ink:color-mix(in srgb,var(--primary) 30%,#0d1020);--deep:color-mix(in srgb,var(--primary) 85%,#000);background:var(--tertiary);color:var(--ink);--pad:calc(var(--s)*6.4);--node:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*5);--node:calc(var(--s)*5.4)}
+.stripes{position:absolute;right:calc(var(--s)*-10);top:calc(var(--s)*-10);width:calc(var(--s)*40);aspect-ratio:1;border-radius:50%;
+  background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--secondary) 55%,transparent) 0 calc(var(--s)*1.2),transparent calc(var(--s)*1.2) calc(var(--s)*3))}
+.f-story .stripes{top:calc(var(--s)*6)}
+.blob{position:absolute;left:calc(var(--s)*-20);bottom:calc(var(--s)*-20);width:calc(var(--s)*60);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--primary) 14%,transparent) 0,transparent 70%)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column;gap:calc(var(--s)*3)}
+.f-landscape .frame{gap:calc(var(--s)*2.4)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:700;font-size:calc(var(--s)*2.5)}
+.brand img{height:calc(var(--s)*4.6);max-width:calc(var(--s)*26)}
+.handle{font-size:calc(var(--s)*2.1);font-weight:500;color:color-mix(in srgb,var(--ink) 85%,var(--tertiary))}
+.head{display:flex;flex-direction:column;gap:calc(var(--s)*1.2)}
+.eyebrow{font-size:max(calc(var(--s)*2),19px);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--deep)}
+.title{font-size:calc(var(--s)*6.4);font-weight:700;line-height:1.03;letter-spacing:-.04em;max-width:calc(var(--s)*72)}
+.f-story .title{font-size:calc(var(--s)*7.4)}
+.f-landscape .title{font-size:calc(var(--s)*5.2);max-width:none}
+.title em{font-style:normal;color:var(--deep)}
+.steps{flex:1;list-style:none;position:relative;display:flex;flex-direction:column;justify-content:space-evenly;gap:calc(var(--s)*1.6);min-height:0}
+.steps::before{content:"";position:absolute;left:calc(var(--node)/2 - var(--s)*.4);top:calc(var(--node)/2);bottom:calc(var(--node)/2);width:calc(var(--s)*.8);border-radius:99px;
+  background:linear-gradient(180deg,var(--primary),color-mix(in srgb,var(--primary) 60%,var(--secondary)))}
+.steps li{position:relative;display:grid;grid-template-columns:var(--node) 1fr;column-gap:calc(var(--s)*2.6);align-items:center}
+.node{width:var(--node);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on-primary);font-size:calc(var(--s)*2.3);font-weight:700;
+  box-shadow:0 0 0 calc(var(--s)*.8) var(--tertiary)}
+.steps li:last-child .node{background:var(--secondary);color:var(--on-secondary);box-shadow:0 0 0 calc(var(--s)*.8) var(--tertiary),0 0 0 calc(var(--s)*1.8) color-mix(in srgb,var(--secondary) 35%,transparent)}
+.txt{display:flex;flex-direction:column;gap:calc(var(--s)*.3);min-width:0}
+.date{font-size:max(calc(var(--s)*2),19px);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--deep)}
+.desc{font-size:calc(var(--s)*2.6);font-weight:600;line-height:1.3}
+.steps li:last-child .txt{padding:calc(var(--s)*1.4) calc(var(--s)*2.2);border-radius:calc(var(--s)*1.6);background:#fff;box-shadow:0 calc(var(--s)*1) calc(var(--s)*3) color-mix(in srgb,var(--primary) 16%,transparent);justify-self:start}
+/* Landscape: horizontal rail */
+.f-landscape .steps{flex:none;margin-block:auto;flex-direction:row;justify-content:stretch;align-items:flex-start;gap:calc(var(--s)*2.4);padding-top:calc(var(--s)*1)}
+.f-landscape .steps::before{left:calc(var(--node)/2);right:calc(var(--node)/2);top:calc(var(--s)*1 + var(--node)/2 - var(--s)*.4);bottom:auto;height:calc(var(--s)*.8);width:auto;
+  background:linear-gradient(90deg,var(--primary),color-mix(in srgb,var(--primary) 60%,var(--secondary)))}
+.f-landscape .steps li{flex:1;grid-template-columns:1fr;row-gap:calc(var(--s)*1.4);align-items:start}
+.f-landscape .desc{font-size:calc(var(--s)*2.2)}
+.f-landscape .steps li:last-child .txt{padding:calc(var(--s)*1) calc(var(--s)*1.4)}
+.foot{display:flex;align-items:center}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.3) calc(var(--s)*2.8);border-radius:99px;background:var(--deep);color:#fff;font-size:calc(var(--s)*2.3);font-weight:700}
+.cta svg{width:1em;height:1em}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="timeline">
+  <i class="stripes" aria-hidden="true"></i>
+  <i class="blob" aria-hidden="true"></i>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Orbit Labs</span></div>
+      <span class="handle" data-field="handle">@orbitlabs</span>
+    </header>
+    <div class="head">
+      <span class="eyebrow" data-field="eyebrow">Roadmap 2027</span>
+      <h1 class="title" data-field="title" data-fit="2">Where we're <em>heading</em> next</h1>
+    </div>
+    <ol class="steps" data-list="items" data-min="3" data-max="5">
+      <li data-item><span class="node" data-item-field="n">01</span><span class="txt"><span class="date" data-item-field="title">Q1</span><span class="desc" data-item-field="text">Public beta for teams</span></span></li>
+      <li data-item><span class="node" data-item-field="n">02</span><span class="txt"><span class="date" data-item-field="title">Q2</span><span class="desc" data-item-field="text">Mobile apps and offline mode</span></span></li>
+      <li data-item><span class="node" data-item-field="n">03</span><span class="txt"><span class="date" data-item-field="title">Q3</span><span class="desc" data-item-field="text">Integrations marketplace</span></span></li>
+      <li data-item><span class="node" data-item-field="n">04</span><span class="txt"><span class="date" data-item-field="title">Q4</span><span class="desc" data-item-field="text">Version 2.0 launch</span></span></li>
+    </ol>
+    <footer class="foot" data-if="cta">
+      <span class="cta"><span data-field="cta">Join the beta</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

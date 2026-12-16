@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neo Brutal</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Neo-brutalist board: graph-paper background, thick black outlines and hard offset shadows, white headline card with a highlighter accent, starburst sticker, colored body card and a chunky button",
+  "best_for": "Bold announcements, product drops, agencies and startups, workshops, community calls, Gen Z brands, anything that should feel loud and playful",
+  "fields": ["brand", "handle", "eyebrow", "title", "badge", "body", "cta"],
+  "images": { "logo": "optional" },
+  "accent": "*word* in title: secondary highlighter behind black text",
+  "colors": "tertiary is the background (keep it light); primary is the body card (text switches to white or black automatically); secondary is the starburst, the highlighter and the button",
+  "notes": "badge goes in the starburst (1-2 short words or a number: \"NEW\", \"-40%\", \"Free\"); eyebrow is the tab on the headline card"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#3b5bfd;--secondary:#ffd23f;--tertiary:#fff4e0}
+/* DESIGN */
+#canvas{--ink:#121212;--bw:max(4px,calc(var(--s)*.5));--sh:calc(var(--s)*1.3);background:var(--tertiary);color:var(--ink);--pad:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*4.8)}
+.paper{background-image:linear-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px);background-size:calc(var(--s)*5) calc(var(--s)*5)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:grid;grid-template-columns:1fr calc(var(--s)*30);grid-template-rows:auto 1fr auto;grid-template-areas:"top top" "card card" "body star";gap:calc(var(--s)*3)}
+.f-story .frame{grid-template-columns:1fr;grid-template-rows:auto auto auto auto;grid-template-areas:"top" "card" "star" "body";align-content:center;gap:calc(var(--s)*4)}
+.f-landscape .frame{grid-template-columns:1.6fr 1fr;grid-template-rows:auto auto 1fr;grid-template-areas:"top top" "card star" "card body";gap:calc(var(--s)*2.6)}
+.box{border:var(--bw) solid var(--ink);box-shadow:var(--sh) var(--sh) 0 var(--ink);border-radius:calc(var(--s)*1.6)}
+.top{grid-area:top;display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);padding:calc(var(--s)*.8) calc(var(--s)*1.8);background:#fff;font-weight:700;font-size:calc(var(--s)*2.5)}
+.brand img{height:calc(var(--s)*4.2);max-width:calc(var(--s)*26)}
+.has-logo .brand{padding:calc(var(--s)*.6) calc(var(--s)*1.2)}
+.handle{padding:calc(var(--s)*.8) calc(var(--s)*1.8);background:var(--ink);color:#fff;border-radius:99px;font-size:max(calc(var(--s)*2),19px);font-weight:600}
+.card{grid-area:card;position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--s)*1.6);padding:calc(var(--s)*5) calc(var(--s)*4) calc(var(--s)*4);background:#fff;min-height:0}
+.f-landscape .card{padding:calc(var(--s)*4.4) calc(var(--s)*3.4) calc(var(--s)*3.4)}
+.tab{position:absolute;left:calc(var(--s)*3);top:0;translate:0 -50%;padding:calc(var(--s)*.6) calc(var(--s)*1.6);background:var(--ink);color:#fff;border-radius:calc(var(--s)*1);font-size:max(calc(var(--s)*1.9),19px);font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.title{font-size:calc(var(--s)*8.6);font-weight:700;line-height:1.02;letter-spacing:-.045em;text-transform:uppercase}
+.f-story .title{font-size:calc(var(--s)*9.6)}
+.f-landscape .title{font-size:calc(var(--s)*7)}
+.title em{font-style:normal;background:linear-gradient(transparent 12%,var(--secondary) 12%,var(--secondary) 92%,transparent 92%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.dots{display:flex;gap:calc(var(--s)*1);position:absolute;right:calc(var(--s)*2.4);top:calc(var(--s)*2)}
+.dots i{width:calc(var(--s)*1.6);aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);background:#fff}
+.dots i:nth-child(1){background:var(--primary)}.dots i:nth-child(2){background:var(--secondary)}
+.body{grid-area:body;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:calc(var(--s)*2);padding:calc(var(--s)*3) calc(var(--s)*3.4);background:var(--primary);color:var(--on-primary)}
+.f-landscape .body{padding:calc(var(--s)*2.4) calc(var(--s)*2.8);gap:calc(var(--s)*1.6)}
+.text{font-size:calc(var(--s)*2.7);font-weight:600;line-height:1.4}
+.f-landscape .text{font-size:calc(var(--s)*2.3)}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.2) calc(var(--s)*2.6);background:var(--secondary);color:var(--on-secondary);border:var(--bw) solid var(--ink);border-radius:calc(var(--s)*1.2);box-shadow:calc(var(--s)*.8) calc(var(--s)*.8) 0 var(--ink);font-size:calc(var(--s)*2.4);font-weight:700}
+.cta svg{width:1em;height:1em}
+.star{grid-area:star;position:relative;align-self:center;justify-self:center;width:calc(var(--s)*28);aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(var(--sh) var(--sh) 0 var(--ink));rotate:-8deg}
+.f-story .star{width:calc(var(--s)*32)}
+.f-landscape .star{width:calc(var(--s)*22)}
+.star::before,.star::after{content:"";position:absolute;inset:0;clip-path:polygon(50.0% 0.0%,57.8% 10.8%,69.1% 3.8%,72.2% 16.7%,85.4% 14.6%,83.3% 27.8%,96.2% 30.9%,89.2% 42.2%,100.0% 50.0%,89.2% 57.8%,96.2% 69.1%,83.3% 72.2%,85.4% 85.4%,72.2% 83.3%,69.1% 96.2%,57.8% 89.2%,50.0% 100.0%,42.2% 89.2%,30.9% 96.2%,27.8% 83.3%,14.6% 85.4%,16.7% 72.2%,3.8% 69.1%,10.8% 57.8%,0.0% 50.0%,10.8% 42.2%,3.8% 30.9%,16.7% 27.8%,14.6% 14.6%,27.8% 16.7%,30.9% 3.8%,42.2% 10.8%)}
+.star::before{background:var(--ink)}
+.star::after{inset:calc(var(--bw)*1.6);background:var(--secondary)}
+.badge{position:relative;z-index:1;max-width:66%;text-align:center;font-size:calc(var(--s)*6);font-weight:700;line-height:1;letter-spacing:-.04em;text-transform:uppercase;color:var(--on-secondary)}
+.f-landscape .badge{font-size:calc(var(--s)*4.8)}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="neo-brutal">
+  <div class="layer paper"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand box"><img data-image="logo" alt=""><span data-field="brand">Pixel Union</span></div>
+      <span class="handle" data-field="handle">@pixelunion</span>
+    </header>
+    <main class="card box">
+      <span class="tab" data-field="eyebrow">Drop 07</span>
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h1 class="title" data-field="title" data-fit="3">Design tools that <em>don't</em> get in your way</h1>
+    </main>
+    <div class="star" data-if="badge"><span class="badge" data-field="badge" data-fit="2" data-min=".5">New</span></div>
+    <section class="body box" data-if="body cta">
+      <p class="text" data-field="body" data-fit="4" data-min=".9">Twelve new components, a dark mode and a plugin API. Free for students.</p>
+      <span class="cta" data-if="cta"><span data-field="cta">Try it free</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </section>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

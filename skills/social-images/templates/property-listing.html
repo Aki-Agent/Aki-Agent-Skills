@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Property Listing</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Clean listing card: large rounded photo (painted house at dusk without it) with a status chip, price tag overlapping its edge, property name, pin location line, spec counters split by rules and a button",
+  "best_for": "Real estate listings (sale, rent, sold, open house), vacation rentals, hotel rooms, coworking spaces, venues for hire",
+  "fields": ["brand", "handle", "badge", "price", "eyebrow", "title", "location", "cta"],
+  "lists": { "items": "2-4 specs: { \"title\", \"text\" } (title is the number or value: \"3\", \"120 m²\"; text is the label: \"Bedrooms\")" },
+  "images": { "background": "recommended, the property photo", "logo": "optional" },
+  "accent": "*word* in title: primary color",
+  "colors": "tertiary is the background (keep it light); primary is the price tag, the pin and the spec values (keep it mid to dark); secondary is the status chip",
+  "notes": "badge is the status chip on the photo (\"For sale\", \"Sold\", \"Open house Sat 11 am\"); eyebrow is the small line above the title (property type); the button is hidden in square"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#0e3b43;--secondary:#f2c14e;--tertiary:#f5f3ee}
+/* DESIGN */
+#canvas{--ink:color-mix(in srgb,var(--primary) 30%,#101416);--deep:color-mix(in srgb,var(--primary) 85%,#000);background:var(--tertiary);color:var(--ink);--pad:calc(var(--s)*5.4)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*4.4)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top" "photo" "info";gap:calc(var(--s)*2.4)}
+.f-landscape .frame{grid-template-columns:1.15fr 1fr;grid-template-rows:auto 1fr;grid-template-areas:"photo top" "photo info";column-gap:calc(var(--s)*4.4);row-gap:calc(var(--s)*1.6)}
+.top{grid-area:top;display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:700;font-size:calc(var(--s)*2.5)}
+.brand img{height:calc(var(--s)*4.6);max-width:calc(var(--s)*28)}
+.handle{font-size:calc(var(--s)*2.2);font-weight:500;color:color-mix(in srgb,var(--ink) 85%,var(--tertiary))}
+.photo{grid-area:photo;position:relative;border-radius:calc(var(--s)*3);min-height:0}
+.pic{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background-color:var(--deep)}
+.no-background .pic{background:
+  radial-gradient(14% 14% at 78% 22%,color-mix(in srgb,var(--secondary) 80%,#fff) 0 60%,transparent 62%),
+  linear-gradient(180deg,color-mix(in srgb,var(--primary) 55%,#7aa6c2) 0%,color-mix(in srgb,var(--secondary) 45%,#f6d7b0) 72%,color-mix(in srgb,var(--primary) 70%,#2c4a2e) 72%)}
+.house{position:absolute;left:50%;bottom:28%;width:46%;aspect-ratio:2/1;translate:-50% 0;background:color-mix(in srgb,var(--deep) 90%,#fff);
+  box-shadow:inset 0 0 0 calc(var(--s)*.4) color-mix(in srgb,var(--deep) 70%,#fff)}
+.house::before{content:"";position:absolute;left:-6%;right:-6%;bottom:96%;height:60%;background:color-mix(in srgb,var(--deep) 80%,#000);clip-path:polygon(0 100%,38% 0,100% 0,100% 100%)}
+.house::after{content:"";position:absolute;left:14%;top:28%;width:72%;height:42%;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--secondary) 75%,#fff) 0 22%,transparent 22% 26%)}
+.has-background .house{display:none}
+.chip{position:absolute;left:calc(var(--s)*2.4);top:calc(var(--s)*2.4);padding:calc(var(--s)*.8) calc(var(--s)*1.8);border-radius:99px;background:var(--secondary);color:var(--on-secondary);font-size:max(calc(var(--s)*1.9),19px);font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tag{position:absolute;right:calc(var(--s)*2.4);bottom:0;translate:0 50%;padding:calc(var(--s)*1.3) calc(var(--s)*2.8);border-radius:calc(var(--s)*1.6);background:var(--primary);color:var(--on-primary);
+  font-size:calc(var(--s)*4.2);font-weight:700;letter-spacing:-.02em;box-shadow:0 calc(var(--s)*1.2) calc(var(--s)*3) color-mix(in srgb,var(--deep) 35%,transparent);white-space:nowrap}
+.f-landscape .tag{right:auto;left:calc(var(--s)*2.4);bottom:calc(var(--s)*2.4);translate:none;font-size:calc(var(--s)*3.6)}
+.info{grid-area:info;display:flex;flex-direction:column;gap:calc(var(--s)*1.4);padding-top:calc(var(--s)*2.6)}
+.f-landscape .info{padding-top:0;justify-content:center}
+.eyebrow{font-size:max(calc(var(--s)*2),19px);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 80%,var(--tertiary))}
+.title{font-size:calc(var(--s)*5.6);font-weight:700;line-height:1.05;letter-spacing:-.035em}
+.f-story .title{font-size:calc(var(--s)*6.4)}
+.f-landscape .title{font-size:calc(var(--s)*5)}
+.title em{font-style:normal;color:var(--deep)}
+.loc{display:flex;align-items:center;gap:calc(var(--s)*1);font-size:calc(var(--s)*2.4);font-weight:500;color:color-mix(in srgb,var(--ink) 88%,var(--tertiary))}
+.loc svg{flex:none;width:1.2em;height:1.2em;color:var(--deep)}
+.specs{list-style:none;display:flex;margin-top:calc(var(--s)*.8);padding-block:calc(var(--s)*1.6);border-block:2px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.specs li{flex:1;display:flex;flex-direction:column;gap:calc(var(--s)*.3);padding-inline:calc(var(--s)*2);border-left:2px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.specs li:first-child{border-left:0;padding-left:0}
+.specs b{font-size:calc(var(--s)*3.6);font-weight:700;line-height:1.1;color:var(--deep);white-space:nowrap}
+.f-landscape .specs b{font-size:calc(var(--s)*3)}
+.specs span{font-size:max(calc(var(--s)*1.9),19px);color:color-mix(in srgb,var(--ink) 82%,var(--tertiary))}
+.cta{align-self:flex-start;display:inline-flex;align-items:center;gap:calc(var(--s)*1);margin-top:calc(var(--s)*.6);padding:calc(var(--s)*1.2) calc(var(--s)*2.8);border-radius:99px;border:2px solid var(--ink);font-size:calc(var(--s)*2.3);font-weight:700}
+.cta svg{width:1em;height:1em}
+.f-square .cta{display:none}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="property-listing">
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Harbor &amp; Co. Realty</span></div>
+      <span class="handle" data-field="handle">@harborrealty</span>
+    </header>
+    <div class="photo">
+      <div class="pic cover" data-image="background"><i class="house" aria-hidden="true"></i></div>
+      <span class="chip" data-field="badge">For sale</span>
+      <span class="tag" data-field="price">$485,000</span>
+    </div>
+    <main class="info">
+      <span class="eyebrow" data-field="eyebrow">Townhouse · 2 floors</span>
+      <h1 class="title" data-field="title" data-fit="2">Bright corner home with a <em>garden</em></h1>
+      <span class="loc" data-if="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-field="location" data-fit="1">Maple Street 214 · Riverside</span></span>
+      <ul class="specs" data-list="items" data-min="2" data-max="4">
+        <li data-item><b data-item-field="title">3</b><span data-item-field="text">Bedrooms</span></li>
+        <li data-item><b data-item-field="title">2</b><span data-item-field="text">Bathrooms</span></li>
+        <li data-item><b data-item-field="title">148 m²</b><span data-item-field="text">Living area</span></li>
+      </ul>
+      <span class="cta" data-if="cta"><span data-field="cta">Book a visit</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </main>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

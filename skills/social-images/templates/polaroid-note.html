@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Polaroid Note</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Scrapbook page: dotted paper, tilted instant photo with washi tape and an italic caption (painted scene without photo), round stamp, big headline and a sticky note with a folded corner",
+  "best_for": "Behind the scenes, throwbacks, memories and anniversaries, travel diaries, personal stories, thank-you posts, community moments",
+  "fields": ["brand", "handle", "eyebrow", "title", "subtitle", "body"],
+  "images": { "photo": "recommended, the moment (square crop works best)", "logo": "optional" },
+  "accent": "*word* in title: primary color, italic serif",
+  "colors": "tertiary is the paper (keep it light); primary is the ink accent and the stamp (keep it mid to dark); secondary is the sticky note and the tape (text on the note switches to black or white)",
+  "notes": "subtitle is the handwritten-style caption under the photo (\"Summer 2019, our first stall\"); body goes on the sticky note; eyebrow goes in the round stamp (1-3 short words)"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#c2410c;--secondary:#fde68a;--tertiary:#f7f1e6}
+/* DESIGN */
+#canvas{--ink:color-mix(in srgb,var(--primary) 20%,#1d1712);--deep:color-mix(in srgb,var(--primary) 85%,#000);background:var(--tertiary);color:var(--ink);--pad:calc(var(--s)*6.4)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*5)}
+.paper{background-image:radial-gradient(circle,color-mix(in srgb,var(--ink) 16%,transparent) 0 calc(var(--s)*.22),transparent calc(var(--s)*.3));background-size:calc(var(--s)*3) calc(var(--s)*3)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:grid;grid-template-columns:41% 1fr;grid-template-rows:auto 1fr;grid-template-areas:"top top" "pola copy";column-gap:calc(var(--s)*5);row-gap:calc(var(--s)*3)}
+.f-portrait .frame,.f-story .frame{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;grid-template-areas:"top" "pola" "copy";row-gap:calc(var(--s)*4)}
+.f-landscape .frame{grid-template-columns:38% 1fr;row-gap:calc(var(--s)*2)}
+.top{grid-area:top;display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:700;font-size:calc(var(--s)*2.5)}
+.brand img{height:calc(var(--s)*4.6);max-width:calc(var(--s)*26)}
+.handle{font-size:calc(var(--s)*2.1);font-weight:500;color:color-mix(in srgb,var(--ink) 85%,var(--tertiary))}
+.pola{grid-area:pola;position:relative;align-self:center;justify-self:center;width:100%;max-width:calc(var(--s)*46);padding:calc(var(--s)*2) calc(var(--s)*2) calc(var(--s)*1.6);background:#fffdf8;rotate:-4deg;
+  box-shadow:0 calc(var(--s)*1.6) calc(var(--s)*3.6) rgba(40,25,10,.22),0 1px 2px rgba(40,25,10,.18);display:flex;flex-direction:column;gap:calc(var(--s)*1.4)}
+.f-portrait .pola{max-width:calc(var(--s)*50)}
+.f-story .pola{max-width:calc(var(--s)*62)}
+.f-landscape .pola{align-self:stretch;display:grid;grid-template-rows:1fr auto;max-width:none}
+.shot{position:relative;width:100%;aspect-ratio:1;background-color:color-mix(in srgb,var(--primary) 40%,#556)}
+.f-portrait .shot{aspect-ratio:5/4}
+.f-landscape .shot{aspect-ratio:auto;min-height:0}
+.no-photo .shot{background:
+  radial-gradient(16% 16% at 70% 30%,color-mix(in srgb,var(--secondary) 85%,#fff) 0 60%,transparent 62%),
+  radial-gradient(90% 40% at 30% 100%,color-mix(in srgb,var(--primary) 55%,#3d5a40) 0 60%,transparent 61%),
+  radial-gradient(80% 36% at 85% 100%,color-mix(in srgb,var(--primary) 35%,#2f4632) 0 60%,transparent 61%),
+  linear-gradient(180deg,color-mix(in srgb,var(--secondary) 35%,#9cc3d5) 0%,color-mix(in srgb,var(--secondary) 70%,#f7c59f) 100%)}
+.tape{position:absolute;top:calc(var(--s)*-2.2);left:50%;width:calc(var(--s)*16);height:calc(var(--s)*4.4);translate:-50% 0;rotate:3deg;
+  background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--secondary) 85%,transparent) 0 calc(var(--s)*1.2),color-mix(in srgb,var(--secondary) 60%,#fff 10%) calc(var(--s)*1.2) calc(var(--s)*2.4));opacity:.92;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0 2%,#000 2% 98%,transparent 98%);mask-image:linear-gradient(90deg,transparent 0 2%,#000 2% 98%,transparent 98%)}
+.caption{font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:calc(var(--s)*2.8);line-height:1.2;text-align:center;color:#2a221b}
+.f-landscape .caption{font-size:calc(var(--s)*2.4)}
+.copy{grid-area:copy;position:relative;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--s)*2.4);min-width:0}
+.f-portrait .copy,.f-story .copy{justify-content:flex-start}
+.stamp{position:absolute;right:0;top:0;width:calc(var(--s)*15);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;padding:calc(var(--s)*2);rotate:12deg;
+  border:3px solid var(--deep);box-shadow:inset 0 0 0 calc(var(--s)*.6) var(--tertiary),inset 0 0 0 calc(var(--s)*.6 + 2px) var(--deep);color:var(--deep);
+  font-size:max(calc(var(--s)*1.9),19px);font-weight:700;line-height:1.1;letter-spacing:.08em;text-transform:uppercase}
+.f-square .stamp{position:static;align-self:flex-start;rotate:-6deg}
+.f-portrait .stamp,.f-story .stamp{top:calc(var(--s)*-14);right:calc(var(--s)*-1)}
+.stamp>span{display:block;max-width:100%}
+.f-landscape .stamp{position:static;width:auto;aspect-ratio:auto;border-radius:99px;padding:calc(var(--s)*.8) calc(var(--s)*2);align-self:flex-start;rotate:-3deg;box-shadow:none}
+.title{font-size:calc(var(--s)*6.4);font-weight:700;line-height:1.04;letter-spacing:-.04em}
+.f-square .title{font-size:calc(var(--s)*5.8)}
+.f-square .note,.f-portrait .note,.f-story .note{max-width:none}
+.f-square .caption{font-size:calc(var(--s)*2.5)}
+.f-story .title{font-size:calc(var(--s)*7.4)}
+.f-landscape .title{font-size:calc(var(--s)*5.4)}
+.title em{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--deep)}
+.note{position:relative;align-self:flex-start;max-width:calc(var(--s)*44);padding:calc(var(--s)*2.4) calc(var(--s)*2.8);background:var(--secondary);color:var(--on-secondary);rotate:1.5deg;
+  font-size:calc(var(--s)*2.4);line-height:1.45;font-weight:500;box-shadow:0 calc(var(--s)*1) calc(var(--s)*2) rgba(40,25,10,.18);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--s)*3.4),calc(100% - var(--s)*3.4) 100%,0 100%)}
+.note::after{content:"";position:absolute;right:0;bottom:0;width:calc(var(--s)*3.4);aspect-ratio:1;background:linear-gradient(135deg,color-mix(in srgb,var(--secondary) 70%,#000) 0 50%,transparent 50%)}
+.f-landscape .note{font-size:calc(var(--s)*2.2);padding:calc(var(--s)*1.8) calc(var(--s)*2.4)}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="polaroid-note">
+  <div class="layer paper"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Fern &amp; Clay</span></div>
+      <span class="handle" data-field="handle">@fernandclay</span>
+    </header>
+    <figure class="pola">
+      <i class="tape" aria-hidden="true"></i>
+      <div class="shot cover" data-image="photo"></div>
+      <figcaption class="caption" data-field="subtitle" data-fit="3">Spring 2019, our very first market stall</figcaption>
+    </figure>
+    <main class="copy">
+      <span class="stamp" data-if="eyebrow"><span data-field="eyebrow" data-fit="3">Since 2019</span></span>
+      <h1 class="title" data-field="title" data-fit="3">Five years of <em>muddy hands</em> and full hearts</h1>
+      <p class="note" data-field="body" data-fit="4">Thank you for every mug, every class and every kind word. Tea is on us this Saturday.</p>
+    </main>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

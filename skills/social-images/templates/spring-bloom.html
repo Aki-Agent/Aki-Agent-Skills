@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spring Bloom</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Soft blush paper, tall arch window (photo inside it, or a painted flower bouquet without photo), scattered blossoms and leaves, serif headline with a highlighter accent",
+  "best_for": "Mother's Day, Women's Day, Easter, spring launches, weddings, florists, beauty and wellness",
+  "fields": ["brand", "handle", "eyebrow", "title", "subtitle", "cta"],
+  "images": { "photo": "optional, shown in the arch (person, bouquet, product)", "logo": "optional" },
+  "accent": "*word* in title: italic with a secondary highlighter stroke",
+  "colors": "tertiary is the paper, keep it light; primary is the ink, button and leaves, keep it dark; secondary is the blossoms and highlighter"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#6b1d44;--secondary:#f59ab8;--tertiary:#fdf0ea}
+/* DESIGN */
+#canvas{background:var(--tertiary);color:var(--primary);--pad:calc(var(--s)*7);--leaf:color-mix(in srgb,var(--primary) 55%,var(--tertiary))}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*5.6)}
+.tone{background:radial-gradient(60% 50% at 85% 15%,color-mix(in srgb,var(--secondary) 30%,transparent) 0%,transparent 70%),radial-gradient(50% 40% at 0% 100%,color-mix(in srgb,var(--secondary) 18%,transparent) 0%,transparent 70%)}
+.fl{position:absolute;width:calc(var(--s)*var(--z));aspect-ratio:1;color:var(--c,var(--secondary));rotate:var(--r,0deg)}
+.fl svg{display:block;width:100%;height:100%}
+.arch{position:absolute;right:var(--pad);top:50%;translate:0 -50%;width:calc(var(--s)*38);aspect-ratio:3/4.3;border-radius:999px 999px calc(var(--s)*2) calc(var(--s)*2);overflow:hidden;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--secondary) 35%,var(--tertiary)) 0%,color-mix(in srgb,var(--secondary) 60%,var(--tertiary)) 100%);
+  box-shadow:0 0 0 calc(var(--s)*1) var(--tertiary),0 0 0 calc(var(--s)*1.3) color-mix(in srgb,var(--primary) 40%,var(--tertiary))}
+.f-portrait .arch{left:50%;right:auto;top:calc(var(--s)*13);translate:-50% 0;width:calc(var(--s)*40);aspect-ratio:4/4.1}
+.f-story .arch{left:50%;right:auto;top:calc(var(--s)*35);translate:-50% 0;width:calc(var(--s)*52);aspect-ratio:3/3.4}
+.f-landscape .arch{width:calc(var(--s)*40);aspect-ratio:3/3.6}
+.arch .pic{position:absolute;inset:0}
+.no-photo .arch .pic{display:none}
+.has-photo .arch .bouquet{display:none}
+.bouquet{position:absolute;inset:0}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:700;font-size:calc(var(--s)*2.5)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:calc(var(--s)*2.2);font-weight:500}
+.copy{margin-block:auto;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*2);max-width:50%}
+.f-portrait .copy,.f-story .copy{margin:auto auto 0;align-items:center;text-align:center;max-width:100%}
+.f-landscape .copy{max-width:54%}
+.eyebrow{display:inline-flex;align-items:center;gap:calc(var(--s)*1.2);font-size:max(calc(var(--s)*2),19px);font-weight:600;letter-spacing:.24em;text-transform:uppercase}
+.eyebrow::before,.f-portrait .eyebrow::after,.f-story .eyebrow::after{content:"";width:calc(var(--s)*1.4);aspect-ratio:1;border-radius:50%;background:var(--secondary);box-shadow:0 0 0 calc(var(--s)*.5) color-mix(in srgb,var(--secondary) 35%,transparent)}
+.title{font-family:'DM Serif Display',Georgia,serif;font-size:calc(var(--s)*8.8);line-height:1.02;letter-spacing:-.01em}
+.f-portrait .title{font-size:calc(var(--s)*9)}
+.f-story .title{font-size:calc(var(--s)*10.5)}
+.f-landscape .title{font-size:calc(var(--s)*7.6)}
+.title em{font-style:italic;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--secondary) 70%,var(--tertiary)) 62%,color-mix(in srgb,var(--secondary) 70%,var(--tertiary)) 92%,transparent 92%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.subtitle{font-size:calc(var(--s)*2.7);line-height:1.45;color:color-mix(in srgb,var(--primary) 85%,var(--tertiary));max-width:calc(var(--s)*64)}
+.f-landscape .subtitle{font-size:calc(var(--s)*2.3)}
+.cta{margin-top:calc(var(--s)*1);display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.4) calc(var(--s)*3.2);border-radius:99px;background:var(--primary);color:var(--on-primary);font-size:calc(var(--s)*2.4);font-weight:600}
+.cta svg{width:1em;height:1em}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="spring-bloom">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="bloom" viewBox="-50 -50 100 100"><g fill="currentColor"><ellipse cx="0" cy="-25" rx="16" ry="24"/><ellipse cx="0" cy="-25" rx="16" ry="24" transform="rotate(72)"/><ellipse cx="0" cy="-25" rx="16" ry="24" transform="rotate(144)"/><ellipse cx="0" cy="-25" rx="16" ry="24" transform="rotate(216)"/><ellipse cx="0" cy="-25" rx="16" ry="24" transform="rotate(288)"/></g><circle r="11" fill="#fff" opacity=".55"/><circle r="6" fill="currentColor"/></symbol>
+    <symbol id="leaf" viewBox="0 0 40 100"><path d="M20 100C20 70 2 55 2 32 2 14 12 4 20 0c8 4 18 14 18 32 0 23-18 38-18 68z" fill="currentColor"/><path d="M20 96V10" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" fill="none"/></symbol>
+  </svg>
+  <div class="layer tone"></div>
+  <div class="fl" aria-hidden="true" style="left:-4%;bottom:-4%;--z:16;--r:12deg"><svg><use href="#bloom"/></svg></div>
+  <div class="fl" aria-hidden="true" style="left:44%;top:5%;--z:6;--c:color-mix(in srgb,var(--secondary) 55%,var(--tertiary))"><svg><use href="#bloom"/></svg></div>
+  <div class="fl" aria-hidden="true" style="right:2%;bottom:-4%;--z:14;--r:-20deg;--c:color-mix(in srgb,var(--secondary) 70%,var(--primary))"><svg><use href="#bloom"/></svg></div>
+  <div class="fl" aria-hidden="true" style="right:15%;bottom:3%;--z:5;--c:var(--leaf);--r:40deg"><svg><use href="#leaf"/></svg></div>
+  <div class="arch" aria-hidden="true">
+    <div class="bouquet">
+      <div class="fl" style="left:12%;top:62%;--z:14;--c:var(--leaf);--r:-28deg"><svg><use href="#leaf"/></svg></div>
+      <div class="fl" style="left:56%;top:60%;--z:14;--c:var(--leaf);--r:30deg"><svg><use href="#leaf"/></svg></div>
+      <div class="fl" style="left:34%;top:66%;--z:16;--c:color-mix(in srgb,var(--leaf) 70%,#000);--r:4deg"><svg><use href="#leaf"/></svg></div>
+      <div class="fl" style="left:8%;top:30%;--z:17;--c:var(--primary);--r:10deg"><svg><use href="#bloom"/></svg></div>
+      <div class="fl" style="left:44%;top:24%;--z:20;--c:var(--secondary);--r:-8deg"><svg><use href="#bloom"/></svg></div>
+      <div class="fl" style="left:30%;top:46%;--z:15;--c:color-mix(in srgb,var(--secondary) 50%,#fff);--r:30deg"><svg><use href="#bloom"/></svg></div>
+      <div class="fl" style="left:62%;top:44%;--z:11;--c:color-mix(in srgb,var(--secondary) 60%,var(--primary));--r:18deg"><svg><use href="#bloom"/></svg></div>
+    </div>
+    <div class="pic cover" data-image="photo"></div>
+  </div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Petal &amp; Stem</span></div>
+      <span class="handle" data-field="handle">@petalandstem</span>
+    </header>
+    <main class="copy">
+      <span class="eyebrow" data-field="eyebrow">Mother's Day</span>
+      <h1 class="title" data-field="title" data-fit="3">For the one who made us <em>bloom</em></h1>
+      <p class="subtitle" data-field="subtitle" data-fit="3">Seasonal bouquets with a handwritten card, delivered on Sunday morning.</p>
+      <span class="cta" data-if="cta"><span data-field="cta">Order a bouquet</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </main>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

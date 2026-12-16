@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Halloween</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Haunted night: glowing full moon with bat silhouettes, spider web in the corner, dark rolling hills, heavy uppercase headline with a pumpkin-orange accent",
+  "best_for": "Halloween parties and promos, spooky seasonal offers, horror movie nights, Friday the 13th, autumn events",
+  "fields": ["brand", "handle", "eyebrow", "title", "subtitle", "time", "cta"],
+  "images": { "logo": "optional" },
+  "accent": "*word* in title: secondary color",
+  "colors": "primary is the night (always darkened); secondary is the accent, moon glow and button; tertiary is the eyebrow chip (slime green by default)",
+  "notes": "time is a date or hours line with a clock icon; null hides it"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#2a1450;--secondary:#ff7a1a;--tertiary:#b6f03c}
+/* DESIGN */
+#canvas{--bg:color-mix(in srgb,var(--primary) 55%,#000);background:var(--bg);color:#fff;--pad:calc(var(--s)*7)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*5.6)}
+.tone{background:radial-gradient(60% 50% at 80% 30%,color-mix(in srgb,var(--primary) 80%,#fff 8%) 0%,transparent 70%)}
+.stars{background-image:radial-gradient(circle,rgba(255,255,255,.6) 0 1.1px,transparent 1.9px);background-size:109px 97px;background-position:31px 17px;-webkit-mask-image:linear-gradient(#000,transparent 60%);mask-image:linear-gradient(#000,transparent 60%)}
+.moon{position:absolute;aspect-ratio:1;width:calc(var(--s)*44);right:-6%;top:10%}
+.f-portrait .moon{width:calc(var(--s)*50);right:6%;top:9%}
+.f-story .moon{width:calc(var(--s)*60);right:5%;top:14%}
+.f-landscape .moon{width:calc(var(--s)*44);right:4%;top:50%;translate:0 -50%}
+.disc{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 30% 34%,rgba(0,0,0,.08) 0 7%,transparent 7.5%),radial-gradient(circle at 62% 62%,rgba(0,0,0,.07) 0 11%,transparent 11.5%),radial-gradient(circle at 68% 26%,rgba(0,0,0,.06) 0 5%,transparent 5.5%),
+    radial-gradient(circle at 40% 35%,#fffaf0 0,color-mix(in srgb,var(--secondary) 22%,#fff4dc) 55%,color-mix(in srgb,var(--secondary) 45%,#f6d9a8) 100%);
+  box-shadow:0 0 calc(var(--s)*8) color-mix(in srgb,var(--secondary) 55%,transparent),0 0 calc(var(--s)*24) color-mix(in srgb,var(--secondary) 30%,transparent)}
+.bat{position:absolute;color:color-mix(in srgb,var(--primary) 25%,#07040d)}
+.bat svg{display:block;width:100%;height:auto}
+.web{position:absolute;left:0;top:0;width:calc(var(--s)*26);color:rgba(255,255,255,.2)}
+.f-story .web{width:calc(var(--s)*34)}
+.web svg{display:block;width:100%;height:auto}
+.hills{position:absolute;left:0;right:0;bottom:0;height:24%}
+.f-landscape .hills{height:26%}
+.hills svg{position:absolute;inset:0;width:100%;height:100%}
+.hills .h1{color:color-mix(in srgb,var(--primary) 45%,#000)}
+.hills .h2{color:color-mix(in srgb,var(--primary) 22%,#050208)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:700;font-size:calc(var(--s)*2.5)}
+.top img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.copy{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*1.8);max-width:62%}
+.f-portrait .copy,.f-story .copy{max-width:100%}
+.f-landscape .copy{max-width:56%;margin-block:auto}
+.eyebrow{padding:calc(var(--s)*.8) calc(var(--s)*2);border-radius:calc(var(--s)*.8);background:var(--tertiary);color:var(--on-tertiary);font-size:max(calc(var(--s)*2),19px);font-weight:700;letter-spacing:.16em;text-transform:uppercase;rotate:-2deg}
+.title{font-size:calc(var(--s)*9);font-weight:700;line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
+.f-story .title{font-size:calc(var(--s)*11)}
+.f-landscape .title{font-size:calc(var(--s)*7.4)}
+.title em{font-style:normal;color:var(--secondary)}
+.subtitle{font-size:calc(var(--s)*2.7);line-height:1.4;color:color-mix(in srgb,#fff 84%,var(--primary));max-width:calc(var(--s)*68)}
+.f-landscape .subtitle{font-size:calc(var(--s)*2.3)}
+.time{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-size:calc(var(--s)*2.5);font-weight:600}
+.time svg{width:1.1em;height:1.1em;color:var(--secondary);flex:none}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*3);margin-top:calc(var(--s)*4)}
+.f-landscape .bottom{margin-top:0}
+.cta{padding:calc(var(--s)*1.4) calc(var(--s)*3.2);border-radius:99px;background:var(--secondary);color:var(--on-secondary);font-size:calc(var(--s)*2.4);font-weight:700;box-shadow:0 0 calc(var(--s)*4) color-mix(in srgb,var(--secondary) 45%,transparent)}
+.handle{font-size:calc(var(--s)*2.2);font-weight:500;color:color-mix(in srgb,#fff 84%,var(--primary))}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="halloween">
+  <div class="layer tone"></div>
+  <div class="layer stars"></div>
+  <div class="web" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke">
+    <defs><path id="ring" d="M30 0Q26.8 3.5 29 7.8Q24.9 10.3 26 15Q21.4 16.4 21.2 21.2Q16.4 21.4 15 26Q10.3 24.9 7.8 29Q3.5 26.8 0 30"/></defs>
+    <path d="M0 0L120 0M0 0L116 31M0 0L104 60M0 0L85 85M0 0L60 104M0 0L31 116M0 0L0 120"/>
+    <use href="#ring"/><use href="#ring" transform="scale(1.9)" stroke-width=".74"/><use href="#ring" transform="scale(2.8)" stroke-width=".5"/><use href="#ring" transform="scale(3.7)" stroke-width=".38"/>
+  </svg></div>
+  <div class="moon" aria-hidden="true">
+    <i class="disc"></i>
+    <span class="bat" style="left:-8%;top:18%;width:30%;rotate:-12deg"><svg viewBox="0 0 24 12" fill="currentColor"><path d="M12 4.2C11.4 2.8 10.4 2 10.4 2s.2 1-.2 1.5C9.4 2.4 7.6 1.6 5 1.8c1.2.8 1.8 2 1.6 3.2C5.3 4.4 3.2 4.2 1 5.2c2.2.8 3.6 2.6 3.8 4.4 1.2-1.2 3.6-1.8 5.2-.8.4-.8 1.2-1.2 2-1.2s1.6.4 2 1.2c1.6-1 4-.4 5.2.8.2-1.8 1.6-3.6 3.8-4.4-2.2-1-4.3-.8-5.6-.2-.2-1.2.4-2.4 1.6-3.2-2.6-.2-4.4.6-5.2 1.7-.4-.5-.2-1.5-.2-1.5s-1 .8-1.6 2.2z"/></svg></span>
+    <span class="bat" style="left:52%;top:44%;width:20%;rotate:10deg"><svg viewBox="0 0 24 12" fill="currentColor"><path d="M12 4.2C11.4 2.8 10.4 2 10.4 2s.2 1-.2 1.5C9.4 2.4 7.6 1.6 5 1.8c1.2.8 1.8 2 1.6 3.2C5.3 4.4 3.2 4.2 1 5.2c2.2.8 3.6 2.6 3.8 4.4 1.2-1.2 3.6-1.8 5.2-.8.4-.8 1.2-1.2 2-1.2s1.6.4 2 1.2c1.6-1 4-.4 5.2.8.2-1.8 1.6-3.6 3.8-4.4-2.2-1-4.3-.8-5.6-.2-.2-1.2.4-2.4 1.6-3.2-2.6-.2-4.4.6-5.2 1.7-.4-.5-.2-1.5-.2-1.5s-1 .8-1.6 2.2z"/></svg></span>
+    <span class="bat" style="left:30%;top:-10%;width:13%;rotate:-4deg"><svg viewBox="0 0 24 12" fill="currentColor"><path d="M12 4.2C11.4 2.8 10.4 2 10.4 2s.2 1-.2 1.5C9.4 2.4 7.6 1.6 5 1.8c1.2.8 1.8 2 1.6 3.2C5.3 4.4 3.2 4.2 1 5.2c2.2.8 3.6 2.6 3.8 4.4 1.2-1.2 3.6-1.8 5.2-.8.4-.8 1.2-1.2 2-1.2s1.6.4 2 1.2c1.6-1 4-.4 5.2.8.2-1.8 1.6-3.6 3.8-4.4-2.2-1-4.3-.8-5.6-.2-.2-1.2.4-2.4 1.6-3.2-2.6-.2-4.4.6-5.2 1.7-.4-.5-.2-1.5-.2-1.5s-1 .8-1.6 2.2z"/></svg></span>
+  </div>
+  <div class="hills" aria-hidden="true">
+    <svg class="h1" viewBox="0 0 100 30" preserveAspectRatio="none" fill="currentColor"><path d="M0 30V12C12 6 22 5 34 10S56 17 70 9 90 3 100 8V30Z"/></svg>
+    <svg class="h2" viewBox="0 0 100 30" preserveAspectRatio="none" fill="currentColor"><path d="M0 30V20C14 14 26 13 40 18S62 24 76 18 92 13 100 16V30Z"/></svg>
+  </div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="top"><img data-image="logo" alt=""><span data-field="brand">The Lantern Bar</span></header>
+    <main class="copy">
+      <span class="eyebrow" data-field="eyebrow">October 31</span>
+      <h1 class="title" data-field="title" data-fit="3">Spooky <em>night</em> party</h1>
+      <p class="subtitle" data-field="subtitle" data-fit="3">Costume contest, witch's brew cocktails and a live DJ until late.</p>
+      <p class="time" data-if="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-field="time">Friday · 9 pm to 3 am</span></p>
+    </main>
+    <footer class="bottom">
+      <span class="cta" data-field="cta">Book a table</span>
+      <span class="handle" data-field="handle">@lanternbar</span>
+    </footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

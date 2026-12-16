@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Valentine</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Deep rose field, large layered heart (photo inside it when given), floating outline hearts, italic serif headline, soft pill button",
+  "best_for": "Valentine's Day, Galentine's, anniversaries, weddings, love-themed offers, Mother's Day (recolor)",
+  "fields": ["brand", "handle", "eyebrow", "title", "subtitle", "cta"],
+  "images": { "photo": "optional, shown inside the heart (couple, gift, product)", "logo": "optional" },
+  "accent": "*word* in title: secondary color, italic serif",
+  "colors": "primary is the background, keep it dark; secondary is the accent, the heart and button; tertiary is the back heart and outline hearts"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#8a1538;--secondary:#ffc2cf;--tertiary:#ff5c86}
+/* DESIGN */
+#canvas{background:var(--primary);color:var(--on-primary);--pad:calc(var(--s)*7);
+  --heart:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'><path d='M12 21.6 10.3 20C4.2 14.5.2 10.9.2 6.4.2 2.8 3 0 6.6 0c2 0 4 1 5.4 2.5C13.4 1 15.4 0 17.4 0 21 0 23.8 2.8 23.8 6.4c0 4.5-4 8.1-10.1 13.6z'/></svg>")}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*5.6)}
+.tone{background:radial-gradient(70% 60% at 78% 40%,color-mix(in srgb,var(--primary) 80%,#fff 10%) 0%,transparent 70%),radial-gradient(60% 50% at 0% 100%,color-mix(in srgb,var(--primary) 70%,#000) 0%,transparent 70%)}
+.f-portrait .tone,.f-story .tone{background:radial-gradient(70% 45% at 50% 25%,color-mix(in srgb,var(--primary) 80%,#fff 10%) 0%,transparent 70%),radial-gradient(70% 40% at 50% 100%,color-mix(in srgb,var(--primary) 70%,#000) 0%,transparent 70%)}
+.hearts{position:absolute;width:calc(var(--s)*50);aspect-ratio:24/22;right:calc(var(--s)*2);top:50%;translate:0 -50%}
+.f-square .hearts{width:calc(var(--s)*46);right:calc(var(--s)*-4);top:44%}
+.f-portrait .hearts{width:calc(var(--s)*54);right:auto;left:50%;top:calc(var(--s)*12);translate:-50% 0}
+.f-story .hearts{width:calc(var(--s)*64);right:auto;left:50%;top:calc(var(--s)*26);translate:-50% 0}
+.f-landscape .hearts{width:calc(var(--s)*52);right:calc(var(--s)*3)}
+.hearts i{position:absolute;inset:0;-webkit-mask:var(--heart) center/contain no-repeat;mask:var(--heart) center/contain no-repeat}
+.hearts .back{background:var(--tertiary);rotate:-12deg;translate:-9% 4%;scale:.9}
+.hearts .front{background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--secondary) 55%,#fff) 0,var(--secondary) 45%,color-mix(in srgb,var(--secondary) 75%,var(--tertiary)) 100%);rotate:6deg;filter:drop-shadow(0 calc(var(--s)*2) calc(var(--s)*4) rgba(0,0,0,.3))}
+.hearts .pic{rotate:6deg}
+.no-photo .hearts .pic{display:none}
+.hearts .shine{rotate:6deg;background:radial-gradient(40% 30% at 30% 22%,rgba(255,255,255,.4),transparent 70%)}
+.float{position:absolute;color:var(--tertiary);opacity:1}
+.float svg{display:block;width:100%;height:100%}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:700;font-size:calc(var(--s)*2.5)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:calc(var(--s)*2.2);font-weight:500;color:color-mix(in srgb,var(--on-primary) 84%,var(--primary))}
+.copy{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*1.8);max-width:58%}
+.f-portrait .copy,.f-story .copy{align-items:center;text-align:center;max-width:100%;margin-inline:auto}
+.f-landscape .copy{max-width:52%;margin-block:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:calc(var(--s)*1);font-size:max(calc(var(--s)*2),19px);font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--secondary)}
+.eyebrow svg{width:1em;height:1em;flex:none}
+.title{font-family:'DM Serif Display',Georgia,serif;font-size:calc(var(--s)*9.6);line-height:1;letter-spacing:-.01em}
+.f-portrait .title{font-size:calc(var(--s)*10)}
+.f-story .title{font-size:calc(var(--s)*11.5)}
+.f-landscape .title{font-size:calc(var(--s)*8)}
+.title em{font-style:italic;color:var(--secondary)}
+.subtitle{font-size:calc(var(--s)*2.7);line-height:1.4;color:color-mix(in srgb,var(--on-primary) 86%,var(--primary));max-width:calc(var(--s)*66)}
+.f-landscape .subtitle{font-size:calc(var(--s)*2.3)}
+.cta{margin-top:calc(var(--s)*1.2);display:inline-flex;align-items:center;padding:calc(var(--s)*1.4) calc(var(--s)*3.2);border-radius:99px;background:var(--secondary);color:var(--on-secondary);font-size:calc(var(--s)*2.4);font-weight:600;box-shadow:0 calc(var(--s)*1) calc(var(--s)*3) rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="valentine">
+  <div class="layer tone"></div>
+  <div class="float" aria-hidden="true" style="left:6%;top:18%;width:calc(var(--s)*4);rotate:-14deg"><svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20.4 10.8 19.3C5 14 1.4 10.7 1.4 6.6 1.4 3.4 3.8 1 7 1c1.8 0 3.6.9 5 2.3C13.4 1.9 15.2 1 17 1c3.2 0 5.6 2.4 5.6 5.6 0 4.1-3.6 7.4-9.4 12.7z"/></svg></div>
+  <div class="float" aria-hidden="true" style="left:47%;top:7%;width:calc(var(--s)*2.6);rotate:12deg"><svg viewBox="0 0 24 22" fill="currentColor"><path d="M12 21.6 10.3 20C4.2 14.5.2 10.9.2 6.4.2 2.8 3 0 6.6 0c2 0 4 1 5.4 2.5C13.4 1 15.4 0 17.4 0 21 0 23.8 2.8 23.8 6.4c0 4.5-4 8.1-10.1 13.6z"/></svg></div>
+  <div class="float" aria-hidden="true" style="left:92%;top:88%;width:calc(var(--s)*3.4);rotate:18deg"><svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20.4 10.8 19.3C5 14 1.4 10.7 1.4 6.6 1.4 3.4 3.8 1 7 1c1.8 0 3.6.9 5 2.3C13.4 1.9 15.2 1 17 1c3.2 0 5.6 2.4 5.6 5.6 0 4.1-3.6 7.4-9.4 12.7z"/></svg></div>
+  <div class="hearts" aria-hidden="true"><i class="back"></i><i class="front"></i><i class="pic cover" data-image="photo"></i><i class="shine"></i></div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Rosé Bakery</span></div>
+      <span class="handle" data-field="handle">@rosebakery</span>
+    </header>
+    <main class="copy">
+      <span class="eyebrow" data-if="eyebrow"><svg viewBox="0 0 24 22" fill="currentColor"><path d="M12 21.6 10.3 20C4.2 14.5.2 10.9.2 6.4.2 2.8 3 0 6.6 0c2 0 4 1 5.4 2.5C13.4 1 15.4 0 17.4 0 21 0 23.8 2.8 23.8 6.4c0 4.5-4 8.1-10.1 13.6z"/></svg><span data-field="eyebrow">February 14</span></span>
+      <h1 class="title" data-field="title" data-fit="3">Baked with <em>love</em>, made for two</h1>
+      <p class="subtitle" data-field="subtitle" data-fit="3">Heart cakes and boxes of six, ready to pick up from February 12.</p>
+      <span class="cta" data-field="cta">Order your box</span>
+    </main>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App Showcase</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Product hero: deep gradient with a glow and concentric rings, tilted phone mockup bleeding off the edge with the screenshot (a drawn app screen without it), floating notification card, headline, check-marked features and a pill button",
+  "best_for": "App launches and updates, SaaS features, digital products, online courses, newsletters, any screen worth showing",
+  "fields": ["brand", "handle", "eyebrow", "title", "body", "badge", "cta"],
+  "lists": { "items": "2-3 short features: strings" },
+  "images": { "photo": "optional, a phone screenshot (9:19.5, portrait)", "logo": "optional" },
+  "accent": "*word* in title: secondary color",
+  "colors": "primary is the background (always darkened); secondary is the glow, the checks and the accent, keep it light or saturated; tertiary is the button and the notification dot",
+  "notes": "badge is the floating notification next to the phone (\"+38% weekly users\"); keep features under ~40 characters; the feature list is hidden in portrait and story, where the phone takes the lower half"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#2b1d6b;--secondary:#7cf5c4;--tertiary:#ffffff}
+/* DESIGN */
+#canvas{--bg:color-mix(in srgb,var(--primary) 62%,#05040c);background:var(--bg);color:#fff;--pad:calc(var(--s)*6.4)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*5.2)}
+.tone{background:radial-gradient(45% 45% at 80% 70%,color-mix(in srgb,var(--secondary) 34%,transparent) 0,transparent 70%),radial-gradient(60% 50% at 0% 0%,color-mix(in srgb,var(--primary) 75%,#fff 10%) 0,transparent 70%)}
+.f-portrait .tone,.f-story .tone{background:radial-gradient(60% 35% at 50% 85%,color-mix(in srgb,var(--secondary) 34%,transparent) 0,transparent 70%),radial-gradient(60% 40% at 0% 0%,color-mix(in srgb,var(--primary) 75%,#fff 10%) 0,transparent 70%)}
+.rings{position:absolute;right:calc(var(--s)*-20);bottom:calc(var(--s)*-26);width:calc(var(--s)*90);aspect-ratio:1;border-radius:50%;
+  background:repeating-radial-gradient(circle,transparent 0 calc(var(--s)*7),color-mix(in srgb,#fff 9%,transparent) calc(var(--s)*7) calc(var(--s)*7.2))}
+.f-portrait .rings,.f-story .rings{right:50%;translate:50% 0}
+.phone{position:absolute;right:calc(var(--s)*4);top:calc(var(--s)*20);width:calc(var(--s)*38);aspect-ratio:9/19;border-radius:calc(var(--s)*6);padding:calc(var(--s)*1.4);
+  background:linear-gradient(145deg,#3a3a46,#121218);box-shadow:0 calc(var(--s)*4) calc(var(--s)*8) rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.12);rotate:8deg}
+.f-portrait .phone{right:auto;left:50%;top:auto;bottom:calc(var(--s)*-34);translate:-50% 0;width:calc(var(--s)*44);rotate:0deg}
+.f-story .phone{right:auto;left:50%;top:auto;bottom:calc(var(--s)*-24);translate:-50% 0;width:calc(var(--s)*50);rotate:0deg}
+.f-landscape .phone{right:calc(var(--s)*8);top:calc(var(--s)*8);width:calc(var(--s)*34)}
+.screen{position:absolute;inset:calc(var(--s)*1.4);border-radius:calc(var(--s)*4.8);overflow:hidden;background-color:#f4f5fb;background-position:top center}
+.screen::before{content:"";position:absolute;left:50%;top:calc(var(--s)*1.4);width:28%;height:calc(var(--s)*2.6);translate:-50% 0;border-radius:99px;background:#0b0b10;z-index:1}
+.ui{position:absolute;inset:0;padding:calc(var(--s)*6) calc(var(--s)*2.4) 0;display:flex;flex-direction:column;gap:calc(var(--s)*1.6)}
+.has-photo .ui{display:none}
+.ui i{display:block;border-radius:calc(var(--s)*1.6)}
+.ui .hero{height:24%;background:linear-gradient(135deg,var(--primary),color-mix(in srgb,var(--primary) 50%,var(--secondary)))}
+.ui .bar{height:calc(var(--s)*1.6);width:70%;background:#d9dbe7}
+.ui .bar.s{width:45%}
+.ui .row{height:11%;background:#fff;box-shadow:0 2px 8px rgba(20,20,40,.08);position:relative}
+.ui .row::before{content:"";position:absolute;left:8%;top:50%;width:18%;aspect-ratio:1;translate:0 -50%;border-radius:30%;background:color-mix(in srgb,var(--secondary) 70%,#fff)}
+.ui .chart{height:20%;background:linear-gradient(0deg,color-mix(in srgb,var(--secondary) 45%,#fff) 0 30%,transparent 30%) 8% 100%/12% 100% no-repeat,linear-gradient(0deg,color-mix(in srgb,var(--secondary) 60%,#fff) 0 55%,transparent 55%) 30% 100%/12% 100% no-repeat,linear-gradient(0deg,var(--secondary) 0 80%,transparent 80%) 52% 100%/12% 100% no-repeat,linear-gradient(0deg,color-mix(in srgb,var(--primary) 70%,#fff) 0 95%,transparent 95%) 74% 100%/12% 100% no-repeat,#fff}
+.notif{position:absolute;right:calc(var(--s)*30);top:calc(var(--s)*60);display:flex;align-items:center;gap:calc(var(--s)*1.2);padding:calc(var(--s)*1.4) calc(var(--s)*2);border-radius:calc(var(--s)*2);
+  background:#fff;color:#16161d;box-shadow:0 calc(var(--s)*2) calc(var(--s)*5) rgba(0,0,0,.4);font-size:max(calc(var(--s)*2),19px);font-weight:700;white-space:nowrap;rotate:-4deg}
+.notif::before{content:"";flex:none;width:calc(var(--s)*1.6);aspect-ratio:1;border-radius:50%;background:var(--tertiary);box-shadow:0 0 0 calc(var(--s)*.6) color-mix(in srgb,var(--tertiary) 30%,transparent),0 0 0 2px #16161d}
+.f-square .notif{top:calc(var(--s)*72);right:calc(var(--s)*26)}
+.f-portrait .notif{right:auto;left:calc(var(--s)*6);top:auto;bottom:calc(var(--s)*14)}
+.f-story .notif{right:auto;left:calc(var(--s)*6);top:auto;bottom:calc(var(--s)*30)}
+.f-landscape .notif{top:auto;bottom:calc(var(--s)*8);right:calc(var(--s)*32)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column;gap:calc(var(--s)*1.8);max-width:calc(var(--w)*.56)}
+.f-portrait .frame,.f-story .frame{max-width:none;align-items:center;text-align:center}
+.f-portrait .frame{bottom:calc(var(--h)*.42)}
+#canvas.f-story .frame{bottom:calc(var(--h)*.5)}
+.f-landscape .frame{max-width:calc(var(--w)*.52)}
+.top{display:flex;align-items:center;gap:calc(var(--s)*2);justify-content:space-between;width:100%}
+.f-square .top,.f-landscape .top{width:calc(var(--w) - var(--pad)*2)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:700;font-size:calc(var(--s)*2.5)}
+.brand img{height:calc(var(--s)*4.6);max-width:calc(var(--s)*26)}
+.handle{font-size:calc(var(--s)*2.1);font-weight:500;color:color-mix(in srgb,#fff 80%,var(--primary))}
+.copy{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:inherit;gap:calc(var(--s)*1.8)}
+.eyebrow{display:inline-flex;padding:calc(var(--s)*.7) calc(var(--s)*1.6);border-radius:99px;border:1px solid color-mix(in srgb,var(--secondary) 60%,transparent);color:var(--secondary);font-size:max(calc(var(--s)*1.9),19px);font-weight:600;letter-spacing:.08em}
+.title{font-size:calc(var(--s)*6.6);font-weight:700;line-height:1.03;letter-spacing:-.04em}
+.f-story .title{font-size:calc(var(--s)*7.6)}
+.f-landscape .title{font-size:calc(var(--s)*5.6)}
+.title em{font-style:normal;color:var(--secondary)}
+.body{font-size:calc(var(--s)*2.4);line-height:1.45;color:color-mix(in srgb,#fff 82%,var(--primary))}
+.f-landscape .body{font-size:calc(var(--s)*2.2)}
+.feats{list-style:none;display:flex;flex-direction:column;gap:calc(var(--s)*1);align-items:flex-start}
+.f-portrait .feats,.f-story .feats{display:none}
+.feats li{display:flex;align-items:center;gap:calc(var(--s)*1.1);font-size:calc(var(--s)*2.3);font-weight:500}
+.feats li::before{content:"";flex:none;width:calc(var(--s)*2.6);aspect-ratio:1;border-radius:50%;background:var(--secondary) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 12.5l4 4 8-9'/></svg>") center/62% no-repeat}
+.cta{align-self:inherit;display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.4) calc(var(--s)*3);border-radius:99px;background:var(--tertiary);color:var(--on-tertiary);font-size:calc(var(--s)*2.4);font-weight:700}
+.f-square .cta,.f-landscape .cta{align-self:flex-start}
+.cta svg{width:1em;height:1em}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="app-showcase">
+  <div class="layer tone"></div>
+  <i class="rings" aria-hidden="true"></i>
+  <div class="phone"><div class="screen cover" data-image="photo"><div class="ui" aria-hidden="true"><i class="bar"></i><i class="bar s"></i><i class="hero"></i><i class="chart"></i><i class="row"></i><i class="row"></i></div></div></div>
+  <span class="notif" data-field="badge">+38% weekly users</span>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Habitly</span></div>
+      <span class="handle" data-field="handle">@habitlyapp</span>
+    </header>
+    <main class="copy">
+      <span class="eyebrow" data-field="eyebrow">Version 3.0</span>
+      <h1 class="title" data-field="title" data-fit="3">Your habits, <em>finally</em> on autopilot</h1>
+      <p class="body" data-field="body" data-fit="3">Smart reminders that learn your week.</p>
+      <ul class="feats" data-list="items" data-min="2" data-max="3">
+        <li data-item><span data-item-field="text">Streaks that forgive a bad day</span></li>
+        <li data-item><span data-item-field="text">Widgets for every screen</span></li>
+        <li data-item><span data-item-field="text">Private by design</span></li>
+      </ul>
+      <span class="cta" data-if="cta"><span data-field="cta">Download free</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </main>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

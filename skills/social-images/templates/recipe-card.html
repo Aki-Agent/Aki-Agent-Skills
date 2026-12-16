@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recipe Card</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Kitchen-table recipe card: round plate bleeding off the edge on a gingham cloth (painted dish without photo), serif dish name, time and servings chips with icons, ingredient list in two columns with colored dots",
+  "best_for": "Recipes, dish of the day, cooking classes, meal kits, nutrition tips, food bloggers, bakeries and cafés",
+  "fields": ["brand", "handle", "eyebrow", "title", "time", "subtitle"],
+  "lists": { "items": "3-8 ingredients: strings (short: \"200 g flour\")" },
+  "images": { "photo": "recommended, the dish seen from above (square crop works best)", "logo": "optional" },
+  "accent": "*word* in title: primary color, italic",
+  "colors": "tertiary is the background (keep it light); primary is the ink accent, the chips and the plate shadow (keep it mid to dark); secondary is the gingham cloth and the list dots",
+  "notes": "time goes in the clock chip (\"35 min\"); subtitle goes in the servings chip (\"Serves 4\")"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#9a3412;--secondary:#e9b949;--tertiary:#fbf6ee}
+/* DESIGN */
+#canvas{--ink:color-mix(in srgb,var(--primary) 25%,#1c1410);--deep:color-mix(in srgb,var(--primary) 85%,#000);background:var(--tertiary);color:var(--ink);--pad:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*5)}
+.cloth{position:absolute;left:0;top:0;bottom:0;width:44%;
+  background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--secondary) 45%,transparent) 0 calc(var(--s)*3),transparent calc(var(--s)*3) calc(var(--s)*6)),repeating-linear-gradient(90deg,color-mix(in srgb,var(--secondary) 45%,transparent) 0 calc(var(--s)*3),transparent calc(var(--s)*3) calc(var(--s)*6)),color-mix(in srgb,var(--secondary) 12%,var(--tertiary))}
+.f-portrait .cloth,.f-story .cloth{width:auto;right:0;bottom:auto;height:46%}
+#canvas.f-story .cloth{height:48%}
+.plate{position:absolute;left:calc(var(--s)*-14);top:50%;translate:0 -50%;width:calc(var(--s)*62);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#fff 0 62%,#f1ede6 63% 66%,#fff 67% 100%);box-shadow:0 calc(var(--s)*2.4) calc(var(--s)*5) color-mix(in srgb,var(--deep) 35%,transparent),0 0 0 calc(var(--s)*.4) color-mix(in srgb,var(--ink) 8%,transparent)}
+.f-portrait .plate{left:50%;top:calc(var(--s)*-10);translate:-50% 0;width:calc(var(--s)*62)}
+.f-story .plate{left:50%;top:calc(var(--s)*-4);translate:-50% 0;width:calc(var(--s)*84)}
+.f-landscape .plate{left:calc(var(--s)*-10);width:calc(var(--s)*60)}
+.dish{position:absolute;inset:14%;border-radius:50%;background-color:color-mix(in srgb,var(--primary) 60%,#e9c46a)}
+.no-photo .dish{background:
+  radial-gradient(circle at 34% 36%,color-mix(in srgb,var(--secondary) 85%,#fff) 0 8%,transparent 8.5%),
+  radial-gradient(circle at 62% 30%,#6a994e 0 7%,transparent 7.5%),
+  radial-gradient(circle at 66% 62%,color-mix(in srgb,var(--primary) 70%,#e63946) 0 10%,transparent 10.5%),
+  radial-gradient(circle at 38% 66%,#a7c957 0 6%,transparent 6.5%),
+  radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--secondary) 60%,#f4e1c1) 0 46%,color-mix(in srgb,var(--primary) 40%,#e9c46a) 47% 100%)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad) var(--pad-y,var(--pad)) calc(var(--w)*.5);display:flex;flex-direction:column;gap:calc(var(--s)*1.8)}
+.f-portrait .frame{inset:calc(var(--h)*.47) var(--pad) var(--pad)}
+#canvas.f-story .frame{inset:calc(var(--h)*.5) var(--pad) var(--pad-y)}
+.f-landscape .frame{left:calc(var(--w)*.47)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.f-portrait .top,.f-story .top{order:2;padding-top:calc(var(--s)*1.6);border-top:2px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:700;font-size:calc(var(--s)*2.4)}
+.brand img{height:calc(var(--s)*4.4);max-width:calc(var(--s)*24)}
+.handle{font-size:max(calc(var(--s)*2),19px);font-weight:500;color:color-mix(in srgb,var(--ink) 85%,var(--tertiary))}
+.copy{flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--s)*1.8)}
+.eyebrow{font-size:max(calc(var(--s)*2),19px);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--deep)}
+.title{font-family:'DM Serif Display',Georgia,serif;font-size:calc(var(--s)*6.4);line-height:1.02}
+.f-story .title{font-size:calc(var(--s)*7.6)}
+.f-landscape .title{font-size:calc(var(--s)*5.4)}
+.title em{font-style:italic;color:var(--deep)}
+.chips{display:flex;flex-wrap:wrap;gap:calc(var(--s)*1.2)}
+.chip{display:inline-flex;align-items:center;gap:calc(var(--s)*.8);padding:calc(var(--s)*.8) calc(var(--s)*1.8);border-radius:99px;background:var(--primary);color:var(--on-primary);font-size:max(calc(var(--s)*2),19px);font-weight:600}
+.chip svg{width:1.15em;height:1.15em}
+.ing{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--s)*1.1) calc(var(--s)*2.4);padding-top:calc(var(--s)*1.8);border-top:2px dashed color-mix(in srgb,var(--ink) 22%,transparent)}
+.ing[data-count="3"]{grid-template-columns:1fr}
+.ing li{display:flex;align-items:baseline;gap:calc(var(--s)*1);font-size:calc(var(--s)*2.3);line-height:1.3;font-weight:500}
+.f-landscape .ing li{font-size:calc(var(--s)*2.2)}
+.ing li::before{content:"";flex:none;width:calc(var(--s)*1.1);aspect-ratio:1;border-radius:50%;background:var(--secondary);box-shadow:0 0 0 2px color-mix(in srgb,var(--deep) 40%,transparent);translate:0 -.1em}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="recipe-card">
+  <div class="cloth" aria-hidden="true"></div>
+  <div class="plate"><div class="dish cover" data-image="photo"></div></div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Olive &amp; Thyme</span></div>
+      <span class="handle" data-field="handle">@oliveandthyme</span>
+    </header>
+    <main class="copy">
+      <span class="eyebrow" data-field="eyebrow">Recipe of the week</span>
+      <h1 class="title" data-field="title" data-fit="3">Roasted squash and <em>sage</em> risotto</h1>
+      <div class="chips" data-if="time subtitle">
+        <span class="chip" data-if="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-field="time">40 min</span></span>
+        <span class="chip" data-if="subtitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><span data-field="subtitle">Serves 4</span></span>
+      </div>
+      <ul class="ing" data-list="items" data-min="3" data-max="8">
+        <li data-item><span data-item-field="text">300 g arborio rice</span></li>
+        <li data-item><span data-item-field="text">1 butternut squash</span></li>
+        <li data-item><span data-item-field="text">1 l vegetable stock</span></li>
+        <li data-item><span data-item-field="text">12 sage leaves</span></li>
+        <li data-item><span data-item-field="text">60 g parmesan</span></li>
+        <li data-item><span data-item-field="text">1 shallot</span></li>
+      </ul>
+    </main>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Black Friday</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Black canvas with a neon grid floor, giant neon discount, stacked uppercase headline with an outlined accent, dashed coupon code, hazard-striped ticker tape",
+  "best_for": "Black Friday, Cyber Monday, Hot Sale, Singles Day, Boxing Day, end-of-season and flash sales",
+  "fields": ["brand", "handle", "eyebrow", "title", "stat", "stat_label", "subtitle", "badge", "cta", "ticker"],
+  "images": { "logo": "optional" },
+  "accent": "*word* in title: outlined in secondary (not measured by the contrast check)",
+  "colors": "primary is the background, keep it very dark; secondary is the neon (discount, outline, grid, tape); tertiary is the hot second color (eyebrow dot, coupon frame)",
+  "notes": "stat is the discount (\"-70%\"), stat_label sits above it (\"up to\"); badge is the coupon in a dashed frame, with its label (\"Code VOLT70\"); ticker repeats along the tape, null hides the tape"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#0b0b0f;--secondary:#d8ff3c;--tertiary:#ff3d71}
+/* DESIGN */
+#canvas{background:var(--primary);color:var(--on-primary);--pad:calc(var(--s)*7);--tape:calc(var(--s)*7.2)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*5.6);--tape:calc(var(--s)*6.4)}
+.tone{background:radial-gradient(70% 45% at 75% 30%,color-mix(in srgb,var(--secondary) 14%,transparent) 0%,transparent 70%),radial-gradient(50% 40% at 0% 0%,color-mix(in srgb,var(--tertiary) 16%,transparent) 0%,transparent 70%)}
+.floor{position:absolute;left:-20%;right:-20%;bottom:0;height:46%;transform:perspective(calc(var(--s)*40)) rotateX(58deg);transform-origin:bottom center;
+  background-image:linear-gradient(color-mix(in srgb,var(--secondary) 30%,transparent) 2px,transparent 2px),linear-gradient(90deg,color-mix(in srgb,var(--secondary) 30%,transparent) 2px,transparent 2px);
+  background-size:calc(var(--s)*8) calc(var(--s)*8);-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;grid-template-areas:"top top" "copy copy" "deal deal";row-gap:calc(var(--s)*3)}
+.f-landscape .frame{grid-template-areas:"top top" "copy deal" "copy deal";grid-template-rows:auto auto 1fr;column-gap:calc(var(--s)*4)}
+#canvas:has(.tape:not([hidden])) .frame{bottom:calc(var(--pad) + var(--tape))}
+#canvas.f-story:has(.tape:not([hidden])) .frame{bottom:calc(var(--pad-y) + var(--tape) + var(--s)*3)}
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:700;font-size:calc(var(--s)*2.5)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:calc(var(--s)*2.2);font-weight:500;color:color-mix(in srgb,var(--on-primary) 80%,var(--primary))}
+.copy{grid-area:copy;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*1.8);min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:calc(var(--s)*1.2);font-size:max(calc(var(--s)*2),19px);font-weight:600;letter-spacing:.24em;text-transform:uppercase}
+.eyebrow::before{content:"";width:calc(var(--s)*1.4);aspect-ratio:1;border-radius:50%;background:var(--tertiary);box-shadow:0 0 calc(var(--s)*1.6) var(--tertiary)}
+.title{font-size:calc(var(--s)*13);font-weight:700;line-height:.86;letter-spacing:-.05em;text-transform:uppercase}
+.f-story .title{font-size:calc(var(--s)*15)}
+.f-landscape .title{font-size:calc(var(--s)*10.5)}
+.title em{font-style:normal;color:transparent;-webkit-text-stroke:max(2px,calc(var(--s)*.28)) var(--secondary)}
+.subtitle{font-size:calc(var(--s)*2.7);line-height:1.4;color:color-mix(in srgb,var(--on-primary) 82%,var(--primary));max-width:calc(var(--s)*66)}
+.f-landscape .subtitle{font-size:calc(var(--s)*2.3)}
+.deal{grid-area:deal;display:flex;align-items:flex-end;justify-content:space-between;gap:calc(var(--s)*3)}
+.f-landscape .deal{flex-direction:column;align-items:flex-end;justify-content:center;text-align:right}
+.discount{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.f-landscape .discount{align-items:flex-end}
+.stat-label{font-size:calc(var(--s)*2.8);font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--secondary)}
+.stat{display:block;font-size:calc(var(--s)*21);font-weight:700;line-height:.85;letter-spacing:-.06em;color:var(--secondary);text-shadow:0 0 calc(var(--s)*4) color-mix(in srgb,var(--secondary) 45%,transparent)}
+.f-story .stat{font-size:calc(var(--s)*22)}
+.f-landscape .stat{font-size:calc(var(--s)*18)}
+.actions{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--s)*1.8);margin-bottom:calc(var(--s)*1.2)}
+.code{padding:calc(var(--s)*1.1) calc(var(--s)*2.4);border:2px dashed var(--tertiary);border-radius:calc(var(--s)*1.2);font-size:calc(var(--s)*2.8);font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1.2);padding:calc(var(--s)*1.5) calc(var(--s)*3.2);border-radius:calc(var(--s)*1);background:var(--secondary);color:var(--on-secondary);font-size:calc(var(--s)*2.5);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.cta svg{width:1em;height:1em}
+.tape{position:absolute;left:0;right:0;bottom:0;height:var(--tape);display:flex;align-items:center;gap:calc(var(--s)*3);padding-left:calc(var(--s)*3);overflow:hidden;white-space:nowrap;
+  background:var(--secondary);color:var(--on-secondary);font-size:calc(var(--s)*2.6);font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  box-shadow:0 calc(var(--s)*-1.2) 0 0 var(--primary),0 calc(var(--s)*-2.4) 0 0 var(--secondary)}
+.f-story .tape{bottom:calc(var(--pad-y) - var(--s)*3)}
+.hazard{position:absolute;left:0;right:0;bottom:0;height:calc(var(--pad-y,0px) - var(--s)*3);display:none;
+  background:repeating-linear-gradient(-45deg,var(--secondary) 0 calc(var(--s)*2.2),var(--primary) calc(var(--s)*2.2) calc(var(--s)*4.4));opacity:.9}
+.f-story .hazard{display:block}
+#canvas.f-story:has(.tape[hidden]) .hazard{display:none}
+.tape > *{display:inline-flex;align-items:center;gap:calc(var(--s)*3);flex:none}
+.tape > *::after{content:"";width:calc(var(--s)*1.2);aspect-ratio:1;rotate:45deg;background:currentColor}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="black-friday">
+  <div class="layer tone"></div>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Voltline</span></div>
+      <span class="handle" data-field="handle">@voltline</span>
+    </header>
+    <main class="copy">
+      <span class="eyebrow" data-field="eyebrow">Nov 27 – Dec 1</span>
+      <h1 class="title" data-field="title" data-fit="3">Black <em>Friday</em></h1>
+      <p class="subtitle" data-field="subtitle" data-fit="2">Every headphone, speaker and charger. Online and in store.</p>
+    </main>
+    <div class="deal">
+      <div class="discount" data-if="stat stat_label">
+        <span class="stat-label" data-field="stat_label">Up to</span>
+        <span class="stat" data-field="stat" data-fit="1" data-min=".5">-70%</span>
+      </div>
+      <div class="actions" data-if="badge cta">
+        <span class="code" data-field="badge">Code VOLT70</span>
+        <span class="cta" data-if="cta"><span data-field="cta">Shop the drop</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </div>
+  </div>
+  <div class="hazard" aria-hidden="true"></div>
+  <div class="tape" data-if="ticker" data-repeat="6"><span data-field="ticker">Black Friday deals</span></div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

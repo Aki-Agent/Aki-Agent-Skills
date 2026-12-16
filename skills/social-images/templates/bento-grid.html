@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bento Grid</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Bento box layout: rounded tiles of different sizes in the three colors plus white and ink, a big headline tile with an orb, a giant number tile, a body tile, a checklist tile, a brand tile and an arrow button tile; the grid reflows per format",
+  "best_for": "Product updates and feature summaries, monthly recaps, results at a glance, service overviews, portfolio highlights, event key facts",
+  "fields": ["brand", "handle", "eyebrow", "title", "stat", "stat_label", "body", "cta"],
+  "lists": { "items": "2-4 short points: strings" },
+  "images": { "logo": "optional" },
+  "accent": "*word* in title: secondary highlighter behind the text",
+  "colors": "tertiary tints the background (keep it light); primary is the headline tile; secondary is the number tile and the highlighter; every tile picks white or black text automatically",
+  "notes": "stat is the big number (\"4.9\", \"+120%\", \"24/7\"); stat_label goes under it; body is 1-2 sentences"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#111827;--secondary:#a3e635;--tertiary:#eef0f3}
+/* DESIGN */
+#canvas{--ink:#121418;--gap:calc(var(--s)*1.8);--r:calc(var(--s)*3);background:var(--tertiary);color:var(--ink);--pad:calc(var(--s)*5)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*4);--gap:calc(var(--s)*1.6)}
+.grid{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:grid;gap:var(--gap);
+  grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr auto auto;grid-template-areas:"main main stat" "main main brand" "body body list" "cta cta list"}
+.f-portrait .grid,.f-story .grid{grid-template-columns:1fr 1fr;grid-template-rows:1.5fr 1fr 1fr auto;grid-template-areas:"main main" "stat list" "body list" "brand cta"}
+.f-landscape .grid{grid-template-columns:1.1fr 1.1fr 1fr 1fr;grid-template-rows:1fr 1fr auto;grid-template-areas:"main main stat list" "main main body list" "brand cta cta list"}
+.tile{position:relative;border-radius:var(--r);padding:calc(var(--s)*3);overflow:hidden;min-width:0;min-height:0;display:flex;flex-direction:column}
+.f-landscape .tile{padding:calc(var(--s)*2.4)}
+.main{grid-area:main;background:var(--primary);color:var(--on-primary);justify-content:flex-end;gap:calc(var(--s)*1.4)}
+.orb{position:absolute;right:calc(var(--s)*-6);top:calc(var(--s)*-6);width:calc(var(--s)*26);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--secondary) 70%,#fff),var(--secondary) 45%,color-mix(in srgb,var(--secondary) 60%,var(--primary)) 75%)}
+.orb::after{content:"";position:absolute;inset:-28%;border-radius:50%;border:2px solid color-mix(in srgb,var(--secondary) 45%,transparent)}
+.eyebrow{display:inline-flex;align-self:flex-start;padding:calc(var(--s)*.6) calc(var(--s)*1.4);border-radius:99px;border:2px solid color-mix(in srgb,var(--on-primary) 45%,transparent);font-size:max(calc(var(--s)*1.9),19px);font-weight:600;letter-spacing:.06em}
+.title{font-size:calc(var(--s)*6.2);font-weight:700;line-height:1.02;letter-spacing:-.045em}
+.f-story .title{font-size:calc(var(--s)*7.2)}
+.f-landscape .title{font-size:calc(var(--s)*5.4)}
+.title em{font-style:normal;background:var(--secondary);color:var(--on-secondary);padding:0 .1em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.stat-t{grid-area:stat;background:var(--secondary);color:var(--on-secondary);justify-content:space-between}
+.stat{font-size:calc(var(--s)*9.6);font-weight:700;line-height:.95;letter-spacing:-.06em}
+.f-landscape .stat{font-size:calc(var(--s)*7)}
+.stat-label{font-size:calc(var(--s)*2.2);font-weight:600;line-height:1.25}
+.spark{display:flex;align-items:flex-end;gap:calc(var(--s)*.6);height:calc(var(--s)*4)}
+.spark i{flex:1;border-radius:calc(var(--s)*.4);background:currentColor;opacity:.28}
+.spark i:nth-child(1){height:35%}.spark i:nth-child(2){height:55%}.spark i:nth-child(3){height:45%}.spark i:nth-child(4){height:75%}.spark i:nth-child(5){height:100%;opacity:.85}
+.f-square .spark,.f-landscape .spark{display:none}
+.body-t{grid-area:body;background:#fff;justify-content:center}
+.body{font-size:calc(var(--s)*2.4);line-height:1.45;font-weight:500;color:color-mix(in srgb,var(--ink) 88%,#fff)}
+.f-landscape .body{font-size:calc(var(--s)*2.2)}
+.list-t{grid-area:list;background:var(--ink);color:#fff;justify-content:center}
+.list{list-style:none;display:flex;flex-direction:column;gap:calc(var(--s)*1.4)}
+.list li{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-size:calc(var(--s)*2.4);font-weight:600;line-height:1.25}
+.f-landscape .list li{font-size:calc(var(--s)*2.2)}
+.list li::before{content:"";flex:none;width:calc(var(--s)*2.8);aspect-ratio:1;border-radius:calc(var(--s)*.8);background:var(--secondary) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 12.5l4 4 8-9'/></svg>") center/62% no-repeat}
+.brand-t{grid-area:brand;background:color-mix(in srgb,var(--primary) 8%,#fff);justify-content:center;gap:calc(var(--s)*.6)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:700;font-size:calc(var(--s)*2.6)}
+.brand img{height:calc(var(--s)*4.6);max-width:100%}
+.handle{font-size:max(calc(var(--s)*2),19px);font-weight:500;color:color-mix(in srgb,var(--ink) 80%,#fff)}
+.cta-t{grid-area:cta;background:color-mix(in srgb,var(--primary) 8%,#fff);flex-direction:row;align-items:center;justify-content:space-between;gap:calc(var(--s)*2)}
+.cta{font-size:calc(var(--s)*2.8);font-weight:700;letter-spacing:-.02em}
+.arrow{flex:none;width:calc(var(--s)*6.4);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--on-primary)}
+.arrow svg{width:46%;height:46%}
+.f-landscape .arrow{width:calc(var(--s)*5)}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="bento-grid">
+  <div class="grid">
+    <section class="tile main">
+      <i class="orb" aria-hidden="true"></i>
+      <span class="eyebrow" data-field="eyebrow">March update</span>
+      <h1 class="title" data-field="title" data-fit="3">Everything <em>new</em> this month</h1>
+    </section>
+    <section class="tile stat-t" data-if="stat stat_label">
+      <span class="stat" data-field="stat" data-fit="1" data-min=".45">2×</span>
+      <span class="spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="stat-label" data-field="stat_label" data-fit="2">faster exports</span>
+    </section>
+    <section class="tile body-t" data-if="body">
+      <p class="body" data-field="body" data-fit="5">A new editor, shared folders and a calmer dashboard, built from your feedback.</p>
+    </section>
+    <section class="tile list-t" data-if="items">
+      <ul class="list" data-list="items" data-min="2" data-max="4">
+        <li data-item><span data-item-field="text">Shared folders</span></li>
+        <li data-item><span data-item-field="text">Dark mode</span></li>
+        <li data-item><span data-item-field="text">Offline drafts</span></li>
+      </ul>
+    </section>
+    <section class="tile brand-t">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Lumen</span></div>
+      <span class="handle" data-field="handle">@lumen.app</span>
+    </section>
+    <section class="tile cta-t" data-if="cta">
+      <span class="cta" data-field="cta" data-fit="2">See what's new</span>
+      <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+    </section>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

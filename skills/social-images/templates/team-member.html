@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Team Member</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Clean light card: portrait photo on an offset color block with a tilted sticker, large name, role in the brand color, short bio and outlined tag chips; big initials on a patterned block without photo",
+  "best_for": "Meet the team, new hire welcome, speaker or guest announcements, employee of the month, instructor and staff profiles",
+  "fields": ["brand", "handle", "eyebrow", "title", "role", "body"],
+  "lists": { "items": "2-4 short tags (skills, fun facts, languages): strings" },
+  "images": { "photo": "recommended, the person (initials without it)", "logo": "optional" },
+  "accent": "*word* in title: primary color",
+  "colors": "tertiary is the background, keep it light; primary is the photo block, role and chips, keep it mid to dark; secondary is the sticker",
+  "notes": "title is the person's name; eyebrow is the sticker on the photo (\"Meet the team\")"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#0f766e;--secondary:#fde047;--tertiary:#effbf8}
+/* DESIGN */
+#canvas{--ink:color-mix(in srgb,var(--primary) 22%,#0b1214);--deep:color-mix(in srgb,var(--primary) 78%,#000);background:var(--tertiary);color:var(--ink);--pad:calc(var(--s)*7)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*5.6)}
+.tone{background:radial-gradient(60% 50% at 100% 0%,color-mix(in srgb,var(--primary) 14%,transparent) 0%,transparent 70%),radial-gradient(50% 40% at 0% 100%,color-mix(in srgb,var(--secondary) 22%,transparent) 0%,transparent 70%)}
+.dots{position:absolute;right:calc(var(--pad)*.6);bottom:calc(var(--pad)*.6);width:calc(var(--s)*16);aspect-ratio:1;background-image:radial-gradient(circle,color-mix(in srgb,var(--primary) 35%,transparent) 0 calc(var(--s)*.35),transparent calc(var(--s)*.45));background-size:calc(var(--s)*2.2) calc(var(--s)*2.2)}
+.f-story .dots{bottom:calc(var(--pad-y)*.6)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:grid;grid-template-columns:48% 1fr;grid-template-rows:auto 1fr;grid-template-areas:"top top" "photo copy";column-gap:calc(var(--s)*6);row-gap:calc(var(--s)*4)}
+.f-portrait .frame,.f-story .frame{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;grid-template-areas:"top" "photo" "copy"}
+.f-landscape .frame{grid-template-columns:36% 1fr;column-gap:calc(var(--s)*5);row-gap:calc(var(--s)*2.4)}
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:700;font-size:calc(var(--s)*2.5)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:calc(var(--s)*2.2);font-weight:500;color:color-mix(in srgb,var(--ink) 85%,var(--tertiary))}
+.photo{grid-area:photo;position:relative;align-self:center;width:calc(100% - var(--s)*2.4);aspect-ratio:3/4;margin:0 calc(var(--s)*2.4) calc(var(--s)*2.4) 0}
+.f-portrait .photo{aspect-ratio:auto;height:calc(var(--h)*.46);width:calc(100% - var(--s)*2.4)}
+.f-story .photo{aspect-ratio:auto;height:calc(var(--h)*.34);width:calc(100% - var(--s)*2.4)}
+.f-landscape .photo{aspect-ratio:auto;align-self:stretch;height:calc(100% - var(--s)*2.4)}
+.block{position:absolute;inset:0;translate:calc(var(--s)*2.4) calc(var(--s)*2.4);border-radius:calc(var(--s)*3);background:var(--primary)}
+.pic,.initials{position:absolute;inset:0;border-radius:calc(var(--s)*3)}
+.no-photo .pic{display:none}
+.has-photo .initials{display:none}
+.initials{display:grid;place-items:center;font-family:'DM Serif Display',Georgia,serif;font-size:calc(var(--s)*16);color:var(--secondary);
+  background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--deep) 70%,#fff) 0,transparent 55%),repeating-linear-gradient(-45deg,var(--deep) 0 calc(var(--s)*1.4),color-mix(in srgb,var(--deep) 85%,#fff) calc(var(--s)*1.4) calc(var(--s)*2.8))}
+.sticker{position:absolute;left:calc(var(--s)*-2);top:calc(var(--s)*3);padding:calc(var(--s)*1) calc(var(--s)*2.2);border-radius:calc(var(--s)*1);background:var(--secondary);color:var(--on-secondary);
+  font-size:max(calc(var(--s)*2.1),19px);font-weight:700;letter-spacing:.06em;text-transform:uppercase;rotate:-6deg;box-shadow:0 calc(var(--s)*1) calc(var(--s)*2.4) rgba(0,0,0,.18);white-space:nowrap}
+.copy{grid-area:copy;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*1.8);min-width:0}
+.f-portrait .copy,.f-story .copy{align-self:start}
+.title{font-size:calc(var(--s)*7);font-weight:700;line-height:1;letter-spacing:-.04em}
+.f-story .title{font-size:calc(var(--s)*8.6)}
+.f-landscape .title{font-size:calc(var(--s)*6.4)}
+.title em{font-style:normal;color:var(--deep)}
+.role{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-size:calc(var(--s)*2.8);font-weight:600;color:var(--deep)}
+.role::before{content:"";width:calc(var(--s)*3.6);height:3px;border-radius:2px;background:var(--secondary);box-shadow:0 0 0 1px color-mix(in srgb,var(--deep) 25%,transparent)}
+.f-landscape .role{font-size:calc(var(--s)*2.5)}
+.body{font-size:calc(var(--s)*2.5);line-height:1.45;color:color-mix(in srgb,var(--ink) 88%,var(--tertiary))}
+.f-landscape .body{font-size:calc(var(--s)*2.3)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:calc(var(--s)*1.1);margin-top:calc(var(--s)*.6)}
+.chips li{padding:calc(var(--s)*.8) calc(var(--s)*1.8);border-radius:99px;border:2px solid color-mix(in srgb,var(--primary) 55%,var(--tertiary));color:var(--deep);font-size:max(calc(var(--s)*2),19px);font-weight:600;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="team-member">
+  <div class="layer tone"></div>
+  <div class="dots" aria-hidden="true"></div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Northwind Labs</span></div>
+      <span class="handle" data-field="handle">@northwindlabs</span>
+    </header>
+    <div class="photo">
+      <i class="block" aria-hidden="true"></i>
+      <div class="pic cover" data-image="photo"></div>
+      <span class="initials" data-initials="title" aria-hidden="true"></span>
+      <span class="sticker" data-field="eyebrow">Meet the team</span>
+    </div>
+    <main class="copy">
+      <h1 class="title" data-field="title" data-fit="2">Maya Ortiz</h1>
+      <span class="role" data-field="role" data-fit="2">Head of Product Design</span>
+      <p class="body" data-field="body" data-fit="4">Ten years shaping tools for small teams. Turns messy problems into calm, simple screens.</p>
+      <ul class="chips" data-list="items" data-min="2" data-max="4">
+        <li data-item><span data-item-field="text">Design systems</span></li>
+        <li data-item><span data-item-field="text">Trail runner</span></li>
+        <li data-item><span data-item-field="text">Speaks 3 languages</span></li>
+      </ul>
+    </main>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

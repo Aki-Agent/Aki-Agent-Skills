@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New Year</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Midnight sky with fireworks bursts and sparkles, giant gold-gradient year, serif toast line, outlined button",
+  "best_for": "New Year, Lunar New Year, anniversaries, year-in-review, countdown parties, Diwali (recolor)",
+  "fields": ["brand", "handle", "eyebrow", "stat", "title", "subtitle", "cta"],
+  "images": { "logo": "optional" },
+  "accent": "*word* in title: secondary color, italic serif",
+  "colors": "primary is the night sky (always darkened); secondary is the gold of the year, bursts and button; tertiary is the second firework color and the end of the year gradient",
+  "notes": "stat is the year or a short number (\"2027\", \"10\"); null hides it"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#101a4a;--secondary:#f5c451;--tertiary:#f472b6}
+/* DESIGN */
+#canvas{--bg:color-mix(in srgb,var(--primary) 58%,#000);background:var(--bg);color:#fff;--pad:calc(var(--s)*7)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*5.6)}
+.tone{background:radial-gradient(70% 55% at 85% 20%,color-mix(in srgb,var(--primary) 85%,#fff 10%) 0%,transparent 70%),linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--primary) 40%,#000) 100%)}
+.stars{background-image:radial-gradient(circle,rgba(255,255,255,.7) 0 1.2px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.4) 0 .9px,transparent 1.6px);background-size:131px 113px,71px 83px;background-position:17px 9px,40px 50px;
+  -webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
+.burst{position:absolute;aspect-ratio:1;border-radius:50%;translate:-50% -50%;
+  background:repeating-conic-gradient(from var(--a,0deg),var(--c) 0 1.6deg,transparent 1.6deg 15deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 18%,#000 26%,#000 52%,transparent 70%);mask-image:radial-gradient(circle,transparent 18%,#000 26%,#000 52%,transparent 70%)}
+.burst::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:repeating-conic-gradient(from calc(var(--a,0deg) + 7.5deg),var(--c) 0 3deg,transparent 3deg 15deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 63%,#000 64%,#000 68%,transparent 69%);mask-image:radial-gradient(circle,transparent 63%,#000 64%,#000 68%,transparent 69%)}
+.glow{position:absolute;aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 45%,transparent) 0,transparent 60%)}
+.spark{position:absolute;color:var(--secondary)}
+.fx{position:absolute;inset:0;pointer-events:none}
+/* Bursts live on the right (square, landscape) or in the top band (portrait, story), away from the text column. */
+.b1{left:82%;top:22%;width:calc(var(--s)*46);--c:var(--secondary)}
+.b2{left:96%;top:62%;width:calc(var(--s)*26);--c:var(--tertiary);--a:4deg}
+.b3{left:70%;top:6%;width:calc(var(--s)*18);--c:color-mix(in srgb,var(--secondary) 50%,#fff);--a:9deg}
+.f-portrait .b1{left:70%;top:17%;width:calc(var(--s)*48)}
+.f-portrait .b2{left:16%;top:9%;width:calc(var(--s)*26)}
+.f-portrait .b3{left:96%;top:36%}
+.f-story .b1{left:66%;top:12%;width:calc(var(--s)*62)}
+.f-story .b2{left:14%;top:6%;width:calc(var(--s)*30)}
+.f-story .b3{left:94%;top:30%;width:calc(var(--s)*24)}
+.f-landscape .b1{left:84%;top:34%;width:calc(var(--s)*50)}
+.f-landscape .b2{left:62%;top:8%;width:calc(var(--s)*22)}
+.f-landscape .b3{left:97%;top:86%;width:calc(var(--s)*24)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column;gap:calc(var(--s)*2)}
+.top{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:700;font-size:calc(var(--s)*2.5)}
+.top img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.copy{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*1.6);max-width:72%}
+.f-portrait .copy,.f-story .copy{max-width:100%}
+.f-landscape .copy{max-width:60%}
+.eyebrow{display:inline-flex;align-items:center;gap:calc(var(--s)*1);font-size:max(calc(var(--s)*2),19px);font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--secondary)}
+.stat{display:block;font-size:calc(var(--s)*25);font-weight:700;line-height:.9;letter-spacing:-.06em;margin-left:-.04em;
+  background:linear-gradient(170deg,color-mix(in srgb,var(--secondary) 45%,#fff) 0%,var(--secondary) 40%,var(--tertiary) 110%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.f-story .stat{font-size:calc(var(--s)*30)}
+.f-landscape .stat{font-size:calc(var(--s)*19)}
+.title{font-family:'DM Serif Display',Georgia,serif;font-size:calc(var(--s)*7.4);line-height:1.04}
+.f-story .title{font-size:calc(var(--s)*8.6)}
+.f-landscape .title{font-size:calc(var(--s)*6)}
+.title em{font-style:italic;color:var(--secondary)}
+.subtitle{font-size:calc(var(--s)*2.7);line-height:1.4;color:color-mix(in srgb,#fff 82%,var(--primary));max-width:calc(var(--s)*70)}
+.f-landscape .subtitle{font-size:calc(var(--s)*2.3)}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*3);margin-top:calc(var(--s)*2)}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.3) calc(var(--s)*2.8);border-radius:99px;border:2px solid var(--secondary);color:var(--secondary);font-size:calc(var(--s)*2.4);font-weight:600}
+.cta svg{width:1em;height:1em}
+.handle{font-size:calc(var(--s)*2.2);font-weight:500;color:color-mix(in srgb,#fff 82%,var(--primary))}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="new-year">
+  <div class="layer tone"></div>
+  <div class="layer stars"></div>
+  <div class="fx" aria-hidden="true">
+    <i class="glow b1"></i><i class="burst b1"></i>
+    <i class="glow b2"></i><i class="burst b2"></i>
+    <i class="burst b3"></i>
+    <svg class="spark" style="left:58%;top:30%;width:calc(var(--s)*3)" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.8 6.6 5.4 11.2 12 12-6.6.8-11.2 5.4-12 12-.8-6.6-5.4-11.2-12-12C6.6 11.2 11.2 6.6 12 0z"/></svg>
+    <svg class="spark" style="left:90%;top:44%;width:calc(var(--s)*2);color:var(--tertiary)" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.8 6.6 5.4 11.2 12 12-6.6.8-11.2 5.4-12 12-.8-6.6-5.4-11.2-12-12C6.6 11.2 11.2 6.6 12 0z"/></svg>
+    <svg class="spark" style="left:40%;top:8%;width:calc(var(--s)*2.4)" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.8 6.6 5.4 11.2 12 12-6.6.8-11.2 5.4-12 12-.8-6.6-5.4-11.2-12-12C6.6 11.2 11.2 6.6 12 0z"/></svg>
+  </div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="top"><img data-image="logo" alt=""><span data-field="brand">Northwind Goods</span></header>
+    <main class="copy">
+      <span class="eyebrow" data-field="eyebrow">Happy new year</span>
+      <span class="stat" data-field="stat" data-fit="1" data-min=".5">2027</span>
+      <h1 class="title" data-field="title" data-fit="3">Here's to a <em>bright</em> year ahead</h1>
+      <p class="subtitle" data-field="subtitle" data-fit="2">Thank you for celebrating with us. We reopen on January 3.</p>
+    </main>
+    <footer class="bottom">
+      <span class="cta" data-if="cta"><span data-field="cta">See what's coming</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <span class="handle" data-field="handle">@northwindgoods</span>
+    </footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

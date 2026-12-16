@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luxury Minimal</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Quiet luxury: deep background with a soft vignette, hairline gold double frame, brand between rules, tall arch window with the photo (satin gradient without it), widely spaced caps, light serif headline, italic price and an outlined button",
+  "best_for": "Premium products, jewelry, fashion, fragrances, hotels, fine dining, real estate, wine, collections and private events",
+  "fields": ["brand", "eyebrow", "title", "subtitle", "price", "cta", "handle"],
+  "images": { "photo": "optional, the product or space in the arch", "logo": "optional" },
+  "accent": "*word* in title: secondary color, italic",
+  "colors": "primary is the background (always darkened); secondary is the gold: frame, rules, price and accent, keep it light or metallic; tertiary is the text color, keep it light",
+  "notes": "Keep the title short (2-6 words) for the luxury feel; price is set in italic serif (\"From $1,200\"); handle shows only in portrait and story"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#1d1a17;--secondary:#c9a96e;--tertiary:#f3ebdd}
+/* DESIGN */
+#canvas{--bg:color-mix(in srgb,var(--primary) 70%,#000);background:var(--bg);color:var(--tertiary);--pad:calc(var(--s)*7)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*5.6)}
+.tone{background:radial-gradient(70% 60% at 50% 40%,color-mix(in srgb,var(--primary) 85%,#fff 6%) 0,transparent 70%)}
+.rule-frame{position:absolute;inset:calc(var(--s)*3);border:1px solid color-mix(in srgb,var(--secondary) 70%,transparent)}
+.rule-frame::after{content:"";position:absolute;inset:calc(var(--s)*.8);border:1px solid color-mix(in srgb,var(--secondary) 35%,transparent)}
+#canvas.f-story .rule-frame{inset:calc(var(--s)*20) calc(var(--s)*3)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(var(--s)*2.2)}
+.f-landscape .frame{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;grid-template-areas:"arch top" "arch copy" "arch foot";column-gap:calc(var(--s)*6);row-gap:calc(var(--s)*1.6);text-align:center}
+.top{grid-area:top;display:flex;align-items:center;gap:calc(var(--s)*2);width:100%;justify-content:center}
+.top::before,.top::after{content:"";flex:1;max-width:calc(var(--s)*12);height:1px;background:color-mix(in srgb,var(--secondary) 80%,transparent)}
+.brand{display:flex;align-items:center;font-family:'DM Serif Display',Georgia,serif;font-size:calc(var(--s)*2.8);letter-spacing:.32em;text-transform:uppercase;padding-left:.32em}
+.brand img{height:calc(var(--s)*4.6);max-width:calc(var(--s)*26)}
+.arch{grid-area:arch;position:relative;flex:1;min-height:0;aspect-ratio:3/4;max-width:100%;border-radius:999px 999px 0 0;padding:calc(var(--s)*1.2);border:1px solid color-mix(in srgb,var(--secondary) 80%,transparent)}
+.f-square .arch{aspect-ratio:4/5}
+.f-landscape .arch{flex:none;height:100%;align-self:stretch}
+.pic{position:absolute;inset:calc(var(--s)*1.2);border-radius:999px 999px 0 0;background-color:color-mix(in srgb,var(--primary) 80%,#000)}
+.no-photo .pic{background:radial-gradient(55% 35% at 35% 25%,color-mix(in srgb,var(--secondary) 55%,#fff 20%) 0,transparent 70%),
+  radial-gradient(80% 50% at 70% 85%,color-mix(in srgb,var(--secondary) 35%,transparent) 0,transparent 70%),
+  linear-gradient(170deg,color-mix(in srgb,var(--primary) 60%,var(--secondary) 25%) 0,color-mix(in srgb,var(--primary) 85%,#000) 70%)}
+.no-photo .pic::after{content:"";position:absolute;left:50%;bottom:12%;width:34%;aspect-ratio:1/1.5;translate:-50% 0;border-radius:40% 40% 12% 12%/30% 30% 12% 12%;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--secondary) 40%,#000) 0,color-mix(in srgb,var(--secondary) 85%,#fff) 45%,color-mix(in srgb,var(--secondary) 50%,#000) 100%);box-shadow:0 calc(var(--s)*2) calc(var(--s)*4) rgba(0,0,0,.45)}
+.copy{grid-area:copy;display:flex;flex-direction:column;align-items:center;gap:calc(var(--s)*1.6);align-self:center}
+.eyebrow{font-size:max(calc(var(--s)*1.9),19px);font-weight:500;letter-spacing:.42em;text-transform:uppercase;padding-left:.42em;color:var(--secondary)}
+.title{font-family:'DM Serif Display',Georgia,serif;font-size:calc(var(--s)*7);line-height:1.04;letter-spacing:-.01em;max-width:calc(var(--s)*76)}
+.f-story .title{font-size:calc(var(--s)*8)}
+.f-landscape .title{font-size:calc(var(--s)*6.4)}
+.title em{font-style:italic;color:var(--secondary)}
+.subtitle{font-size:calc(var(--s)*2.3);line-height:1.5;font-weight:400;color:color-mix(in srgb,var(--tertiary) 82%,var(--bg));max-width:calc(var(--s)*60)}
+.foot{grid-area:foot;display:flex;flex-direction:column;align-items:center;gap:calc(var(--s)*1.6)}
+.f-square .foot,.f-landscape .foot{flex-direction:row;gap:calc(var(--s)*3);justify-content:center;flex-wrap:wrap}
+.price{font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:calc(var(--s)*3.6);color:var(--secondary)}
+.cta{padding:calc(var(--s)*1.2) calc(var(--s)*3.4);border:1px solid var(--secondary);font-size:max(calc(var(--s)*1.9),19px);font-weight:500;letter-spacing:.3em;text-transform:uppercase;padding-right:calc(var(--s)*3.4 - .3em)}
+.handle{font-size:max(calc(var(--s)*1.9),19px);letter-spacing:.12em;color:color-mix(in srgb,var(--tertiary) 78%,var(--bg))}
+.f-square .handle,.f-landscape .handle{display:none}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="luxury-minimal">
+  <div class="layer tone"></div>
+  <div class="grain"></div>
+  <div class="rule-frame" aria-hidden="true"></div>
+  <div class="frame">
+    <header class="top"><div class="brand"><img data-image="logo" alt=""><span data-field="brand">Maison Eve</span></div></header>
+    <div class="arch"><div class="pic cover" data-image="photo"></div></div>
+    <main class="copy">
+      <span class="eyebrow" data-field="eyebrow">The night collection</span>
+      <h1 class="title" data-field="title" data-fit="2">Crafted for <em>evenings</em></h1>
+      <p class="subtitle" data-field="subtitle" data-fit="2">Hand-finished in small batches. Available in boutiques from March 3.</p>
+    </main>
+    <footer class="foot" data-if="price cta handle">
+      <span class="price" data-field="price">From $240</span>
+      <span class="cta" data-field="cta">Discover</span>
+      <span class="handle" data-field="handle">@maisoneve</span>
+    </footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

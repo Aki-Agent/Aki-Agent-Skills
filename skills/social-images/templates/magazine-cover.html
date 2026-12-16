@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Magazine Cover</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Editorial magazine cover: full-bleed photo under a deep scrim, giant serif masthead across the top, issue line between rules, kicker box, oversized serif cover story, cover lines and a barcode; landscape is a spread with the text on a solid panel and the photo on the right",
+  "best_for": "Feature stories, interviews, editions and issues, brand lookbooks, year-in-review covers, carousel covers, personal brand announcements",
+  "fields": ["brand", "badge", "handle", "eyebrow", "title", "subtitle"],
+  "lists": { "items": "2-3 cover lines: { \"title\", \"text\" } (title is a short bold line, text optional)" },
+  "images": { "background": "recommended, a portrait or scene (a painted backdrop without it)", "logo": "optional, replaces the masthead" },
+  "accent": "*word* in title: tertiary color, italic",
+  "colors": "primary tints the scrim (always darkened); secondary is the kicker box and the cover-line rules; tertiary is the title accent and the cover-line titles, keep it light",
+  "notes": "brand is the masthead (1-2 short words read best); badge is the issue line (\"Issue 12 · Winter 2027\")"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#1c1a2e;--secondary:#e63946;--tertiary:#ffd6a5}
+/* DESIGN */
+#canvas{--deep:color-mix(in srgb,var(--primary) 55%,#000);background:var(--deep);color:#fff;--pad:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*5)}
+.photo{z-index:0}
+.no-background .photo{background:
+  radial-gradient(38% 30% at 62% 46%,color-mix(in srgb,var(--tertiary) 70%,#fff) 0,transparent 70%),
+  radial-gradient(60% 45% at 20% 80%,color-mix(in srgb,var(--secondary) 55%,transparent) 0,transparent 70%),
+  radial-gradient(55% 50% at 90% 15%,color-mix(in srgb,var(--primary) 60%,#7a6cff) 0,transparent 70%),
+  linear-gradient(160deg,color-mix(in srgb,var(--primary) 80%,#3b3363),var(--deep))}
+.figure{position:absolute;left:50%;bottom:0;width:calc(var(--s)*46);aspect-ratio:3/4;translate:-50% 0;border-radius:50% 50% 0 0/36% 36% 0 0;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--deep) 70%,var(--secondary)) 0,var(--deep) 100%);opacity:.9}
+.figure::before{content:"";position:absolute;left:50%;top:calc(var(--s)*-17);width:calc(var(--s)*19);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:inherit}
+.has-background .figure{display:none}
+.f-landscape .photo{left:50%}
+.f-landscape .figure{left:75%;width:calc(var(--s)*32)}
+.scrim{background:linear-gradient(180deg,color-mix(in srgb,var(--deep) 92%,transparent) 0%,color-mix(in srgb,var(--deep) 80%,transparent) 22%,color-mix(in srgb,var(--deep) 30%,transparent) 33%,transparent 39%,color-mix(in srgb,var(--deep) 72%,transparent) 46%,color-mix(in srgb,var(--deep) 92%,transparent) 57%,var(--deep) 100%)}
+.f-landscape .scrim{background:linear-gradient(90deg,var(--deep) 0 50%,color-mix(in srgb,var(--deep) 55%,transparent) 57%,transparent 72%),linear-gradient(0deg,color-mix(in srgb,var(--deep) 96%,transparent) 0%,color-mix(in srgb,var(--deep) 90%,transparent) 44%,transparent 70%)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column;gap:calc(var(--s)*1.6)}
+.f-landscape .frame{right:50%}
+.mast{display:flex;justify-content:center;align-items:center;min-height:calc(var(--s)*12)}
+.mast [data-field="brand"]{display:block;width:100%;text-align:center;font-family:'DM Serif Display',Georgia,serif;font-size:calc(var(--s)*17);line-height:.92;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+.f-landscape .mast{justify-content:flex-start;min-height:0}
+.f-landscape .mast [data-field="brand"]{font-size:calc(var(--s)*11);text-align:left}
+.f-landscape .mast img{max-width:100%}
+.mast img{height:calc(var(--s)*11);max-width:80%}
+.issue{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2);padding-block:calc(var(--s)*.9);border-block:2px solid color-mix(in srgb,#fff 70%,transparent);
+  font-size:max(calc(var(--s)*1.9),19px);font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.issue .handle{letter-spacing:.04em;text-transform:none;font-weight:500}
+.body{flex:1;display:grid;grid-template-columns:1fr;align-content:end;gap:calc(var(--s)*3)}
+.frame{z-index:1}
+.story{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*1.6)}
+/* Veil that follows the text block, so a bright photo never sits under the headline however long it is. */
+.story::before{content:"";position:absolute;z-index:-1;left:calc(var(--pad)*-1);right:calc(var(--pad)*-1);top:calc(var(--s)*-9);bottom:calc(var(--s)*-3);
+  background:linear-gradient(180deg,transparent 0,color-mix(in srgb,var(--deep) 80%,transparent) calc(var(--s)*9),color-mix(in srgb,var(--deep) 90%,transparent) 100%)}
+.f-landscape .story::before{display:none}
+.kicker{padding:calc(var(--s)*.7) calc(var(--s)*1.6);background:var(--secondary);color:var(--on-secondary);font-size:max(calc(var(--s)*2),19px);font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.title{font-family:'DM Serif Display',Georgia,serif;font-size:calc(var(--s)*9.4);line-height:.98;letter-spacing:-.02em}
+.f-story .title{font-size:calc(var(--s)*10.6)}
+.f-landscape .title{font-size:calc(var(--s)*7.6)}
+.title em{font-style:italic;color:var(--tertiary)}
+.subtitle{font-size:calc(var(--s)*2.6);line-height:1.4;color:color-mix(in srgb,#fff 88%,var(--primary));max-width:calc(var(--s)*70)}
+.f-landscape .subtitle{font-size:calc(var(--s)*2.3)}
+.lines{list-style:none;display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:calc(var(--s)*2.6)}
+.lines[data-count="2"]{--n:2}
+.f-landscape .lines{position:absolute;left:calc(100% + var(--pad));bottom:0;width:calc(var(--w)*.5 - var(--pad)*2);gap:calc(var(--s)*2)}
+.lines li{display:flex;flex-direction:column;gap:calc(var(--s)*.5);padding-top:calc(var(--s)*1.2);border-top:3px solid var(--secondary)}
+.lines b{font-size:calc(var(--s)*2.5);font-weight:700;line-height:1.15;color:var(--tertiary)}
+.lines span{font-size:max(calc(var(--s)*1.9),19px);line-height:1.35;color:color-mix(in srgb,#fff 84%,var(--primary))}
+.foot{display:flex;justify-content:flex-end}
+.barcode{display:flex;flex-direction:column;align-items:center;gap:calc(var(--s)*.4);padding:calc(var(--s)*.8) calc(var(--s)*1.2);background:#fff}
+.barcode i{display:block;width:calc(var(--s)*13);height:calc(var(--s)*4.4);background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 7px,transparent 7px 9px,#111 9px 10px,transparent 10px 13px)}
+.f-landscape .foot{display:none}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="magazine-cover">
+  <div class="layer photo cover" data-image="background"></div>
+  <i class="figure" aria-hidden="true"></i>
+  <div class="layer scrim"></div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="mast"><img data-image="logo" alt=""><span data-field="brand" data-fit="1" data-min=".4">Northside</span></header>
+    <div class="issue"><span data-field="badge">Issue 12 · Winter 2027</span><span class="handle" data-field="handle">@northsidemag</span></div>
+    <div class="body">
+      <main class="story">
+        <span class="kicker" data-field="eyebrow">The interview</span>
+        <h1 class="title" data-field="title" data-fit="3">Building a studio that <em>outlasts</em> the trend</h1>
+        <p class="subtitle" data-field="subtitle" data-fit="2">Ana Reyes on slow growth, tiny teams and saying no to the wrong clients.</p>
+      </main>
+      <ul class="lines" data-list="items" data-min="2" data-max="3">
+        <li data-item><b data-item-field="title">12 tools we use daily</b><span data-item-field="text">From sketch to launch</span></li>
+        <li data-item><b data-item-field="title">The 4-day week</b><span data-item-field="text">One year later</span></li>
+        <li data-item><b data-item-field="title">Rooms that work</b><span data-item-field="text">Five small offices</span></li>
+      </ul>
+    </div>
+    <footer class="foot" aria-hidden="true"><span class="barcode"><i></i></span></footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "template": "holiday-season",
+  "format": "all",
+  "lang": "en",
+  "colors": { "primary": "#7a1020", "secondary": "#f4d58d", "tertiary": "#2f7a55" },
+  "texts": {
+    "brand": "Kora",
+    "handle": "@korastore",
+    "eyebrow": "Holiday hours",
+    "title": "Merry *Christmas* from all of us",
+    "subtitle": "Open until 3 pm on December 24. Closed on the 25th and back on the 26th.",
+    "badge": null,
+    "cta": "See holiday hours"
+  }
+}

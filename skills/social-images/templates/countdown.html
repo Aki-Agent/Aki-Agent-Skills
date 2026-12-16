@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Countdown</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Dark stage with a spotlight, giant flip-clock card with a split seam and hinges, progress ticks ring, bold event title, date line and button",
+  "best_for": "Countdowns to launches, events, sales, holidays and deadlines (\"3 days to go\", \"Last 24 hours\"), series of daily posts",
+  "fields": ["brand", "handle", "eyebrow", "stat", "stat_label", "title", "subtitle", "cta"],
+  "images": { "logo": "optional" },
+  "accent": "*word* in title: secondary color",
+  "colors": "primary is the stage (always darkened); secondary is the hinges, ring, label and accent; tertiary is the button and the eyebrow dot",
+  "notes": "stat is the number on the card (1-3 characters read best: \"3\", \"24\", \"10\"); stat_label goes under it (\"days to go\")"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#1b2340;--secondary:#ff5a5f;--tertiary:#ffd166}
+/* DESIGN */
+#canvas{--bg:color-mix(in srgb,var(--primary) 60%,#000);background:var(--bg);color:#fff;--pad:calc(var(--s)*7)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*5.6)}
+.tone{background:radial-gradient(55% 45% at 50% 38%,color-mix(in srgb,var(--primary) 80%,#fff 14%) 0%,transparent 70%)}
+.f-landscape .tone{background:radial-gradient(45% 70% at 28% 50%,color-mix(in srgb,var(--primary) 80%,#fff 14%) 0%,transparent 70%)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad);display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(var(--s)*2.4)}
+.f-landscape .frame{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;grid-template-areas:"top top" "clock copy" "clock bottom";column-gap:calc(var(--s)*6);row-gap:calc(var(--s)*2);text-align:left;align-items:center}
+.top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*2);grid-area:top}
+.brand{display:flex;align-items:center;gap:calc(var(--s)*1.2);font-weight:700;font-size:calc(var(--s)*2.5)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:calc(var(--s)*2.2);font-weight:500;color:color-mix(in srgb,#fff 82%,var(--primary))}
+.clock{grid-area:clock;margin-block:auto;position:relative;display:grid;place-items:center;width:calc(var(--s)*44);aspect-ratio:1}
+.f-square .clock{width:calc(var(--s)*36)}
+.f-story .clock{width:calc(var(--s)*56)}
+.f-landscape .clock{width:calc(var(--s)*46);margin:0}
+.ring{position:absolute;inset:0;border-radius:50%;
+  background:repeating-conic-gradient(color-mix(in srgb,var(--secondary) 70%,transparent) 0 1.2deg,transparent 1.2deg 6deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 66%,#000 67%,#000 71%,transparent 72%);mask-image:radial-gradient(circle,transparent 66%,#000 67%,#000 71%,transparent 72%)}
+.ring::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--secondary) 0 72%,transparent 72%);
+  -webkit-mask-image:radial-gradient(circle,transparent 73.5%,#000 74.5%,#000 77%,transparent 78%);mask-image:radial-gradient(circle,transparent 73.5%,#000 74.5%,#000 77%,transparent 78%)}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;gap:calc(var(--s)*1);max-width:62%}
+.tile{position:relative;min-width:calc(var(--s)*24);padding:calc(var(--s)*1.4) calc(var(--s)*3);border-radius:calc(var(--s)*2.4);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 55%,#3a3f55) 0 50%,color-mix(in srgb,var(--primary) 45%,#23263a) 50% 100%);
+  box-shadow:0 calc(var(--s)*2) calc(var(--s)*4) rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.tile::before{content:"";position:absolute;left:0;right:0;top:50%;height:max(2px,calc(var(--s)*.35));translate:0 -50%;background:var(--bg)}
+.tile::after{content:"";position:absolute;left:calc(var(--s)*-1);right:calc(var(--s)*-1);top:50%;height:calc(var(--s)*3);translate:0 -50%;
+  background:radial-gradient(circle at calc(var(--s)*1) 50%,var(--secondary) 0 calc(var(--s)*.9),transparent calc(var(--s)*1)),radial-gradient(circle at calc(100% - var(--s)*1) 50%,var(--secondary) 0 calc(var(--s)*.9),transparent calc(var(--s)*1))}
+.stat{display:block;font-size:calc(var(--s)*16);font-weight:700;line-height:1.1;letter-spacing:-.04em;text-align:center}
+.f-square .stat{font-size:calc(var(--s)*13)}
+.f-story .stat{font-size:calc(var(--s)*21)}
+.f-square .tile{min-width:calc(var(--s)*19)}
+.stat-label{font-size:calc(var(--s)*2.6);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--secondary)}
+.copy{grid-area:copy;display:flex;flex-direction:column;align-items:center;gap:calc(var(--s)*1.6);max-width:100%}
+.f-landscape .copy{align-items:flex-start;align-self:end}
+.eyebrow{display:inline-flex;align-items:center;gap:calc(var(--s)*1.2);font-size:max(calc(var(--s)*2),19px);font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:color-mix(in srgb,#fff 85%,var(--primary))}
+.eyebrow::before{content:"";width:calc(var(--s)*1.3);aspect-ratio:1;border-radius:50%;background:var(--tertiary);box-shadow:0 0 0 calc(var(--s)*.6) color-mix(in srgb,var(--tertiary) 30%,transparent)}
+.title{font-size:calc(var(--s)*7);font-weight:700;line-height:1.02;letter-spacing:-.04em}
+.f-story .title{font-size:calc(var(--s)*8.4)}
+.f-landscape .title{font-size:calc(var(--s)*6.2)}
+.title em{font-style:normal;color:var(--secondary)}
+.subtitle{font-size:calc(var(--s)*2.6);line-height:1.4;color:color-mix(in srgb,#fff 82%,var(--primary));max-width:calc(var(--s)*66)}
+.f-landscape .subtitle{font-size:calc(var(--s)*2.3)}
+.bottom{grid-area:bottom;display:flex;align-items:center}
+.f-landscape .bottom{align-self:start}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.4) calc(var(--s)*3.2);border-radius:99px;background:var(--tertiary);color:var(--on-tertiary);font-size:calc(var(--s)*2.4);font-weight:700}
+.cta svg{width:1em;height:1em}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="countdown">
+  <div class="layer tone"></div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Lumen Studio</span></div>
+      <span class="handle" data-field="handle">@lumenstudio</span>
+    </header>
+    <div class="clock" data-if="stat stat_label">
+      <i class="ring" aria-hidden="true"></i>
+      <div class="card">
+        <div class="tile"><span class="stat" data-field="stat" data-fit="1" data-min=".5">3</span></div>
+        <span class="stat-label" data-field="stat_label" data-fit="1">Days to go</span>
+      </div>
+    </div>
+    <main class="copy">
+      <span class="eyebrow" data-field="eyebrow">Doors open soon</span>
+      <h1 class="title" data-field="title" data-fit="2">Design Week <em>2027</em></h1>
+      <p class="subtitle" data-field="subtitle" data-fit="2">March 14–16 · Harbor Hall · Talks, studios and a night market</p>
+    </main>
+    <footer class="bottom" data-if="cta">
+      <span class="cta"><span data-field="cta">Get your pass</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>
