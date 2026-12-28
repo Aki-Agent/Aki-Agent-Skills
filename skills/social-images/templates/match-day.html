@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Match Day</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Stadium scoreboard split diagonally in the two team colors: slanted headline bar, monogram shields, center score plate, and a fixture strip with time, venue and button",
+  "best_for": "Match announcements, final scores, tournaments, esports, office leagues, debates and any A versus B",
+  "fields": ["brand", "handle", "eyebrow", "title", "home", "away", "stat", "time", "location", "cta"],
+  "images": {"logo": "optional"},
+  "accent": "*word* in title: tertiary highlighter with dark text",
+  "colors": "primary is the left side, secondary the right side: use each team's color, clearly different from each other; tertiary is the strip, the plate and the highlighter, keep it light",
+  "notes": "home and away are the two names (their initials fill the shields); stat is \"VS\" before the match or the score after it (\"2-1\"). Never fill in a score the user did not give"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#1d4ed8;--secondary:#dc2626;--tertiary:#f8fafc}
+/* DESIGN */
+#canvas{--pad:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*4.8)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;font-weight:700;font-size:calc(var(--s)*2.6)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:max(calc(var(--s)*1.9),19px);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.3) calc(var(--s)*2.8);border-radius:99px;font-size:calc(var(--s)*2.3);font-weight:700}
+.cta svg{width:1em;height:1em;flex:none}
+#canvas{--ink:#0b0f1a;--cut:102deg;background:linear-gradient(var(--cut),var(--primary) 0 49.7%,#fff 49.7% 50.3%,var(--secondary) 50.3%);color:#fff}
+#canvas.f-story{--cut:96deg}
+.tex{background:repeating-linear-gradient(var(--cut),rgba(0,0,0,.09) 0 calc(var(--s)*1.4),transparent calc(var(--s)*1.4) calc(var(--s)*4.2))}
+.frame{display:flex;flex-direction:column;gap:calc(var(--s)*2.6)}
+.brand{color:var(--on-primary)}
+.handle{color:var(--on-secondary)}
+.head{align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:calc(var(--s)*.8);padding:calc(var(--s)*2.6) calc(var(--s)*3);text-align:center;background:var(--ink);clip-path:polygon(2.4% 0,100% 0,97.6% 100%,0 100%)}
+.f-landscape .head{padding:calc(var(--s)*1.6) calc(var(--s)*4)}
+.eyebrow{font-size:max(calc(var(--s)*1.9),19px);font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.title{font-size:calc(var(--s)*7.6);font-weight:700;font-style:italic;line-height:1.04;letter-spacing:-.035em;text-transform:uppercase}
+.f-story .title{font-size:calc(var(--s)*8.6)}
+.f-landscape .title{font-size:calc(var(--s)*5.4)}
+.title em{background:linear-gradient(transparent 16%,var(--tertiary) 16% 86%,transparent 86%);color:var(--on-tertiary);padding:0 .12em}
+.teams{flex:1;min-height:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(var(--s)*2)}
+.team{display:flex;flex-direction:column;align-items:center;gap:calc(var(--s)*1.8);text-align:center;min-width:0}
+.home{color:var(--on-primary)}.away{color:var(--on-secondary)}
+.shield{width:calc(var(--s)*20);aspect-ratio:1/1.12;display:grid;place-items:center;padding-bottom:8%;background:var(--tertiary);clip-path:polygon(0 8%,50% 0,100% 8%,100% 62%,50% 100%,0 62%);font-size:calc(var(--s)*8);font-weight:700;letter-spacing:-.04em}
+.home .shield{color:color-mix(in srgb,var(--primary) 85%,#000)}.away .shield{color:color-mix(in srgb,var(--secondary) 85%,#000)}
+.f-story .shield{width:calc(var(--s)*27);font-size:calc(var(--s)*10.6)}
+.f-landscape .shield{width:calc(var(--s)*12.5);font-size:calc(var(--s)*5)}
+.f-landscape .team{gap:calc(var(--s)*1)}
+.name{max-width:100%;font-size:calc(var(--s)*3.6);font-weight:700;line-height:1.1;text-transform:uppercase}
+.f-story .name{font-size:calc(var(--s)*4)}
+.f-landscape .name{font-size:calc(var(--s)*3)}
+.score{min-width:calc(var(--s)*16);padding:calc(var(--s)*1.6) calc(var(--s)*2);text-align:center;background:var(--ink);border:calc(var(--s)*.5) solid var(--tertiary);border-radius:calc(var(--s)*1.6);font-size:calc(var(--s)*6.6);font-weight:700;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*3);padding:calc(var(--s)*2.2) calc(var(--s)*3);background:var(--tertiary);color:var(--on-tertiary);border-radius:calc(var(--s)*1.6)}
+.f-story .strip{flex-direction:column;align-items:stretch;padding:calc(var(--s)*3);text-align:center}
+.f-story .cta{align-self:center}
+.f-landscape .strip{padding:calc(var(--s)*1.5) calc(var(--s)*2.4)}
+.when{display:flex;flex-direction:column;gap:calc(var(--s)*.2);min-width:0}
+.time{font-size:calc(var(--s)*3);font-weight:700;line-height:1.2}
+.place{font-size:calc(var(--s)*2.2);font-weight:600}
+.f-landscape .time{font-size:calc(var(--s)*2.6)}
+.cta{flex:none;background:var(--ink);color:#fff}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="match-day">
+  <div class="layer tex"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Sunday League</span></div>
+      <span class="handle" data-field="handle">@sundayleague</span>
+    </header>
+    <div class="head">
+      <span class="eyebrow" data-field="eyebrow">Round 8</span>
+      <h1 class="title" data-field="title" data-fit="1" data-min=".5">It's <em>match day</em></h1>
+    </div>
+    <main class="teams">
+      <div class="team home"><span class="shield" data-initials="home" aria-hidden="true"></span><span class="name" data-field="home" data-fit="2">River Foxes</span></div>
+      <span class="score" data-field="stat">VS</span>
+      <div class="team away"><span class="shield" data-initials="away" aria-hidden="true"></span><span class="name" data-field="away" data-fit="2">North Bears</span></div>
+    </main>
+    <footer class="strip" data-if="time location cta">
+      <div class="when"><span class="time" data-field="time">Sunday, 5:00 PM</span><span class="place" data-field="location">Millbrook Field</span></div>
+      <span class="cta" data-if="cta"><span data-field="cta">Get tickets</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

@@ -22,6 +22,7 @@ body.preview #canvas{transform:scale(var(--preview-scale,1));transform-origin:ce
 #canvas.has-logo [data-field="brand"]{display:none}
 #canvas:not(.has-logo) img[data-image="logo"]{display:none}
 img[data-image="logo"]{display:block;width:auto;object-fit:contain}
+#canvas.has-photo [data-initials]{visibility:hidden} /* would show through a photo with transparent background */
 [data-fit]{text-wrap:balance}
 .layer{position:absolute;inset:0}
 .cover{background-size:cover;background-position:var(--focus,center);background-repeat:no-repeat}

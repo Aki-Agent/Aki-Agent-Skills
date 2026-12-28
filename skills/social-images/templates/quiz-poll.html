@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quiz Poll</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Game-show question: saturated gradient with oversized outlined question marks, bold question and big lettered answer cards, prompt to reply in the comments",
+  "best_for": "Polls, trivia, \"this or that\", audience research, engagement posts, story polls, quiz carousels",
+  "fields": ["brand", "handle", "eyebrow", "title", "cta"],
+  "lists": {"items": "2-4 answers (strings), up to ~34 characters each; letters A-D are added by the template"},
+  "images": {"logo": "optional"},
+  "accent": "*word* in title: secondary highlighter",
+  "colors": "primary is the background; secondary is the highlighter and the letter tiles, in contrast with primary; tertiary is the answer cards, keep it light",
+  "notes": "It does not mark the right answer; publish it in a second image or in the comments. In a story leave the bottom free for the network's own poll sticker"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#6d28d9;--secondary:#a3e635;--tertiary:#f5f0ff}
+/* DESIGN */
+#canvas{--pad:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*4.8)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;font-weight:700;font-size:calc(var(--s)*2.6)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:max(calc(var(--s)*1.9),19px);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.3) calc(var(--s)*2.8);border-radius:99px;font-size:calc(var(--s)*2.3);font-weight:700}
+.cta svg{width:1em;height:1em;flex:none}
+#canvas{--ink:#14101f;background:linear-gradient(150deg,var(--primary),color-mix(in srgb,var(--primary) 78%,#000));color:var(--on-primary)}
+.q{position:absolute;font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:calc(var(--s)*.5) color-mix(in srgb,var(--on-primary) 16%,transparent)}
+.q::before{content:"?"}
+.q1{font-size:calc(var(--s)*70);right:calc(var(--s)*-8);top:calc(var(--s)*-14);rotate:14deg}
+.q2{font-size:calc(var(--s)*38);left:calc(var(--s)*-7);bottom:calc(var(--s)*-9);rotate:-16deg}
+.frame{display:flex;flex-direction:column;gap:calc(var(--s)*3)}
+.f-story .frame{gap:calc(var(--s)*4.6)}
+.f-landscape .frame{display:grid;grid-template-columns:1fr 1.05fr;grid-template-rows:auto 1fr auto;grid-template-areas:"top top" "head opts" "foot opts";gap:calc(var(--s)*2.4) calc(var(--s)*5)}
+.top{grid-area:top}
+.head{grid-area:head;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*1.6)}
+.f-landscape .head{justify-content:center}
+.eyebrow{padding:calc(var(--s)*.6) calc(var(--s)*1.7);border-radius:99px;background:var(--ink);color:#fff;font-size:max(calc(var(--s)*1.9),19px);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.title{font-size:calc(var(--s)*7.4);font-weight:700;line-height:1.06;letter-spacing:-.04em}
+.f-story .title{font-size:calc(var(--s)*9)}
+.f-landscape .title{font-size:calc(var(--s)*6)}
+.title em{font-style:normal;padding:0 .1em;background:linear-gradient(transparent 14%,var(--secondary) 14% 90%,transparent 90%);color:var(--on-secondary);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.opts{grid-area:opts;list-style:none;counter-reset:o;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--s)*1.7)}
+.opts li{counter-increment:o;flex:1;max-height:calc(var(--s)*14);display:flex;align-items:center;gap:calc(var(--s)*2.2);padding:calc(var(--s)*1.2) calc(var(--s)*2.4) calc(var(--s)*1.2) calc(var(--s)*1.2);border-radius:calc(var(--s)*2.2);background:var(--tertiary);color:var(--on-tertiary);box-shadow:0 calc(var(--s)*.8) 0 rgba(0,0,0,.24)}
+.opts li::before{content:counter(o,upper-alpha);flex:none;align-self:stretch;min-width:calc(var(--s)*7.4);display:grid;place-items:center;border-radius:calc(var(--s)*1.5);background:var(--secondary);color:var(--on-secondary);font-size:calc(var(--s)*3.6);font-weight:700}
+.a{font-size:calc(var(--s)*3);font-weight:600;line-height:1.25}
+.f-story .a{font-size:calc(var(--s)*3.4)}
+.f-landscape .a{font-size:calc(var(--s)*2.6)}
+.foot{grid-area:foot}
+.cta{padding:calc(var(--s)*1.2) 0;font-size:calc(var(--s)*2.5)}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="quiz-poll">
+  <i class="q q1" aria-hidden="true"></i>
+  <i class="q q2" aria-hidden="true"></i>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Curio Club</span></div>
+      <span class="handle" data-field="handle">@curioclub</span>
+    </header>
+    <div class="head">
+      <span class="eyebrow" data-field="eyebrow">Quick quiz</span>
+      <h1 class="title" data-field="title" data-fit="3">Which animal sleeps the <em>least</em>?</h1>
+    </div>
+    <ol class="opts" data-list="items" data-min="2" data-max="4">
+      <li data-item><span class="a" data-item-field="text">Giraffe</span></li>
+      <li data-item><span class="a" data-item-field="text">House cat</span></li>
+      <li data-item><span class="a" data-item-field="text">Koala</span></li>
+      <li data-item><span class="a" data-item-field="text">Brown bat</span></li>
+    </ol>
+    <footer class="foot" data-if="cta"><span class="cta" data-if="cta"><span data-field="cta">Answer in the comments</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

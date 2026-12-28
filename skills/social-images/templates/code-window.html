@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Code Window</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Developer desk at night: blurred color glows, editor window with traffic lights and file tab, numbered monospace lines with accent tokens, blinking-cursor block and a bright button",
+  "best_for": "Coding tips, changelogs, release notes, API launches, dev events, terminal commands, tech hiring teasers",
+  "fields": ["brand", "handle", "eyebrow", "title", "badge", "cta"],
+  "lists": {"items": "3-7 code lines (strings), up to ~38 characters each; *token* takes the accent color"},
+  "images": {"logo": "optional"},
+  "accent": "*word* in title and code lines: secondary color",
+  "colors": "primary tints the dark background and the window; secondary is the accent and the button, keep it light or saturated; tertiary is the second glow and the cursor",
+  "notes": "badge is the file name on the tab. Code uses the system monospace font. An asterisk pair in code is read as accent markup, so avoid literal * pairs. Only show code the user gave or that you checked"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#312e81;--secondary:#5eead4;--tertiary:#f0abfc}
+/* DESIGN */
+#canvas{--pad:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*4.8)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;font-weight:700;font-size:calc(var(--s)*2.6)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:max(calc(var(--s)*1.9),19px);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.3) calc(var(--s)*2.8);border-radius:99px;font-size:calc(var(--s)*2.3);font-weight:700}
+.cta svg{width:1em;height:1em;flex:none}
+#canvas{--bg:color-mix(in srgb,var(--primary) 34%,#05060c);background:var(--bg);color:#fff}
+.glow{background:radial-gradient(45% 40% at 12% 12%,color-mix(in srgb,var(--primary) 75%,transparent),transparent),radial-gradient(40% 36% at 92% 90%,color-mix(in srgb,var(--tertiary) 30%,transparent),transparent)}
+.frame{display:flex;flex-direction:column;gap:calc(var(--s)*3)}
+.f-story .frame{gap:calc(var(--s)*4.4)}
+.f-landscape .frame{display:grid;grid-template-columns:1fr 1.25fr;grid-template-rows:auto 1fr auto;grid-template-areas:"top top" "head win" "foot win";gap:calc(var(--s)*2.4) calc(var(--s)*4)}
+.top{grid-area:top}
+.head{grid-area:head;display:flex;flex-direction:column;gap:calc(var(--s)*1.2)}
+.f-landscape .head{justify-content:center}
+.eyebrow{font-size:max(calc(var(--s)*1.9),19px);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--secondary)}
+.title{font-size:calc(var(--s)*7);font-weight:700;line-height:1.04;letter-spacing:-.04em}
+.f-story .title{font-size:calc(var(--s)*8.4)}
+.f-landscape .title{font-size:calc(var(--s)*5.8)}
+.title em{font-style:normal;color:var(--secondary)}
+.win{grid-area:win;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;border-radius:calc(var(--s)*2.2);background:color-mix(in srgb,var(--primary) 14%,#090b13);border:2px solid color-mix(in srgb,var(--secondary) 30%,transparent);box-shadow:0 calc(var(--s)*3) calc(var(--s)*7) rgba(0,0,0,.5)}
+.bar{flex:none;display:flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.5) calc(var(--s)*2.2);background:color-mix(in srgb,var(--primary) 26%,#10131f)}
+.bar i{width:calc(var(--s)*1.6);height:calc(var(--s)*1.6);border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.file{margin-left:calc(var(--s)*1.6);font-size:max(calc(var(--s)*1.9),19px);font-weight:600;color:#e8e9f2}
+.code{list-style:none;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:calc(var(--s)*2) calc(var(--s)*2.6);font-family:Consolas,'DejaVu Sans Mono',Menlo,'Liberation Mono',monospace}
+.code li{display:grid;grid-template-columns:calc(var(--s)*5) 1fr;align-items:baseline;font-size:calc(var(--s)*3);line-height:1.35}
+.f-story .code li{font-size:calc(var(--s)*3.3)}
+.f-landscape .code li{font-size:calc(var(--s)*2.5)}
+.n{font-size:max(calc(var(--s)*1.9),19px);font-weight:600;color:color-mix(in srgb,#fff 62%,var(--bg))}
+.ln{white-space:pre-wrap;overflow-wrap:anywhere;color:#f1f2f8}
+.ln em{font-style:normal;color:var(--secondary)}
+.code li:last-child .ln::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:.25em;vertical-align:text-bottom;background:var(--tertiary)}
+.foot{grid-area:foot}
+.cta{background:var(--secondary);color:var(--on-secondary)}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="code-window">
+  <div class="layer glow"></div>
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Kernel Notes</span></div>
+      <span class="handle" data-field="handle">@kernelnotes</span>
+    </header>
+    <div class="head">
+      <span class="eyebrow" data-field="eyebrow">Git tip 12</span>
+      <h1 class="title" data-field="title" data-fit="3">Undo a commit <em>without losing</em> work</h1>
+    </div>
+    <section class="win">
+      <div class="bar"><i></i><i></i><i></i><span class="file" data-field="badge">terminal</span></div>
+      <ol class="code" data-list="items" data-min="3" data-max="7">
+        <li data-item><span class="n" data-item-field="n">01</span><span class="ln" data-item-field="text"># keep the changes staged</span></li>
+      <li data-item><span class="n" data-item-field="n">01</span><span class="ln" data-item-field="text"><em>git</em> reset --soft HEAD~1</span></li>
+      <li data-item><span class="n" data-item-field="n">01</span><span class="ln" data-item-field="text"># check what is staged</span></li>
+      <li data-item><span class="n" data-item-field="n">01</span><span class="ln" data-item-field="text"><em>git</em> status --short</span></li>
+      <li data-item><span class="n" data-item-field="n">01</span><span class="ln" data-item-field="text"><em>git</em> commit -m 'better'</span></li>
+      </ol>
+    </section>
+    <footer class="foot" data-if="cta"><span class="cta" data-if="cta"><span data-field="cta">Save for later</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product Spotlight</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Studio product shot: cut-out product floating over a large brand disc with orbit rings and a soft floor shadow, round price sticker, tight headline and check-marked benefits",
+  "best_for": "Product launches, best sellers, restocks, cosmetics, food and drinks, gadgets, merch",
+  "fields": ["brand", "handle", "eyebrow", "title", "body", "price", "cta"],
+  "lists": {"items": "2-3 short benefits (strings), up to ~22 characters each"},
+  "images": {"photo": "recommended, the product with transparent background (scripts/cutout.py), shown whole; a drawn bottle without it", "logo": "optional"},
+  "accent": "*word* in title: secondary underline",
+  "colors": "tertiary is the background, keep it light; primary is the disc, the text ink and the button, keep it mid to dark; secondary is the price sticker and the underline",
+  "notes": "The product is never cropped. With a solid-background photo use split-feature instead, or cut it out first"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#14532d;--secondary:#f59e0b;--tertiary:#f1f5ec}
+/* DESIGN */
+#canvas{--pad:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*4.8)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;font-weight:700;font-size:calc(var(--s)*2.6)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:max(calc(var(--s)*1.9),19px);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.3) calc(var(--s)*2.8);border-radius:99px;font-size:calc(var(--s)*2.3);font-weight:700}
+.cta svg{width:1em;height:1em;flex:none}
+#canvas{--ink:color-mix(in srgb,var(--primary) 45%,#0b0d0b);background:linear-gradient(180deg,#fff,var(--tertiary) 55%);color:var(--ink)}
+.frame{display:grid;gap:calc(var(--s)*2.4) calc(var(--s)*3);grid-template-columns:1fr calc(var(--s)*43);grid-template-rows:auto 1fr auto;grid-template-areas:"top top" "copy hero" "feat feat"}
+.f-portrait .frame,.f-story .frame{grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto;grid-template-areas:"top" "hero" "copy" "feat"}
+.f-landscape .frame{grid-template-columns:1fr calc(var(--s)*52);grid-template-rows:auto 1fr auto;grid-template-areas:"top hero" "copy hero" "feat hero";gap:calc(var(--s)*2) calc(var(--s)*4)}
+.top{grid-area:top}
+.hero{grid-area:hero;position:relative;min-height:0;display:grid;place-items:center}
+.disc{position:absolute;left:50%;top:50%;translate:-50% -50%;width:calc(var(--s)*42);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--primary) 70%,#fff),var(--primary) 62%);
+  box-shadow:0 0 0 calc(var(--s)*1.6) color-mix(in srgb,var(--primary) 12%,transparent),0 0 0 calc(var(--s)*3.6) color-mix(in srgb,var(--primary) 7%,transparent)}
+.f-story .disc{width:calc(var(--s)*62)}
+.f-portrait .disc{width:calc(var(--s)*43)}
+.f-landscape .disc{width:calc(var(--s)*47)}
+.floor{position:absolute;left:50%;bottom:7%;translate:-50% 0;width:calc(var(--s)*26);height:calc(var(--s)*3.4);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent)}
+.pic{position:absolute;inset:3% 2% 8%;background:center/contain no-repeat;filter:drop-shadow(0 calc(var(--s)*1.4) calc(var(--s)*1.6) rgba(0,0,0,.35))}
+.has-photo .bottle{display:none}
+.no-photo .pic{display:none}
+.bottle{position:relative;width:calc(var(--s)*17);height:calc(var(--s)*33);border-radius:calc(var(--s)*4.4) calc(var(--s)*4.4) calc(var(--s)*2.4) calc(var(--s)*2.4);background:linear-gradient(90deg,color-mix(in srgb,var(--secondary) 80%,#000),var(--secondary) 28%,color-mix(in srgb,var(--secondary) 55%,#fff) 45%,var(--secondary) 66%,color-mix(in srgb,var(--secondary) 70%,#000));translate:0 calc(var(--s)*2.6)}
+.bottle::before{content:"";position:absolute;left:50%;top:calc(var(--s)*-6);translate:-50% 0;width:calc(var(--s)*7);height:calc(var(--s)*6.4);border-radius:calc(var(--s)*1) calc(var(--s)*1) 0 0;background:linear-gradient(90deg,#161616,#4a4a4a 40%,#161616)}
+.bottle::after{content:"";position:absolute;left:0;right:0;top:34%;height:38%;background:radial-gradient(circle at 50% 50%,var(--primary) 0 calc(var(--s)*3),transparent calc(var(--s)*3.1)),var(--tertiary)}
+.f-story .bottle{scale:1.5}
+.sticker{position:absolute;right:0;top:0;width:calc(var(--s)*15);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--secondary);color:var(--on-secondary);box-shadow:0 calc(var(--s)*.8) calc(var(--s)*2) rgba(0,0,0,.22);z-index:1}
+.f-portrait .sticker,.f-story .sticker{right:calc(var(--s)*6)}
+.f-story .sticker{width:calc(var(--s)*19)}
+.price{max-width:calc(var(--s)*12.6);text-align:center;font-size:calc(var(--s)*4);font-weight:700;line-height:1;letter-spacing:-.03em}
+.f-story .price{max-width:calc(var(--s)*16);font-size:calc(var(--s)*5)}
+.copy{grid-area:copy;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:calc(var(--s)*1.6)}
+.eyebrow{font-size:max(calc(var(--s)*1.9),19px);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--primary) 85%,#000)}
+.title{font-size:calc(var(--s)*7);font-weight:700;line-height:1.02;letter-spacing:-.045em}
+.f-story .title{font-size:calc(var(--s)*8.4)}
+.f-landscape .title{font-size:calc(var(--s)*6.4)}
+.title em{font-style:normal;background:linear-gradient(transparent 80%,var(--secondary) 80% 95%,transparent 95%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.text{font-size:calc(var(--s)*2.5);font-weight:500;line-height:1.42}
+.f-landscape .text{font-size:calc(var(--s)*2.2)}
+.cta{background:color-mix(in srgb,var(--primary) 88%,#000);color:#fff}
+.feat{grid-area:feat;list-style:none;display:flex;flex-wrap:wrap;gap:calc(var(--s)*1.2) calc(var(--s)*3);padding-top:calc(var(--s)*2);border-top:2px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.feat li{display:flex;align-items:center;gap:calc(var(--s)*.9);font-size:calc(var(--s)*2.1);font-weight:600}
+.feat svg{flex:none;width:calc(var(--s)*2.6);height:calc(var(--s)*2.6);color:color-mix(in srgb,var(--primary) 85%,#000)}
+.f-landscape .feat{gap:calc(var(--s)*.8) calc(var(--s)*2.2)}
+.f-landscape .feat li{font-size:max(calc(var(--s)*1.9),19px)}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="product-spotlight">
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Fern Apothecary</span></div>
+      <span class="handle" data-field="handle">@fernapothecary</span>
+    </header>
+    <div class="hero">
+      <i class="disc" aria-hidden="true"></i><i class="floor" aria-hidden="true"></i>
+      <i class="bottle" aria-hidden="true"></i><div class="pic" data-image="photo"></div>
+      <div class="sticker" data-if="price"><span class="price" data-field="price" data-fit="1" data-min=".5">$18</span></div>
+    </div>
+    <section class="copy">
+      <span class="eyebrow" data-field="eyebrow">Back in stock</span>
+      <h1 class="title" data-field="title" data-fit="3">The balm that <em>sold out</em> twice</h1>
+      <p class="text" data-field="body" data-fit="3" data-min=".9">Calendula and oat, made in small batches.</p>
+      <span class="cta" data-if="cta"><span data-field="cta">Shop now</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </section>
+    <ul class="feat" data-list="items" data-min="2" data-max="3">
+      <li data-item><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-item-field="text">Fragrance free</span></li>
+      <li data-item><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-item-field="text">Refillable</span></li>
+      <li data-item><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-item-field="text">Ships in 24 h</span></li>
+    </ul>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

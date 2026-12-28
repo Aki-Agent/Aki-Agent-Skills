@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chat Thread</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Messaging conversation on a soft tint: headline, white chat card with avatar and status, alternating bubbles with tails, typing dots and a reply bar that holds the call to action",
+  "best_for": "FAQs, objections and answers, customer support tips, funny dialogues, onboarding, how a service works in a conversation",
+  "fields": ["brand", "handle", "eyebrow", "title", "author", "role", "cta"],
+  "lists": {"items": "2-5 messages (strings), up to ~80 characters each; they alternate: 1st, 3rd and 5th on the left, 2nd and 4th on the right"},
+  "images": {"logo": "optional"},
+  "accent": "*word* in title: secondary underline",
+  "colors": "tertiary is the background, keep it light; primary is the avatar and the right-hand bubbles; secondary is the underline and the send button",
+  "notes": "author is the contact name (its initials fill the avatar), role the status line. The dialogue is illustrative: do not present an invented one as a real customer chat"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#0f766e;--secondary:#fb7185;--tertiary:#e6f4f1}
+/* DESIGN */
+#canvas{--pad:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*4.8)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;font-weight:700;font-size:calc(var(--s)*2.6)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:max(calc(var(--s)*1.9),19px);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.3) calc(var(--s)*2.8);border-radius:99px;font-size:calc(var(--s)*2.3);font-weight:700}
+.cta svg{width:1em;height:1em;flex:none}
+#canvas{--ink:color-mix(in srgb,var(--primary) 28%,#0c1116);background:var(--tertiary);color:var(--ink)}
+.deco{background:radial-gradient(circle,color-mix(in srgb,var(--primary) 16%,transparent) 18%,transparent 20%) 0 0/calc(var(--s)*4) calc(var(--s)*4);-webkit-mask:linear-gradient(200deg,#000,transparent 55%);mask:linear-gradient(200deg,#000,transparent 55%)}
+.frame{display:flex;flex-direction:column;gap:calc(var(--s)*2.8)}
+.f-story .frame{gap:calc(var(--s)*4)}
+.f-landscape .frame{display:grid;grid-template-columns:1fr 1.2fr;grid-template-rows:auto 1fr;grid-template-areas:"top chat" "head chat";gap:calc(var(--s)*2) calc(var(--s)*5)}
+.top{grid-area:top}
+.f-landscape .top{align-self:start}
+.head{grid-area:head;display:flex;flex-direction:column;gap:calc(var(--s)*1)}
+.f-landscape .head{justify-content:center}
+.eyebrow{font-size:max(calc(var(--s)*1.9),19px);font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.title{font-size:calc(var(--s)*6.6);font-weight:700;line-height:1.06;letter-spacing:-.04em}
+.f-story .title{font-size:calc(var(--s)*8)}
+.f-landscape .title{font-size:calc(var(--s)*6.2)}
+.title em{font-style:normal;background:linear-gradient(transparent 82%,var(--secondary) 82% 96%,transparent 96%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.chat{grid-area:chat;flex:1;min-height:0;display:flex;flex-direction:column;border-radius:calc(var(--s)*3.4);background:#fff;overflow:hidden;box-shadow:0 calc(var(--s)*2) calc(var(--s)*6) color-mix(in srgb,var(--primary) 24%,transparent)}
+.who{flex:none;display:flex;align-items:center;gap:calc(var(--s)*1.6);padding:calc(var(--s)*1.8) calc(var(--s)*2.6);border-bottom:2px solid color-mix(in srgb,var(--primary) 14%,#fff)}
+.avatar{flex:none;display:grid;place-items:center;width:calc(var(--s)*6);height:calc(var(--s)*6);border-radius:50%;background:var(--primary);color:var(--on-primary);font-size:calc(var(--s)*2.2);font-weight:700}
+.who div{display:flex;flex-direction:column}
+.name{font-size:calc(var(--s)*2.4);font-weight:700;line-height:1.25}
+.state{font-size:max(calc(var(--s)*1.9),19px);font-weight:500;color:color-mix(in srgb,var(--ink) 78%,#fff)}
+.msgs{list-style:none;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--s)*1.7);padding:calc(var(--s)*2) calc(var(--s)*2.6)}
+.msgs li{align-self:flex-start;max-width:80%;padding:calc(var(--s)*1.4) calc(var(--s)*2.2);border-radius:calc(var(--s)*2.4) calc(var(--s)*2.4) calc(var(--s)*2.4) calc(var(--s)*.5);background:color-mix(in srgb,var(--primary) 11%,#fff);font-size:calc(var(--s)*2.6);font-weight:600;line-height:1.32}
+.f-story .msgs li{font-size:calc(var(--s)*3)}
+.f-landscape .msgs li{font-size:calc(var(--s)*2.2);padding:calc(var(--s)*1.1) calc(var(--s)*1.9)}
+.f-square .title{font-size:calc(var(--s)*5.6)}
+.f-square .msgs[data-count="5"]{gap:calc(var(--s)*1);padding:calc(var(--s)*1) calc(var(--s)*2.6)}
+.f-square .msgs[data-count="5"] li{font-size:calc(var(--s)*2.2);padding:calc(var(--s)*.9) calc(var(--s)*1.8);max-width:86%}
+.msgs li:nth-child(even){align-self:flex-end;border-radius:calc(var(--s)*2.4) calc(var(--s)*2.4) calc(var(--s)*.5) calc(var(--s)*2.4);background:var(--primary);color:var(--on-primary)}
+.reply{flex:none;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*2);margin:0 calc(var(--s)*2.6) calc(var(--s)*2.4);padding:calc(var(--s)*.8) calc(var(--s)*.8) calc(var(--s)*.8) calc(var(--s)*2.4);border-radius:99px;border:2px solid color-mix(in srgb,var(--primary) 35%,#fff);font-size:calc(var(--s)*2.2);font-weight:600}
+.send{flex:none;display:grid;place-items:center;width:calc(var(--s)*5);height:calc(var(--s)*5);border-radius:50%;background:var(--secondary);color:var(--on-secondary)}
+.send svg{width:50%}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="chat-thread">
+  <div class="layer deco"></div>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Paw &amp; Co.</span></div>
+      <span class="handle" data-field="handle">@pawandco</span>
+    </header>
+    <div class="head">
+      <span class="eyebrow" data-field="eyebrow">You asked</span>
+      <h1 class="title" data-field="title" data-fit="3">First grooming? <em>Start here</em></h1>
+    </div>
+    <section class="chat">
+      <div class="who" data-if="author"><span class="avatar" data-initials="author" aria-hidden="true"></span><div><span class="name" data-field="author">Paw Support</span><span class="state" data-field="role">Usually replies in minutes</span></div></div>
+      <ol class="msgs" data-list="items" data-min="2" data-max="5">
+        <li data-item><span data-item-field="text">Is my puppy too young for a haircut?</span></li>
+      <li data-item><span data-item-field="text">From 12 weeks on, once the vaccines are done.</span></li>
+      <li data-item><span data-item-field="text">What if he gets nervous?</span></li>
+      <li data-item><span data-item-field="text">The first visit is just a bath and treats. No clippers.</span></li>
+      </ol>
+      <div class="reply" data-if="cta"><span data-field="cta">Send us your question</span><i class="send" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
+    </section>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

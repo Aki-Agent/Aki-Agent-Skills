@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Newspaper</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Vintage front page: serif nameplate, date line between double rules, large serif headline, black-and-white press photo with halftone, justified columns and a tilted stamp",
+  "best_for": "Big news, press coverage, company announcements, milestones, openings, April Fools, birthday front pages",
+  "fields": ["brand", "eyebrow", "handle", "badge", "title", "subtitle", "body"],
+  "images": {"photo": "recommended, printed in black and white (halftone sun without it)", "logo": "optional, replaces the nameplate"},
+  "accent": "*word* in title: italic in the secondary color",
+  "colors": "tertiary is the paper, keep it light; primary is the ink, keep it dark; secondary is the stamp and the accent, keep it mid to dark",
+  "notes": "brand is the nameplate (1-3 words); eyebrow is the date or edition line; badge is the stamp on the photo (1-2 words). Use the user's own name on the nameplate, never a real newspaper's"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#1c1917;--secondary:#b91c1c;--tertiary:#f4efe4}
+/* DESIGN */
+#canvas{--pad:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*4.8)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;font-weight:700;font-size:calc(var(--s)*2.6)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:max(calc(var(--s)*1.9),19px);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.3) calc(var(--s)*2.8);border-radius:99px;font-size:calc(var(--s)*2.3);font-weight:700}
+.cta svg{width:1em;height:1em;flex:none}
+#canvas{--ink:color-mix(in srgb,var(--primary) 85%,#000);background:var(--tertiary);color:var(--ink);--pad:calc(var(--s)*5.4)}
+.frame{display:grid;gap:calc(var(--s)*2.2) calc(var(--s)*3.4);grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr;grid-template-areas:"mast mast" "line line" "title title" "photo copy"}
+.f-portrait .frame,.f-story .frame{grid-template-columns:1fr;grid-template-rows:auto auto auto 1fr auto;grid-template-areas:"mast" "line" "title" "photo" "copy"}
+.f-landscape .frame{grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto auto 1fr;grid-template-areas:"mast mast" "line line" "title photo" "copy photo";gap:calc(var(--s)*1.8) calc(var(--s)*4)}
+.mast{grid-area:mast;text-align:center}
+.mast span{display:block;font-size:calc(var(--s)*10.5);line-height:1.05;letter-spacing:-.01em}
+.f-landscape .mast span{font-size:calc(var(--s)*8)}
+.mast img{height:calc(var(--s)*9);max-width:calc(var(--s)*60);margin:0 auto}
+.line{grid-area:line;display:flex;justify-content:space-between;gap:calc(var(--s)*2);padding:calc(var(--s)*.9) 0;border-top:calc(var(--s)*.5) solid var(--ink);border-bottom:2px solid var(--ink);font-size:max(calc(var(--s)*1.9),19px);font-weight:600}
+.title{grid-area:title;font-size:calc(var(--s)*8.2);line-height:1.02;letter-spacing:-.015em}
+.f-story .title{font-size:calc(var(--s)*9.4)}
+.f-landscape .title{font-size:calc(var(--s)*6)}
+.title em{color:var(--secondary)}
+.photo{grid-area:photo;position:relative;min-height:0;border:2px solid var(--ink);background:color-mix(in srgb,var(--ink) 14%,var(--tertiary))}
+.pic{position:absolute;inset:0;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+.photo::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,color-mix(in srgb,var(--ink) 55%,transparent) 32%,transparent 36%) 0 0/calc(var(--s)*.8) calc(var(--s)*.8);opacity:.22}
+.no-photo .pic{mix-blend-mode:normal;filter:none;background:radial-gradient(circle at 50% 62%,var(--tertiary) 0 24%,transparent 24.5%),repeating-conic-gradient(from 0deg at 50% 62%,color-mix(in srgb,var(--ink) 72%,var(--tertiary)) 0 6deg,color-mix(in srgb,var(--ink) 30%,var(--tertiary)) 6deg 12deg)}
+.stamp{position:absolute;z-index:1;right:calc(var(--s)*2);top:calc(var(--s)*2);padding:calc(var(--s)*.8) calc(var(--s)*1.8);background:var(--secondary);color:var(--on-secondary);font-size:calc(var(--s)*2.6);font-weight:700;letter-spacing:.08em;text-transform:uppercase;rotate:4deg}
+.copy{grid-area:copy;min-height:0;display:flex;flex-direction:column;gap:calc(var(--s)*1.6)}
+.sub{font-size:calc(var(--s)*3.4);line-height:1.2;padding-bottom:calc(var(--s)*1.4);border-bottom:2px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+.f-landscape .sub{font-size:calc(var(--s)*2.8)}
+.text{font-size:calc(var(--s)*2.8);font-weight:500;line-height:1.5}
+.f-story .text,.f-portrait .text{font-size:calc(var(--s)*2.4);columns:2;column-gap:calc(var(--s)*3.4);column-rule:2px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.f-landscape .text{font-size:calc(var(--s)*2.5)}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="newspaper">
+  <div class="grain"></div>
+  <div class="frame">
+    <header class="mast serif"><img data-image="logo" alt=""><span data-field="brand" data-fit="1" data-min=".4">The Daily Harbor</span></header>
+    <div class="line"><span data-field="eyebrow">Special edition</span><span data-field="handle">@dailyharbor</span></div>
+    <h1 class="title serif" data-field="title" data-fit="3">Local bakery sells out <em>before sunrise</em></h1>
+    <figure class="photo"><div class="pic cover" data-image="photo"></div><span class="stamp" data-field="badge">Extra</span></figure>
+    <section class="copy" data-if="subtitle body">
+      <p class="sub serif" data-field="subtitle" data-fit="3">Neighbors line up around the block for the new sourdough</p>
+      <p class="text" data-field="body" data-fit="8" data-min=".85">The second oven arrives on Monday, and with it a longer menu, earlier hours and a table by the window for regulars.</p>
+    </section>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>
