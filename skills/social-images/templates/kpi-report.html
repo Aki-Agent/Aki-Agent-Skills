@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KPI Report</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Annual-report page: solid brand panel with fine concentric arcs and a large headline, and a ruled grid of two to four key figures with label and change",
+  "best_for": "Quarterly and annual results, monthly business reviews, investor updates, impact reports, campaign results",
+  "fields": [
+    "brand",
+    "handle",
+    "eyebrow",
+    "title",
+    "source"
+  ],
+  "lists": {
+    "items": "2-4 figures: { \"title\": \"$4.2M\", \"text\": \"Revenue\", \"note\": \"+18% vs Q3\" } (note optional)"
+  },
+  "images": {
+    "logo": "optional, on the brand panel; use a light version"
+  },
+  "accent": "*word* in title: secondary color",
+  "colors": "primary is the panel, always darkened; secondary is the accent on it, keep it light or saturated; tertiary is the page, keep it light",
+  "notes": "There is no chart on purpose: every figure shown comes from the config. Values of up to 7 characters keep the full size. Give source whenever the numbers are public"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#12355b;--secondary:#5ad1b3;--tertiary:#f6f8fa}
+/* DESIGN */
+#canvas{--pad:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*4.8)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;font-weight:700;font-size:calc(var(--s)*2.6)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:max(calc(var(--s)*1.9),19px);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.4) calc(var(--s)*2.6);border-radius:calc(var(--s)*.8);font-size:calc(var(--s)*2.3);font-weight:700}
+.cta svg{width:1em;height:1em;flex:none}
+#canvas{--deep:color-mix(in srgb,var(--primary) 86%,#000);--ink:color-mix(in srgb,var(--primary) 40%,#0b0f18);background:var(--tertiary);color:var(--ink)}
+.page{position:absolute;inset:0;display:grid;grid-template-rows:43% 1fr}
+.f-story .page{grid-template-rows:44% 1fr}
+.f-landscape .page{grid-template-rows:1fr;grid-template-columns:43% 1fr}
+.panel{position:relative;overflow:hidden;background:var(--deep);color:#fff;padding:var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--s)*2)}
+.f-story .panel{padding-top:var(--pad-y)}
+.arcs{position:absolute;right:calc(var(--s)*-26);bottom:calc(var(--s)*-26);width:calc(var(--s)*72);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 calc(var(--s)*2.7),color-mix(in srgb,var(--secondary) 26%,transparent) calc(var(--s)*2.75) calc(var(--s)*2.95),transparent calc(var(--s)*3));-webkit-mask:radial-gradient(circle,transparent 25%,#000 70%);mask:radial-gradient(circle,transparent 25%,#000 70%)}
+.panel>:not(.arcs){position:relative}
+.head{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*1.6)}
+.eyebrow{font-size:max(calc(var(--s)*2),19px);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--secondary)}
+.title{font-size:calc(var(--s)*7);font-weight:600;line-height:1.05;letter-spacing:-.04em;max-width:calc(var(--s)*78)}
+.f-story .title{font-size:calc(var(--s)*8)}
+.f-landscape .title{font-size:calc(var(--s)*6.2)}
+.title em{font-style:normal;color:var(--secondary)}
+.data{display:flex;flex-direction:column;gap:calc(var(--s)*2);padding:calc(var(--s)*3) var(--pad) calc(var(--s)*4.4);min-height:0}
+.f-story .data{padding-bottom:var(--pad-y)}
+.f-landscape .data{padding:var(--pad)}
+.kpis{flex:1;list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;column-gap:calc(var(--s)*5);min-height:0}
+.kpis[data-count="3"]{grid-template-columns:1fr}
+.f-landscape .kpis[data-count="2"]{grid-template-columns:1fr}
+.kpis li{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:calc(var(--s)*.5);min-width:0;border-top:2px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.kpis[data-count="4"] li:nth-child(-n+2),.kpis[data-count="2"] li,.kpis[data-count="3"] li:first-child{border-top-color:var(--ink)}
+.val{width:100%;font-size:calc(var(--s)*9);font-weight:600;line-height:1;letter-spacing:-.05em;white-space:nowrap}
+.kpis[data-count="3"] li{display:grid;grid-template-columns:1.25fr 1fr;align-content:center;column-gap:calc(var(--s)*4)}
+.kpis[data-count="3"] .val{grid-row:1/3;align-self:center}
+.kpis[data-count="3"] .lab{align-self:end}
+.kpis[data-count="3"] .chg{align-self:start}
+.f-portrait .val{font-size:calc(var(--s)*10.5)}
+.f-story .val{font-size:calc(var(--s)*11.5)}
+.f-landscape .val{font-size:calc(var(--s)*8.4)}
+.lab{font-size:calc(var(--s)*2.4);font-weight:500;line-height:1.25}
+.chg{margin-top:calc(var(--s)*.5);font-size:max(calc(var(--s)*1.9),19px);font-weight:600;line-height:1.25;padding-left:calc(var(--s)*1.4);border-left:calc(var(--s)*.5) solid var(--secondary)}
+.f-story .lab{font-size:calc(var(--s)*3)}
+.f-story .chg{font-size:calc(var(--s)*2.4)}
+.src{display:flex;justify-content:space-between;gap:calc(var(--s)*2);font-size:max(calc(var(--s)*1.9),19px);font-weight:600;line-height:1.3;color:color-mix(in srgb,var(--ink) 80%,var(--tertiary))}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="kpi-report">
+  <div class="page">
+    <section class="panel">
+      <i class="arcs" aria-hidden="true"></i>
+      <header class="top">
+        <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Halden Group</span></div>
+        <span class="handle" data-field="handle">haldengroup.example</span>
+      </header>
+      <div class="head">
+        <span class="eyebrow" data-field="eyebrow">Q4 results</span>
+        <h1 class="title" data-field="title" data-fit="3">A year of <em>steady</em> growth</h1>
+      </div>
+    </section>
+    <section class="data">
+      <ul class="kpis" data-list="items" data-min="2" data-max="4">
+      <li data-item><span class="val" data-item-field="title" data-fit="1" data-min=".45">$4.2M</span><span class="lab" data-item-field="text">Revenue</span><span class="chg" data-item-field="note">+18% vs Q3</span></li>
+      <li data-item><span class="val" data-item-field="title" data-fit="1" data-min=".45">1,280</span><span class="lab" data-item-field="text">Active clients</span><span class="chg" data-item-field="note">+96 this quarter</span></li>
+      <li data-item><span class="val" data-item-field="title" data-fit="1" data-min=".45">94%</span><span class="lab" data-item-field="text">Client retention</span><span class="chg" data-item-field="note">+2 points</span></li>
+      <li data-item><span class="val" data-item-field="title" data-fit="1" data-min=".45">31</span><span class="lab" data-item-field="text">Markets served</span><span class="chg" data-item-field="note">4 new</span></li>
+      </ul>
+      <p class="src" data-if="source"><span data-field="source">Unaudited figures, October to December.</span></p>
+    </section>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

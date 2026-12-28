@@ -1,6 +1,6 @@
 ---
 name: social-images
-description: Generates finished social media images (PNG or JPG) from forty-four premade, professionally designed templates, seven of them for holidays and seasonal dates and twenty in distinct design styles (magazine cover, neo-brutalist, quiet luxury, seventies retro, bento grid, scrapbook, newspaper, comic, ticket, blueprint), with configurable primary, secondary and tertiary colors, background or product photo, logo and texts, and exports them in the sizes each network needs (Instagram, Facebook, LinkedIn, X, TikTok, WhatsApp, YouTube) with Playwright in the agent sandbox or a local Edge/Chrome, including automatic text fitting and a QA report (overflow, overlap, story safe zone, pixel-measured contrast). Includes a script that makes image backgrounds transparent and guidance for creating logo variants, characters, backgrounds and patterns when the harness has an image generator. Use when a user wants a post, story, carousel cover, promo, giveaway, job post, podcast episode, announcement, quote card, event poster, statistic, comparison, tips list, testimonial, product card, menu or price list, countdown, team profile, magazine-style cover, real estate listing, recipe, app or product screen, roadmap or timeline, monthly recap, throwback or behind-the-scenes post, premium product, event ticket, code snippet, chat or FAQ, music release, match or score, quiz or poll, or a holiday post (Christmas, New Year, Valentine's Day, Halloween, Black Friday, Mother's Day, national days, anniversaries) that matches their brand.
+description: Generates finished social media images (PNG or JPG) from fifty-four premade, professionally designed templates, seven of them for holidays and seasonal dates, ten for corporate communication and twenty in distinct design styles (magazine cover, neo-brutalist, quiet luxury, seventies retro, bento grid, scrapbook, newspaper, comic, ticket, blueprint), with configurable primary, secondary and tertiary colors, background or product photo, logo and texts, and exports them in the sizes each network needs (Instagram, Facebook, LinkedIn, X, TikTok, WhatsApp, YouTube) with Playwright in the agent sandbox or a local Edge/Chrome, including automatic text fitting and a QA report (overflow, overlap, story safe zone, pixel-measured contrast). Includes a script that makes image backgrounds transparent and guidance for creating logo variants, characters, backgrounds and patterns when the harness has an image generator. Use when a user wants a post, story, carousel cover, promo, giveaway, job post, podcast episode, announcement, quote card, event poster, statistic, comparison, tips list, testimonial, product card, menu or price list, countdown, team profile, magazine-style cover, real estate listing, recipe, app or product screen, roadmap or timeline, monthly recap, throwback or behind-the-scenes post, premium product, event ticket, code snippet, chat or FAQ, music release, match or score, quiz or poll, KPI or quarterly results, case study, webinar, report or e-book download, service overview, event agenda, press statement, award or certificate, partnership, pricing plans, or a holiday post (Christmas, New Year, Valentine's Day, Halloween, Black Friday, Mother's Day, national days, anniversaries) that matches their brand.
 ---
 
 # Social Images
@@ -76,6 +76,25 @@ Each one commits to a recognizable visual style; pick them when the tone matters
 | `blueprint` | Technical sheet: grid, double frame, line-art mechanism with dimension lines, numbered specs, title block | How it is built, engineering, architecture, makers, renovation, specs | `logo` in the title block (light version) | `#1e4fa3` / `#ffd166` / `#eaf2ff` |
 | `quiz-poll` | Saturated gradient, oversized question marks, big lettered answer cards | Polls, trivia, this or that, audience research, engagement | `logo` | `#6d28d9` / `#a3e635` / `#f5f0ff` |
 
+### Professional templates
+
+Restrained layouts for companies, firms, institutions and B2B: flat color, strict grids, no stickers or tilted elements.
+
+| Template | Look | Best for | Images | Default primary / secondary / tertiary |
+|---|---|---|---|---|
+| `kpi-report` | Annual-report page: solid panel with fine arcs and headline, ruled grid of 2–4 key figures with label and change | Quarterly and annual results, business reviews, investor updates, impact reports | `logo` (light version) | `#12355b` / `#5ad1b3` / `#f6f8fa` |
+| `case-study` | Photo panel with a solid result card, tight headline, ruled challenge, approach and outcome rows | Client success stories, B2B proof, project summaries, portfolio | `photo` recommended (drawn office facade without it), `logo` | `#3730a3` / `#ffb454` / `#fafaf7` |
+| `webinar-invite` | Speaker portrait over an offset block with a name plate, solid bar with calendar tile, time and button | Webinars, keynotes, panels, online training, product demos | `photo` recommended (speaker; initials without it), `logo` | `#0b4f6c` / `#ffc857` / `#f3f7f9` |
+| `report-download` | Printed report in perspective with cover art and page edges, check-marked contents, download button | White papers, industry reports, e-books, guides, brochures | `photo` optional (cover art), `logo` (light version) | `#1f2a44` / `#ff8a5b` / `#f4efe6` |
+| `service-grid` | Strict grid of 3–6 service cells with geometric marks, the first one filled with the brand color | Service overviews, capabilities, consulting, law and accounting firms, clinics | `logo` | `#1d4d4f` / `#e8a13a` / `#f7f6f2` |
+| `agenda-board` | Programme on a deep field: date tile and ruled rows with large times, sessions and speakers | Conference programmes, meeting agendas, training days, weekly schedules | `logo` (light version) | `#2b2d5b` / `#9be15d` / `#f5f6ff` |
+| `press-statement` | Company letter on paper: letterhead, heavy rule, dateline, serif headline, text and signature | Statements, press releases, leadership changes, policy updates, service notices | `logo` | `#24407a` / `#c8a45c` / `#fffefb` |
+| `award-certificate` | Engraved certificate: double frame, guilloche rosette seal with ribbons, serif title, signature line | Awards, certifications, employee recognition, course completion, service anniversaries | `logo` | `#1f3b57` / `#c9a227` / `#fbf8f0` |
+| `partnership` | Two brand fields meeting on a seam, a white name plate per company joined by a plus sign | Partnerships, integrations, mergers, sponsorships, new clients | `logo` (yours) and `photo` (the partner's logo), both optional, dark or full-color | `#14345c` / `#f0803c` / `#fbfaf8` |
+| `pricing-plans` | Two or three plan cards with large prices and features, the recommended one filled and tagged | SaaS and membership plans, service packages, retainers, course tiers | `logo` | `#4a2fbd` / `#ffcf4a` / `#f5f4fb` |
+
+These pieces make claims: take every figure, award, client name, price and quote from the user, and ask before naming a client or using a partner's logo.
+
 ### Holiday and seasonal templates
 
 | Template | Look | Best for | Images | Default primary / secondary / tertiary |
@@ -103,7 +122,7 @@ The holiday templates are recolorable like the rest; the motif stays, the palett
 
 Holiday dates vary by country (Mother's Day, Father's Day, national days): take the date from the user, never assume it, and write the holiday's name the way the user does.
 
-`node scripts/render.js --list` prints every template with its fields, image slots, color roles and default colors (text plus JSON); it works on Node 18+. Choose by content first (a sale is `bold-promo`, a review is `testimonial`, a vacancy is `hiring`, a menu is `price-list`, a listing is `property-listing`, a recipe is `recipe-card`, a roadmap or agenda is `timeline`, a match is `match-day`, a question to the audience is `quiz-poll`, a holiday greeting is its holiday template), then by tone, and tell the user in one line which template you chose and why. Without a photo, `photo-overlay`, `split-feature`, `team-member`, `magazine-cover`, `property-listing`, `recipe-card`, `polaroid-note`, `newspaper` and `product-spotlight` show a designed fallback, but they are meant for one.
+`node scripts/render.js --list` prints every template with its fields, image slots, color roles and default colors (text plus JSON); it works on Node 18+. Choose by content first (a sale is `bold-promo`, a review is `testimonial`, a vacancy is `hiring`, a menu is `price-list`, a listing is `property-listing`, a recipe is `recipe-card`, a roadmap is `timeline`, a match is `match-day`, a question to the audience is `quiz-poll`, several results are `kpi-report` and a single one `stat-highlight`, a programme with times is `agenda-board`, an official announcement is `press-statement`, a holiday greeting is its holiday template), then by tone, and tell the user in one line which template you chose and why. Without a photo, `photo-overlay`, `split-feature`, `team-member`, `magazine-cover`, `property-listing`, `recipe-card`, `polaroid-note`, `newspaper`, `product-spotlight`, `case-study` and `webinar-invite` show a designed fallback, but they are meant for one.
 
 ### Fields per template
 
@@ -146,6 +165,16 @@ Holiday dates vary by country (Mother's Day, Father's Day, national days): take 
 | `product-spotlight` | `brand` `handle` `eyebrow` `title` `body` `price` (sticker) `cta` | `items`: 2–3 short benefits (strings) |
 | `blueprint` | `eyebrow` (sheet number) `title` `body` `brand` `handle` `cta` (title block) | `items`: 2–4 specs `{ "title", "text" }` |
 | `quiz-poll` | `brand` `handle` `eyebrow` `title` (the question) `cta` | `items`: 2–4 answers (strings); letters A–D are automatic |
+| `kpi-report` | `brand` `handle` `eyebrow` `title` `source` | `items`: 2–4 `{ "title": "$4.2M", "text": "Revenue", "note": "+18% vs Q3" }` (`note` optional); values up to 7 characters keep the full size |
+| `case-study` | `eyebrow` `title` `stat` (result, 1–6 characters) `stat_label` `brand` `handle` | `items`: 2–3 rows `{ "title": "Challenge", "text" }` |
+| `webinar-invite` | `brand` `handle` `eyebrow` `title` `body` `author` (speaker) `role` `day` `month` `time` (with time zone) `cta` | – |
+| `report-download` | `brand` `handle` `eyebrow` `title` `badge` (printed on the cover, 1–10 characters) `cta` | `items`: 2–4 contents (strings) |
+| `service-grid` | `brand` `handle` `eyebrow` `title` `cta` | `items`: 3–6 services `{ "title", "text" }` (`text` optional); the first one is highlighted |
+| `agenda-board` | `brand` `handle` `eyebrow` `title` `day` `month` `location` `cta` | `items`: 3–6 sessions `{ "time", "title", "text" }` (`text` optional) |
+| `press-statement` | `brand` `eyebrow` `location` (dateline) `title` `body` (160–320 characters) `author` `role` `handle` | – |
+| `award-certificate` | `eyebrow` `title` `subtitle` (recipient) `body` `stat` (seal, 1–5 characters) `stat_label` `author` `role` `brand` `handle` | – |
+| `partnership` | `brand` `partner` `eyebrow` `title` `body` `cta` `handle` | – |
+| `pricing-plans` | `brand` `handle` `eyebrow` (hidden in landscape) `title` `subtitle` (conditions) `cta` | `items`: 2–3 plans `{ "title", "price", "period", "text", "note" }`; `text` is 2–4 features separated by newlines; `note` tags and highlights the plan, give it to one only |
 | `holiday-season` | `brand` `eyebrow` `title` `subtitle` `badge` (offer seal, `null` hides it) `cta` `handle` | – |
 | `new-year` | `brand` `eyebrow` `stat` (year) `title` `subtitle` `cta` `handle` | – |
 | `valentine` | `brand` `handle` `eyebrow` `title` `subtitle` `cta` | – |
@@ -172,6 +201,10 @@ Holiday dates vary by country (Mother's Day, Father's Day, national days): take 
 | `ticket-pass`, `quiz-poll`, `comic-pop` | Primary | Secondary in contrast with primary; tertiary light in `ticket-pass` (paper) and `quiz-poll` (cards) |
 | `newspaper`, `chat-thread`, `product-spotlight` | Tertiary (paper or tint) | Tertiary light; primary dark in `newspaper` (ink), mid to dark in the other two; secondary mid to dark in `newspaper` (accent text) |
 | `code-window`, `vinyl-record`, `blueprint` | Dark tint of primary | Secondary light or saturated (accent text); tertiary light in `vinyl-record` and `blueprint` (it is the text) |
+| `kpi-report`, `report-download`, `agenda-board` | Dark tint of primary (in `kpi-report`, only the panel) | Secondary light or saturated (accent text); tertiary light |
+| `case-study`, `webinar-invite`, `service-grid`, `award-certificate`, `pricing-plans` | Tertiary (page or paper) | Tertiary light; primary mid to dark (blocks and accent ink) |
+| `press-statement` | Primary (desk), tertiary (paper) | Tertiary very light; primary mid to dark |
+| `partnership` | Primary (one field), secondary (the other), tertiary (page) | Primary and secondary clearly different, primary mid to dark; tertiary light |
 | `match-day` | Primary (left) and secondary (right) | The two team colors, clearly different; tertiary light |
 
 Text placed on a brand color uses `--on-<color>`: white when white reaches 3:1 on it, otherwise near-black. QA reports anything below the WCAG threshold.
@@ -235,7 +268,7 @@ Ask only for what is missing:
 | `lang` | `lang` attribute of the page (hyphenation, screen readers) |
 | `colors` | `primary`, `secondary`, `tertiary` as `#rrggbb`; omitted ones keep the template default |
 | `texts` | Field → text. Omitted field: keeps the sample text. `null` or `""`: hides it, and its container when it is the only content |
-| `items`, `before`, `after` | Lists (see Fields per template): strings, or `{ "title", "text" }` in `tips-list` |
+| `items`, `before`, `after` | Lists (see Fields per template): strings, or objects with the keys that table shows, such as `{ "title", "text" }` |
 | `images` | `background`, `photo`, `logo`: local paths relative to the config file. PNG, JPG, WEBP, GIF, SVG, AVIF |
 | `focus` | CSS `background-position` per image, to keep a face or product in frame: `"50% 20%"` |
 | `title` | Title of the output HTML |
@@ -426,11 +459,11 @@ Copy the closest template and keep its contract:
 | `data-list="key"` + `data-item` + `data-item-field` (`n` = 01, 02…) | Lists filled from the config key of the same name; `data-min`, `data-max`; the list gets `data-count` |
 | `data-stars`, `data-initials`, `data-repeat="N"` | Rating stars, initials from a field, decorative repeated copies (ticker) |
 
-Rules learned while building the forty-four: use `color-mix()` instead of `opacity` on text, so QA measures the real color; keep decorations (ornaments, moon, bursts, hearts, flowers) in their own zone of each format, away from the text column, and draw them with CSS or inline SVG in the three colors so they recolor; put no fixed words in the markup (labels like "Code" belong in the field), since the copy can be in any language; an accent that must work with any secondary is safer as a highlighter behind ink-colored text than as colored text; keep labels on colored chips at `max(calc(var(--s)*1.9),19px)` and semibold; do not lighten the background under accent text (glows and highlights cost 0.5–1:1 of contrast in real runs); in story keep text inside `--pad-y: calc(var(--s)*25)`; an `#canvas …` selector outranks `.f-story …`, so write `#canvas.f-story …` for story overrides; a fixed-size shape that holds text (stamp, starburst) gets the field on an inner span, or `data-fit` counts the shape's height as lines; over a full-bleed photo, a fixed scrim fails once long copy pushes the headline into the clear band, so put a veil behind the text block itself (`magazine-cover`, a bright photo measured 1.79:1 before and 6.64:1 after); body text on a brand color needs `data-min` high enough to stay ≥ 18.66 px semibold, or a mid-tone primary drops it to the 4.5:1 rule. a solid `background` on the accent word is taller than its line and covers the line above, so limit it with a gradient (`transparent 16%, color 16% 86%, transparent 86%` for uppercase Poppins at line-height 1). Export `--template <name> --format all` and a config with long text and a photo before committing.
+Rules learned while building the fifty-four: use `color-mix()` instead of `opacity` on text, so QA measures the real color; keep decorations (ornaments, moon, bursts, hearts, flowers) in their own zone of each format, away from the text column, and draw them with CSS or inline SVG in the three colors so they recolor; put no fixed words in the markup (labels like "Code" belong in the field), since the copy can be in any language; an accent that must work with any secondary is safer as a highlighter behind ink-colored text than as colored text; keep labels on colored chips at `max(calc(var(--s)*1.9),19px)` and semibold; do not lighten the background under accent text (glows and highlights cost 0.5–1:1 of contrast in real runs); in story keep text inside `--pad-y: calc(var(--s)*25)`; an `#canvas …` selector outranks `.f-story …`, so write `#canvas.f-story …` for story overrides; a fixed-size shape that holds text (stamp, starburst) gets the field on an inner span, or `data-fit` counts the shape's height as lines; over a full-bleed photo, a fixed scrim fails once long copy pushes the headline into the clear band, so put a veil behind the text block itself (`magazine-cover`, a bright photo measured 1.79:1 before and 6.64:1 after); body text on a brand color needs `data-min` high enough to stay ≥ 18.66 px semibold, or a mid-tone primary drops it to the 4.5:1 rule. a solid `background` on the accent word is taller than its line and covers the line above, so limit it with a gradient (`transparent 16%, color 16% 86%, transparent 86%` for uppercase Poppins at line-height 1). Export `--template <name> --format all` and a config with long text and a photo before committing.
 
 ## Limitations
 
-- `render.js` was tested on Windows 11 with Edge headless; `export.py` on Windows 11 with Playwright 1.66.0 for Python, which fell back to the installed Chrome. The ten newest templates (`ticket-pass`, `newspaper`, `code-window`, `chat-thread`, `comic-pop`, `vinyl-record`, `match-day`, `product-spotlight`, `blueprint`, `quiz-poll`) were run only with `render.js`. Neither exporter was run inside the Linux sandbox for this release; the sandbox paths (`/workspace/.venv`, `/usr/bin/google-chrome`) follow the ones `motion-presentations` and `docx-builder` use there.
+- `render.js` was tested on Windows 11 with Edge headless; `export.py` on Windows 11 with Playwright 1.66.0 for Python, which fell back to the installed Chrome. Ten design-style templates (`ticket-pass`, `newspaper`, `code-window`, `chat-thread`, `comic-pop`, `vinyl-record`, `match-day`, `product-spotlight`, `blueprint`, `quiz-poll`) were run only with `render.js`. Behind a proxy or antivirus that inspects TLS, the pip bootstrap fails with `CERTIFICATE_VERIFY_FAILED`; setting `PIP_USE_FEATURE=truststore` makes pip use the system certificates. Neither exporter was run inside the Linux sandbox for this release; the sandbox paths (`/workspace/.venv`, `/usr/bin/google-chrome`) follow the ones `motion-presentations` and `docx-builder` use there.
 - Close the headless browser of `render.js` only through `render.js`. Killing Edge or Chrome by name would close the user's windows.
 - The engine shrinks text; it never rewrites or truncates it.
 - Inside rotated containers (sticker, badge) contrast is sampled over the axis-aligned box of the rotated text, which can include pixels just outside the sticker.
@@ -452,7 +485,7 @@ python3 scripts/export.py --config examples/promo.json --network instagram --ima
 python3 scripts/export.py --template all --format all --out social-output/samples
 ```
 
-Expected: the 44 templates listed; `3 image(s) … no QA errors` with a PNG and a JPG each; `176 image(s) … no QA errors`. `examples/holiday.json` is a recolored `holiday-season` with the seal hidden. On a local machine with Node 22, the same two exports run with `node scripts/render.js` and the same flags.
+Expected: the 54 templates listed; `3 image(s) … no QA errors` with a PNG and a JPG each; `216 image(s) … no QA errors`. `examples/holiday.json` is a recolored `holiday-season` with the seal hidden. On a local machine with Node 22, the same two exports run with `node scripts/render.js` and the same flags.
 
 ## Measured runs
 
@@ -462,8 +495,11 @@ Windows 11, Node 22.13.1, Python 3.11.9, `--scale 1`. Times are the ones each ex
 |---|---|---|---|
 | `--template all --format all` (34 templates × 4 formats, sample content) | `export.py`, Playwright 1.66.0 → Chrome | 136 PNG, 0 errors, 0 warnings | 96.2 s |
 | Same | `render.js`, Edge headless, cold start | 136 PNG, 0 errors, 0 warnings | 110.7 s |
-| Same with the current 44 templates | `render.js`, Edge headless | 176 PNG, 0 errors | 117.7 s |
-| 20 configs for the ten newest templates (`ticket-pass` to `quiz-poll`): 10 with long Spanish copy, cutout photo and custom palettes, 10 with only the title; `--format all` | `render.js` | 80 PNG, 0 errors; 2 `text_shrunk` warnings (title at 66 % in `blueprint` square, 70 % in `vinyl-record` story) | – |
+| Same with 44 templates | `render.js`, Edge headless | 176 PNG, 0 errors | 117.7 s |
+| Same with the current 54 templates | `render.js`, Edge headless | 216 PNG, 0 errors, 0 warnings | 152.6 s |
+| The ten professional templates plus `bento-grid`, sample content, `--format all` | `export.py`, Playwright for Python | 44 PNG, 0 errors, 0 warnings | 19.1 s |
+| 25 configs for the ten professional templates: long Spanish copy with photo, logo and custom palettes, title only, every other list length, partner logo, cut-out speaker; `--format all` | `render.js` | 100 PNG, 0 errors; 5 `text_shrunk` warnings (figures of 10 characters in `kpi-report`, at 74 %) | 1.4–3.7 s per config |
+| 20 configs for ten design-style templates (`ticket-pass` to `quiz-poll`): 10 with long Spanish copy, cutout photo and custom palettes, 10 with only the title; `--format all` | `render.js` | 80 PNG, 0 errors; 2 `text_shrunk` warnings (title at 66 % in `blueprint` square, 70 % in `vinyl-record` story) | – |
 | 20 configs for the ten design-style templates: 10 with long Spanish copy, photo, logo and custom palettes, 10 with only the title and every optional field `null`; `--format all` | `render.js` | 80 PNG, 0 errors; 4 `text_shrunk` warnings (the 58-character uppercase title in `neo-brutal`) | 1.5–4.4 s per config |
 | 14 configs in Spanish with photo, logo and custom palettes, `--format all --image-format both` (first fourteen templates) | `export.py` | 56 PNG + 56 JPG, 0 errors, 0 warnings | 2.9–7.0 s per config |
 | 10 configs in Spanish for the seven holiday templates plus `price-list`, `countdown` and `team-member` (long copy, photo, logo, six-item menu, custom palettes), `--format all` | `render.js` | 40 PNG, 0 errors; `text_shrunk` only where the copy was deliberately long (title at 66 % in a 70-character story greeting) | 2.1–5.1 s per config |

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Partnership</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Two brand-colored fields meeting on a clean seam, a white name plate for each company joined by a plus sign, and a calm announcement below",
+  "best_for": "Partnerships, integrations, mergers, sponsorships, co-hosted events, new clients, distributor agreements",
+  "fields": [
+    "brand",
+    "partner",
+    "eyebrow",
+    "title",
+    "body",
+    "cta",
+    "handle"
+  ],
+  "images": {
+    "logo": "optional, your logo on the left plate, which is white: use a dark or full-color version",
+    "photo": "optional, the partner's logo on the right plate, shown whole; dark or full-color, on transparent or white background"
+  },
+  "accent": "*word* in title: primary color",
+  "colors": "primary is the left field, keep it mid to dark; secondary is the right field, clearly different from primary; tertiary is the page, keep it light",
+  "notes": "Each plate needs a name or a logo: without logos they show brand and partner as text. Use the partner's logo only with their approval"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#14345c;--secondary:#f0803c;--tertiary:#fbfaf8}
+/* DESIGN */
+#canvas{--pad:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*4.8)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;font-weight:700;font-size:calc(var(--s)*2.6)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:max(calc(var(--s)*1.9),19px);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.4) calc(var(--s)*2.6);border-radius:calc(var(--s)*.8);font-size:calc(var(--s)*2.3);font-weight:700}
+.cta svg{width:1em;height:1em;flex:none}
+#canvas{--deep:color-mix(in srgb,var(--primary) 86%,#000);--ink:color-mix(in srgb,var(--primary) 28%,#0c0e12);background:var(--tertiary);color:var(--ink)}
+.page{position:absolute;inset:0;display:grid;grid-template-rows:46% 1fr}
+.f-story .page{grid-template-rows:47% 1fr}
+.f-landscape .page{grid-template-rows:1fr;grid-template-columns:50% 1fr}
+.duo{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.f-landscape .duo{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+.side{position:relative;display:grid;place-items:center;overflow:hidden;padding:calc(var(--s)*6) calc(var(--s)*7) calc(var(--s)*6) calc(var(--s)*6)}
+.side.b{padding:calc(var(--s)*6) calc(var(--s)*6) calc(var(--s)*6) calc(var(--s)*7)}
+.f-story .side.a,.f-story .side.b{padding-top:var(--pad-y)}
+.f-landscape .side.a,.f-landscape .side.b{padding:calc(var(--s)*5) calc(var(--s)*8)}
+.a{background:var(--primary)}
+.b{background:var(--secondary)}
+.side::before{content:"";position:absolute;width:calc(var(--s)*62);aspect-ratio:1;border-radius:50%;border:calc(var(--s)*7) solid rgba(255,255,255,.09);top:50%;translate:0 -50%}
+.a::before{right:0;translate:50% -50%}
+.b::before{left:0;translate:-50% -50%}
+.f-landscape .side::before{right:auto;left:50%;top:auto;width:calc(var(--s)*58)}
+.f-landscape .a::before{bottom:0;translate:-50% 50%}
+.f-landscape .b::before{top:0;translate:-50% -50%}
+.plate{position:relative;width:100%;height:calc(var(--s)*22);display:grid;place-items:center;padding:calc(var(--s)*2.4);background:#fff;color:#15171c;box-shadow:0 calc(var(--s)*1) calc(var(--s)*3) rgba(0,0,0,.18)}
+.f-story .plate{height:calc(var(--s)*28)}
+.f-landscape .plate{height:calc(var(--s)*20);width:calc(var(--s)*44)}
+.name{width:100%;text-align:center;font-size:calc(var(--s)*4.2);font-weight:700;line-height:1.1;letter-spacing:-.03em}
+.f-landscape .name{font-size:calc(var(--s)*4.4)}
+.plate img{width:100%;height:100%;min-height:0;object-fit:contain}
+#canvas:not(.has-photo) img[data-image="photo"],#canvas.has-photo .partner{display:none}
+.plus{position:absolute;left:50%;top:50%;translate:-50% -50%;width:calc(var(--s)*10);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--tertiary);color:var(--deep);z-index:1}
+.f-story .plus{top:calc(50% + var(--s)*9.5)}
+.plus svg{width:46%}
+.copy{display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--s)*2);padding:calc(var(--s)*5) var(--pad) var(--pad);min-width:0}
+.f-story .copy{padding-bottom:var(--pad-y)}
+.f-landscape .copy{padding:var(--pad) calc(var(--s)*5.6)}
+.txt{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:calc(var(--s)*1.7)}
+.eyebrow{font-size:max(calc(var(--s)*2.1),19px);font-weight:700;color:var(--deep)}
+.title{font-size:calc(var(--s)*6.4);font-weight:700;line-height:1.06;letter-spacing:-.04em}
+.f-portrait .title{font-size:calc(var(--s)*7.2)}
+.f-story .title{font-size:calc(var(--s)*7.8)}
+.f-landscape .title{font-size:calc(var(--s)*6)}
+.title em{font-style:normal;color:color-mix(in srgb,var(--primary) 92%,#000)}
+.text{font-size:calc(var(--s)*2.5);font-weight:500;line-height:1.45}
+.cta{background:var(--deep);color:#fff}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="partnership">
+  <div class="page">
+    <section class="duo">
+      <div class="side a"><div class="plate"><img data-image="logo" alt=""><span class="name" data-field="brand" data-fit="2" data-min=".45">Ostrava Bank</span></div></div>
+      <div class="side b"><div class="plate"><img data-image="photo" alt=""><span class="name partner" data-field="partner" data-fit="2" data-min=".45">Pinecrest Pay</span></div></div>
+      <span class="plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"><path d="M12 3v18M3 12h18"/></svg></span>
+    </section>
+    <section class="copy">
+      <div class="txt">
+        <span class="eyebrow" data-field="eyebrow">New partnership</span>
+        <h1 class="title" data-field="title" data-fit="3">Same-day payments for <em>every</em> small business</h1>
+        <p class="text" data-field="body" data-fit="3" data-min=".85">From June, all business accounts include instant transfers at no extra cost.</p>
+      </div>
+      <footer class="top" data-if="cta handle">
+        <span class="cta" data-if="cta"><span data-field="cta">Read the announcement</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="handle" data-field="handle">@ostravabank</span>
+      </footer>
+    </section>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

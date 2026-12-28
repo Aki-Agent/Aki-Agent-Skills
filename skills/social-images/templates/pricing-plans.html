@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pricing Plans</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Clean pricing table: two or three plan cards side by side (stacked in story) with large prices and ruled features, the recommended plan filled with the brand color and tagged",
+  "best_for": "SaaS and membership plans, service packages, retainers, course tiers, sponsorship levels",
+  "fields": [
+    "brand",
+    "handle",
+    "eyebrow",
+    "title",
+    "subtitle",
+    "cta"
+  ],
+  "lists": {
+    "items": "2-3 plans: { \"title\": \"Team\", \"price\": \"$29\", \"period\": \"per month\", \"text\": \"Feature\\nFeature\\nFeature\", \"note\": \"Most chosen\" } (note highlights the plan)"
+  },
+  "images": {
+    "logo": "optional"
+  },
+  "accent": "*word* in title: primary color",
+  "colors": "tertiary is the page, keep it light; primary is the highlighted plan and the button, keep it mid to dark; secondary is the tag",
+  "notes": "Give note to one plan only: it is the highlighted one. text takes 2-4 features of up to ~20 characters, separated by newlines. Prices of up to 6 characters keep the full size. State taxes or conditions in subtitle. eyebrow is hidden in landscape"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#4a2fbd;--secondary:#ffcf4a;--tertiary:#f5f4fb}
+/* DESIGN */
+#canvas{--pad:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*4.8)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;font-weight:700;font-size:calc(var(--s)*2.6)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:max(calc(var(--s)*1.9),19px);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.4) calc(var(--s)*2.6);border-radius:calc(var(--s)*.8);font-size:calc(var(--s)*2.3);font-weight:700}
+.cta svg{width:1em;height:1em;flex:none}
+#canvas{--deep:color-mix(in srgb,var(--primary) 88%,#000);--ink:color-mix(in srgb,var(--primary) 25%,#0d0d16);background:var(--tertiary);color:var(--ink)}
+.frame{display:grid;grid-template-rows:auto auto 1fr auto;gap:calc(var(--s)*2.6)}
+.f-landscape .frame{gap:calc(var(--s)*1.8)}
+.head{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*1)}
+.eyebrow{font-size:max(calc(var(--s)*2),19px);font-weight:700;color:var(--deep)}
+.f-landscape .eyebrow{display:none}
+.title{font-size:calc(var(--s)*6.2);font-weight:700;line-height:1.06;letter-spacing:-.04em}
+.f-portrait .title{font-size:calc(var(--s)*7)}
+.f-story .title{font-size:calc(var(--s)*7.2)}
+.f-landscape .title{font-size:calc(var(--s)*4.8)}
+.title em{font-style:normal;color:color-mix(in srgb,var(--primary) 92%,#000)}
+.plans{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:calc(var(--s)*2);min-height:0;padding-top:calc(var(--s)*2)}
+.f-story .plans{grid-auto-flow:row;grid-auto-rows:1fr;gap:calc(var(--s)*2.8)}
+.plans li{position:relative;display:flex;flex-direction:column;gap:calc(var(--s)*1.6);padding:calc(var(--s)*3) calc(var(--s)*2.2) calc(var(--s)*2.2);background:#fff;border:2px solid color-mix(in srgb,var(--ink) 16%,var(--tertiary));border-radius:calc(var(--s)*1.4);min-width:0}
+.f-story .plans li{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:calc(var(--s)*3);padding:calc(var(--s)*2) calc(var(--s)*3)}
+.f-landscape .plans li{display:grid;grid-template-columns:1fr;align-content:start;gap:calc(var(--s)*1.1);padding:calc(var(--s)*2.6) calc(var(--s)*2.4) calc(var(--s)*1.4)}
+.plans li:has(.note:not(:empty):not([hidden])){background:var(--deep);border-color:var(--deep);color:#fff;box-shadow:0 calc(var(--s)*1.4) calc(var(--s)*4) color-mix(in srgb,var(--primary) 35%,transparent)}
+.note{position:absolute;left:calc(var(--s)*2.2);top:0;translate:0 -50%;padding:calc(var(--s)*.5) calc(var(--s)*1.3);border-radius:calc(var(--s)*.6);background:var(--secondary);color:var(--on-secondary);font-size:max(calc(var(--s)*1.9),19px);font-weight:700;line-height:1.3;white-space:nowrap}
+.note:empty{display:none}
+.hd{display:flex;flex-direction:column;gap:calc(var(--s)*.5);min-width:0}
+.pn{font-size:calc(var(--s)*2.6);font-weight:700;line-height:1.2}
+.pp{font-size:calc(var(--s)*6.4);font-weight:700;line-height:1;letter-spacing:-.05em;white-space:nowrap}
+.f-landscape .pp{font-size:calc(var(--s)*6)}
+.pr{font-size:max(calc(var(--s)*1.9),19px);font-weight:600;line-height:1.3}
+.px{padding-top:calc(var(--s)*1.4);border-top:2px solid color-mix(in srgb,currentColor 22%,transparent);font-size:max(calc(var(--s)*2.1),19px);font-weight:600;line-height:1.75}
+.f-portrait .px{font-size:calc(var(--s)*2.3);line-height:1.9}
+.f-story .px{padding:0 0 0 calc(var(--s)*3);border-top:0;border-left:2px solid color-mix(in srgb,currentColor 22%,transparent);font-size:calc(var(--s)*2.6)}
+.f-landscape .px{padding-top:calc(var(--s)*.8);line-height:1.5}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*3)}
+.subtitle{font-size:max(calc(var(--s)*2),19px);font-weight:600;line-height:1.35}
+.cta{flex:none;background:var(--deep);color:#fff}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="pricing-plans">
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Quillstack</span></div>
+      <span class="handle" data-field="handle">quillstack.example</span>
+    </header>
+    <section class="head">
+      <span class="eyebrow" data-field="eyebrow">Plans for 2027</span>
+      <h1 class="title" data-field="title" data-fit="2">Pay for the team you <em>have</em></h1>
+    </section>
+    <ul class="plans" data-list="items" data-min="2" data-max="3">
+      <li data-item><span class="note" data-item-field="note"></span><div class="hd"><span class="pn" data-item-field="title">Solo</span><span class="pp" data-item-field="price" data-fit="1" data-min=".45">$9</span><span class="pr" data-item-field="period">per month</span></div><p class="px" data-item-field="text">1 user<br>10 projects<br>Email support</p></li>
+      <li data-item><span class="note" data-item-field="note">Most chosen</span><div class="hd"><span class="pn" data-item-field="title">Team</span><span class="pp" data-item-field="price" data-fit="1" data-min=".45">$29</span><span class="pr" data-item-field="period">per month</span></div><p class="px" data-item-field="text">10 users<br>No project limit<br>Shared library</p></li>
+      <li data-item><span class="note" data-item-field="note"></span><div class="hd"><span class="pn" data-item-field="title">Company</span><span class="pp" data-item-field="price" data-fit="1" data-min=".45">$79</span><span class="pr" data-item-field="period">per month</span></div><p class="px" data-item-field="text">50 users<br>Single sign-on<br>Priority support</p></li>
+    </ul>
+    <footer class="foot" data-if="subtitle cta">
+      <span class="subtitle" data-field="subtitle">Prices before tax. Cancel any time.</span>
+      <span class="cta" data-if="cta"><span data-field="cta">Compare plans</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Service Grid</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Modular company sheet: headline over a strict grid of three to six service cells joined by hairlines, each with its own geometric mark, the first one filled with the brand color",
+  "best_for": "Service overviews, company capabilities, consulting, law and accounting firms, clinics, agencies, what-we-do posts",
+  "fields": [
+    "brand",
+    "handle",
+    "eyebrow",
+    "title",
+    "cta"
+  ],
+  "lists": {
+    "items": "3-6 services: { \"title\": \"Audit\", \"text\": \"a few words\" } (text optional)"
+  },
+  "images": {
+    "logo": "optional"
+  },
+  "accent": "*word* in title: primary color",
+  "colors": "tertiary is the page, keep it light; primary is the filled cell, the marks and the button, keep it mid to dark; secondary is the detail inside the marks",
+  "notes": "The first service is highlighted: put the main one there. Keep each text under ~45 characters with 5 or 6 services"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#1d4d4f;--secondary:#e8a13a;--tertiary:#f7f6f2}
+/* DESIGN */
+#canvas{--pad:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*4.8)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;font-weight:700;font-size:calc(var(--s)*2.6)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:max(calc(var(--s)*1.9),19px);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.4) calc(var(--s)*2.6);border-radius:calc(var(--s)*.8);font-size:calc(var(--s)*2.3);font-weight:700}
+.cta svg{width:1em;height:1em;flex:none}
+#canvas{--deep:color-mix(in srgb,var(--primary) 86%,#000);--ink:color-mix(in srgb,var(--primary) 32%,#0c1012);--rule:color-mix(in srgb,var(--ink) 22%,var(--tertiary));background:var(--tertiary);color:var(--ink)}
+.frame{display:grid;grid-template-rows:auto auto 1fr auto;gap:calc(var(--s)*2.8);grid-template-areas:"top" "head" "grid" "foot"}
+.f-landscape .frame{grid-template-columns:36% 1fr;grid-template-rows:auto 1fr auto;grid-template-areas:"top grid" "head grid" "foot grid";column-gap:calc(var(--s)*5)}
+.top{grid-area:top}
+.head{grid-area:head;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*1.2)}
+.eyebrow{font-size:max(calc(var(--s)*2),19px);font-weight:700;color:var(--deep)}
+.title{font-size:calc(var(--s)*6);font-weight:700;line-height:1.06;letter-spacing:-.04em}
+.f-portrait .title{font-size:calc(var(--s)*6.8)}
+.f-story .title{font-size:calc(var(--s)*7.4)}
+.f-landscape .title{font-size:calc(var(--s)*6)}
+.title em{font-style:normal;color:color-mix(in srgb,var(--primary) 92%,#000)}
+.grid{grid-area:grid;list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;border:2px solid var(--rule);gap:2px;background:var(--rule);min-height:0}
+.grid[data-count="3"]{grid-template-columns:1fr}
+.grid[data-count="5"] li:first-child{grid-column:1/-1}
+.grid li{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:calc(var(--s)*.4);padding:calc(var(--s)*2);background:color-mix(in srgb,var(--tertiary) 40%,#fff);min-width:0}
+.grid li:first-child{background:var(--deep);color:#fff}
+.sq{position:absolute;right:calc(var(--s)*2);top:calc(var(--s)*2);width:calc(var(--s)*5);height:calc(var(--s)*5);background:var(--primary)}
+.grid[data-count="6"] .sq,.grid[data-count="5"] .sq,.f-landscape .sq{width:calc(var(--s)*4);height:calc(var(--s)*4)}
+.sq::after{content:"";position:absolute;inset:50% 0 0 50%;background:var(--secondary)}
+.grid li:nth-child(1) .sq{background:var(--tertiary)}
+.grid li:nth-child(2) .sq{border-radius:50%}
+.grid li:nth-child(2) .sq::after{border-radius:0 0 100% 0}
+.grid li:nth-child(3) .sq{border-radius:0 100% 0 0}
+.grid li:nth-child(4) .sq{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.grid li:nth-child(5) .sq{border-radius:100% 0}
+.grid li:nth-child(5) .sq::after{inset:35%;border-radius:50%}
+.grid li:nth-child(6) .sq{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.st{font-size:calc(var(--s)*2.9);font-weight:700;line-height:1.15;letter-spacing:-.02em;padding-right:calc(var(--s)*5)}
+.f-story .st,.f-portrait .st{font-size:calc(var(--s)*3.2)}
+.f-landscape .st{font-size:calc(var(--s)*2.6)}
+.sx{font-size:max(calc(var(--s)*2.1),19px);font-weight:600;line-height:1.32}
+.foot{grid-area:foot}
+.cta{background:var(--deep);color:#fff}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="service-grid">
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Aldermoor Partners</span></div>
+      <span class="handle" data-field="handle">@aldermoor</span>
+    </header>
+    <section class="head">
+      <span class="eyebrow" data-field="eyebrow">What we do</span>
+      <h1 class="title" data-field="title" data-fit="3">One firm for every <em>stage</em> of your business</h1>
+    </section>
+    <ul class="grid" data-list="items" data-min="3" data-max="6">
+      <li data-item><span class="sq" aria-hidden="true"></span><span class="st" data-item-field="title">Tax planning</span><span class="sx" data-item-field="text">Clear numbers all year round</span></li>
+      <li data-item><span class="sq" aria-hidden="true"></span><span class="st" data-item-field="title">Audit</span><span class="sx" data-item-field="text">Independent and on schedule</span></li>
+      <li data-item><span class="sq" aria-hidden="true"></span><span class="st" data-item-field="title">Payroll</span><span class="sx" data-item-field="text">Every country, one calendar</span></li>
+      <li data-item><span class="sq" aria-hidden="true"></span><span class="st" data-item-field="title">Advisory</span><span class="sx" data-item-field="text">Funding, mergers and exits</span></li>
+    </ul>
+    <footer class="foot" data-if="cta"><span class="cta"><span data-field="cta">Book a consultation</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

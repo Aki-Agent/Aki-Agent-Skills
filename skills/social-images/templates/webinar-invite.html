@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Webinar Invite</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Corporate invitation on a light page: speaker portrait over an offset brand block with a name plate, headline on the left, and a solid bar with calendar tile, time and button",
+  "best_for": "Webinars, conferences, keynotes, panels, executive talks, online training, product demos",
+  "fields": [
+    "brand",
+    "handle",
+    "eyebrow",
+    "title",
+    "body",
+    "author",
+    "role",
+    "day",
+    "month",
+    "time",
+    "cta"
+  ],
+  "images": {
+    "photo": "recommended, the speaker (initials without it); a cut-out also works",
+    "logo": "optional"
+  },
+  "accent": "*word* in title: primary color",
+  "colors": "tertiary is the page, keep it light; primary is the bar, the block and the accent, keep it mid to dark; secondary is the calendar tile and the dot",
+  "notes": "Put the time zone in time (\"4:00 PM CET\"). Keep body under ~90 characters"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#0b4f6c;--secondary:#ffc857;--tertiary:#f3f7f9}
+/* DESIGN */
+#canvas{--pad:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*4.8)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;font-weight:700;font-size:calc(var(--s)*2.6)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:max(calc(var(--s)*1.9),19px);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.4) calc(var(--s)*2.6);border-radius:calc(var(--s)*.8);font-size:calc(var(--s)*2.3);font-weight:700}
+.cta svg{width:1em;height:1em;flex:none}
+#canvas{--deep:color-mix(in srgb,var(--primary) 86%,#000);--ink:color-mix(in srgb,var(--primary) 30%,#0a0f14);background:var(--tertiary);color:var(--ink)}
+.page{position:absolute;inset:0;display:grid;grid-template-columns:1fr calc(var(--s)*40);grid-template-rows:auto 1fr auto;grid-template-areas:"top top" "copy pic" "bar bar";column-gap:calc(var(--s)*4)}
+.f-landscape .page{grid-template-columns:1fr calc(var(--s)*44)}
+.f-portrait .page,.f-story .page{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;grid-template-areas:"top" "copy" "pic" "bar"}
+.top{grid-area:top;padding:var(--pad) var(--pad) 0}
+.f-story .top{padding-top:var(--pad-y)}
+.copy{grid-area:copy;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*1.9);padding:calc(var(--s)*2) 0 calc(var(--s)*2) var(--pad);min-width:0}
+.f-portrait .copy,.f-story .copy{padding:calc(var(--s)*3) var(--pad)}
+.eyebrow{font-size:max(calc(var(--s)*2),19px);font-weight:700;color:var(--deep);display:flex;align-items:center;gap:calc(var(--s)*1.1)}
+.eyebrow::before{content:"";width:calc(var(--s)*1.5);aspect-ratio:1;border-radius:50%;background:var(--secondary);box-shadow:0 0 0 calc(var(--s)*.35) var(--deep)}
+.title{font-size:calc(var(--s)*6.2);font-weight:700;line-height:1.06;letter-spacing:-.04em}
+.f-portrait .title{font-size:calc(var(--s)*7)}
+.f-story .title{font-size:calc(var(--s)*7.6)}
+.f-landscape .title{font-size:calc(var(--s)*5.8)}
+.title em{font-style:normal;color:color-mix(in srgb,var(--primary) 92%,#000)}
+.text{font-size:calc(var(--s)*2.4);font-weight:500;line-height:1.42}
+.pic{grid-area:pic;position:relative;min-height:0;margin:calc(var(--s)*3) var(--pad) 0 0}
+.f-portrait .pic,.f-story .pic{margin:0 var(--pad)}
+.f-landscape .pic{margin-top:calc(var(--s)*2)}
+.slab{position:absolute;inset:calc(var(--s)*8) calc(var(--s)*-6) 0 calc(var(--s)*5);background:var(--primary)}
+.f-portrait .slab,.f-story .slab{inset:calc(var(--s)*5) calc(var(--s)*-6) 0 24%}
+.person,.initials{position:absolute;inset:0 calc(var(--s)*3) 0 0}
+.f-portrait .person,.f-portrait .initials,.f-story .person,.f-story .initials{inset:0 6% 0 34%}
+.person{background-position:var(--focus,50% 20%)}
+.no-photo .person,.has-photo .initials{display:none}
+.initials{display:grid;place-items:center;padding-bottom:calc(var(--s)*10);background:linear-gradient(160deg,color-mix(in srgb,var(--primary) 45%,#fff),color-mix(in srgb,var(--primary) 80%,#fff));color:#fff;font-size:calc(var(--s)*15);font-weight:600;letter-spacing:-.05em}
+.plate{position:absolute;left:calc(var(--s)*-2.4);bottom:calc(var(--s)*2.6);max-width:calc(100% - var(--s)*2);padding:calc(var(--s)*1.5) calc(var(--s)*2.2);background:#fff;color:var(--ink);display:flex;flex-direction:column;gap:calc(var(--s)*.2);box-shadow:0 calc(var(--s)*.8) calc(var(--s)*2.6) rgba(10,20,30,.2)}
+.f-portrait .plate,.f-story .plate{left:0;max-width:62%}
+.author{font-size:calc(var(--s)*2.6);font-weight:700;line-height:1.2}
+.role{font-size:max(calc(var(--s)*1.9),19px);font-weight:600;line-height:1.3}
+.bar{grid-area:bar;position:relative;display:flex;align-items:center;gap:calc(var(--s)*2.6);padding:calc(var(--s)*2.6) var(--pad);background:var(--deep);color:#fff}
+.f-story .bar{padding-bottom:var(--pad-y)}
+.cal{flex:none;min-width:calc(var(--s)*12);padding:calc(var(--s)*1) calc(var(--s)*1.4);background:var(--secondary);color:var(--on-secondary);text-align:center;display:flex;flex-direction:column}
+.day{font-size:calc(var(--s)*5.6);font-weight:700;line-height:1;letter-spacing:-.04em}
+.month{font-size:max(calc(var(--s)*1.9),19px);font-weight:700;line-height:1.25}
+.time{flex:1;font-size:calc(var(--s)*2.8);font-weight:600;line-height:1.25}
+.cta{background:#fff;color:var(--deep)}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="webinar-invite">
+  <div class="page">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Lumen Institute</span></div>
+      <span class="handle" data-field="handle">lumen.example</span>
+    </header>
+    <section class="copy">
+      <span class="eyebrow" data-field="eyebrow">Live webinar</span>
+      <h1 class="title" data-field="title" data-fit="5">Budgeting for an <em>uncertain</em> year</h1>
+      <p class="text" data-field="body" data-fit="4" data-min=".85">A practical framework for finance leads, with time for questions.</p>
+    </section>
+    <section class="pic">
+      <i class="slab" aria-hidden="true"></i>
+      <span class="initials" data-initials="author" aria-hidden="true"></span>
+      <div class="person cover" data-image="photo"></div>
+      <div class="plate" data-if="author role"><span class="author" data-field="author">Irene Valdt</span><span class="role" data-field="role">Finance Director, Lumen</span></div>
+    </section>
+    <footer class="bar" data-if="day month time cta">
+      <div class="cal" data-if="day month"><span class="day" data-field="day">18</span><span class="month" data-field="month">March</span></div>
+      <span class="time" data-field="time">4:00 PM CET</span>
+      <span class="cta" data-if="cta"><span data-field="cta">Save your seat</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

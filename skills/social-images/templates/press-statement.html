@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Press Statement</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Company letter on white paper over a brand-colored desk: letterhead with a heavy rule, dateline, serif headline, statement text and a signature block",
+  "best_for": "Official statements, press releases, leadership changes, acquisitions, policy updates, service notices, condolences, thank-you letters",
+  "fields": [
+    "brand",
+    "eyebrow",
+    "location",
+    "title",
+    "body",
+    "author",
+    "role",
+    "handle"
+  ],
+  "images": {
+    "logo": "optional, in the letterhead"
+  },
+  "accent": "*word* in title: italic in the primary color",
+  "colors": "primary is the desk, the rule and the accent, keep it mid to dark; secondary is the small tab on the rule; tertiary is the paper, keep it very light",
+  "notes": "body takes 160-320 characters; a newline starts a new line. location is the dateline: place and date"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#24407a;--secondary:#c8a45c;--tertiary:#fffefb}
+/* DESIGN */
+#canvas{--pad:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*4.8)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;font-weight:700;font-size:calc(var(--s)*2.6)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:max(calc(var(--s)*1.9),19px);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.4) calc(var(--s)*2.6);border-radius:calc(var(--s)*.8);font-size:calc(var(--s)*2.3);font-weight:700}
+.cta svg{width:1em;height:1em;flex:none}
+#canvas{--deep:color-mix(in srgb,var(--primary) 86%,#000);--ink:color-mix(in srgb,var(--primary) 20%,#101114);background:linear-gradient(160deg,color-mix(in srgb,var(--primary) 82%,#fff),var(--deep));color:var(--ink)}
+.under{position:absolute;inset:calc(var(--s)*5);background:color-mix(in srgb,var(--tertiary) 72%,var(--primary));rotate:1.4deg}
+.paper{position:absolute;inset:calc(var(--s)*5);background:var(--tertiary);padding:calc(var(--s)*5) calc(var(--s)*6);display:flex;flex-direction:column;gap:calc(var(--s)*2.6);box-shadow:0 calc(var(--s)*1.4) calc(var(--s)*5) rgba(0,0,0,.28)}
+.f-story .under,.f-story .paper{inset:calc(var(--s)*20) calc(var(--s)*5)}
+.f-story .paper{padding:calc(var(--s)*6.4) calc(var(--s)*6)}
+.f-landscape .under,.f-landscape .paper{inset:calc(var(--s)*3.6) calc(var(--s)*10)}
+.f-landscape .paper{padding:calc(var(--s)*3.6) calc(var(--s)*6);gap:calc(var(--s)*1.8)}
+.brand{font-size:calc(var(--s)*3)}
+.eyebrow{font-size:max(calc(var(--s)*2),19px);font-weight:600;text-align:right;color:var(--deep)}
+.rule{position:relative;flex:none;height:calc(var(--s)*.7);background:var(--deep)}
+.rule::after{content:"";position:absolute;left:0;top:0;width:calc(var(--s)*12);height:calc(var(--s)*1.6);background:var(--secondary)}
+.main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--s)*2);min-height:0}
+.f-landscape .main{gap:calc(var(--s)*1.4)}
+.loc{font-size:max(calc(var(--s)*2.1),19px);font-weight:600;color:color-mix(in srgb,var(--ink) 80%,var(--tertiary))}
+.title{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:calc(var(--s)*7);line-height:1.06;letter-spacing:-.01em}
+.f-portrait .title{font-size:calc(var(--s)*7.8)}
+.f-story .title{font-size:calc(var(--s)*8.4)}
+.f-landscape .title{font-size:calc(var(--s)*5.6)}
+.title em{color:var(--deep)}
+.text{font-size:calc(var(--s)*2.6);line-height:1.55;text-wrap:pretty}
+.f-portrait .text{font-size:calc(var(--s)*2.8)}
+.f-story .text{font-size:calc(var(--s)*3)}
+.f-landscape .text{font-size:calc(var(--s)*2.3);line-height:1.48}
+.sign{display:flex;justify-content:space-between;align-items:flex-end;gap:calc(var(--s)*3);padding-top:calc(var(--s)*2);border-top:2px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.who{display:flex;flex-direction:column}
+.author{font-size:calc(var(--s)*2.6);font-weight:700;line-height:1.3}
+.role{font-size:max(calc(var(--s)*2),19px);font-weight:500;line-height:1.35}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="press-statement">
+  <i class="under" aria-hidden="true"></i>
+  <article class="paper">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Norrland Energy</span></div>
+      <span class="eyebrow" data-field="eyebrow">Press release</span>
+    </header>
+    <i class="rule" aria-hidden="true"></i>
+    <div class="main">
+      <span class="loc" data-field="location">Oslo, 12 May 2027</span>
+      <h1 class="title" data-field="title" data-fit="3">Norrland Energy names a <em>new</em> chief executive</h1>
+      <p class="text" data-field="body" data-fit="8" data-min=".8">The board has appointed Sofie Brandt as chief executive, effective 1 July. She joins after eleven years leading grid projects across the region, and will work with the current team through the summer.</p>
+    </div>
+    <footer class="sign" data-if="author role handle">
+      <div class="who"><span class="author" data-field="author">Henrik Aasen</span><span class="role" data-field="role">Chair of the board</span></div>
+      <span class="handle" data-field="handle">press.norrland.example</span>
+    </footer>
+  </article>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

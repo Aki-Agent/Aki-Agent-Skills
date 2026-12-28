@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Report Download</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Printed report standing in perspective on a deep brand field, with cover art, spine and page edges, next to the headline, a check-marked list of contents and a download button",
+  "best_for": "White papers, industry reports, e-books, guides, templates, research, lead magnets, brochures",
+  "fields": [
+    "brand",
+    "handle",
+    "eyebrow",
+    "title",
+    "badge",
+    "cta"
+  ],
+  "lists": {
+    "items": "2-4 things inside (strings), up to ~36 characters each"
+  },
+  "images": {
+    "photo": "optional, cover art of the report; geometric art without it",
+    "logo": "optional, use a light version"
+  },
+  "accent": "*word* in title: secondary color",
+  "colors": "primary is the field, always darkened; secondary is the accent text, the cover art and the button, keep it light or saturated; tertiary is the cover paper, keep it light",
+  "notes": "badge is printed on the cover: a year or an edition, 1-10 characters"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#1f2a44;--secondary:#ff8a5b;--tertiary:#f4efe6}
+/* DESIGN */
+#canvas{--pad:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*4.8)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;font-weight:700;font-size:calc(var(--s)*2.6)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:max(calc(var(--s)*1.9),19px);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.4) calc(var(--s)*2.6);border-radius:calc(var(--s)*.8);font-size:calc(var(--s)*2.3);font-weight:700}
+.cta svg{width:1em;height:1em;flex:none}
+#canvas{--bg:color-mix(in srgb,var(--primary) 88%,#000);background:linear-gradient(115deg,var(--bg) 55%,color-mix(in srgb,var(--primary) 86%,#fff));color:#fff}
+.frame{display:grid;grid-template-columns:calc(var(--s)*39) 1fr;grid-template-rows:auto 1fr;grid-template-areas:"top top" "book copy";column-gap:calc(var(--s)*6);row-gap:calc(var(--s)*2)}
+.f-landscape .frame{grid-template-columns:calc(var(--s)*44) 1fr;column-gap:calc(var(--s)*7)}
+.f-portrait .frame,.f-story .frame{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;grid-template-areas:"top" "book" "copy";row-gap:calc(var(--s)*3)}
+.top{grid-area:top}
+.stand{grid-area:book;position:relative;display:grid;place-items:center;min-height:0;perspective:calc(var(--s)*150)}
+.book{position:relative;width:calc(var(--s)*35);height:calc(var(--s)*48);transform:rotateY(22deg)}
+.f-portrait .book{width:calc(var(--s)*37);height:calc(var(--s)*50)}
+.f-story .book{width:calc(var(--s)*42);height:calc(var(--s)*57)}
+.f-landscape .book{width:calc(var(--s)*36);height:calc(var(--s)*49)}
+.book::before{content:"";position:absolute;inset:calc(var(--s)*.9) calc(var(--s)*-2) calc(var(--s)*-.5) calc(var(--s)*2);background:repeating-linear-gradient(90deg,#fff 0 2px,#cfcac0 2px 4px);box-shadow:calc(var(--s)*2.6) calc(var(--s)*3) calc(var(--s)*5) rgba(0,0,0,.45)}
+.cover-art{position:absolute;inset:0;overflow:hidden;background:var(--tertiary)}
+.art{position:absolute;inset:34% 0 0;background:
+  radial-gradient(circle at 0 100%,var(--secondary) 0 34%,transparent 34.4%),
+  radial-gradient(circle at 100% 0,color-mix(in srgb,var(--primary) 80%,#fff) 0 46%,transparent 46.4%),
+  linear-gradient(90deg,var(--primary) 50%,color-mix(in srgb,var(--secondary) 45%,var(--tertiary)) 50%)}
+.has-photo .art{display:none}
+.no-photo .pic{display:none}
+.pic{position:absolute;inset:34% 0 0}
+.spine{position:absolute;inset:0 auto 0 0;width:calc(var(--s)*2);background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.04) 70%,rgba(255,255,255,.3))}
+.badge{position:absolute;left:calc(var(--s)*4.4);right:calc(var(--s)*2);top:calc(var(--s)*4);font-size:calc(var(--s)*8);font-weight:700;line-height:1;letter-spacing:-.05em;color:color-mix(in srgb,var(--primary) 70%,#000)}
+.copy{grid-area:copy;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--s)*2);min-width:0}
+.eyebrow{font-size:max(calc(var(--s)*2.1),19px);font-weight:600;color:var(--secondary)}
+.title{font-size:calc(var(--s)*6);font-weight:600;line-height:1.06;letter-spacing:-.04em}
+.f-portrait .title{font-size:calc(var(--s)*6.4)}
+.f-story .title{font-size:calc(var(--s)*7.4)}
+.title em{font-style:normal;color:var(--secondary)}
+.inside{list-style:none;display:flex;flex-direction:column;gap:calc(var(--s)*1.1)}
+.inside li{display:flex;align-items:flex-start;gap:calc(var(--s)*1.1);font-size:calc(var(--s)*2.3);font-weight:500;line-height:1.35}
+.f-story .inside li{font-size:calc(var(--s)*2.7)}
+.inside svg{flex:none;width:1.1em;height:1.1em;margin-top:.12em;color:var(--secondary)}
+.cta{margin-top:calc(var(--s)*.6);background:var(--secondary);color:var(--on-secondary)}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="report-download">
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Tessera Research</span></div>
+      <span class="handle" data-field="handle">tessera.example</span>
+    </header>
+    <div class="stand">
+      <div class="book"><div class="cover-art"><i class="art" aria-hidden="true"></i><div class="pic cover" data-image="photo"></div><i class="spine" aria-hidden="true"></i><span class="badge" data-field="badge" data-fit="1" data-min=".4">2027</span></div></div>
+    </div>
+    <section class="copy">
+      <span class="eyebrow" data-field="eyebrow">Free report</span>
+      <h1 class="title" data-field="title" data-fit="4">The state of <em>remote</em> hiring</h1>
+      <ul class="inside" data-list="items" data-min="2" data-max="4">
+        <li data-item><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-item-field="text">Salary bands by role</span></li>
+        <li data-item><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-item-field="text">What candidates ask first</span></li>
+        <li data-item><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-item-field="text">A ready-to-use interview plan</span></li>
+      </ul>
+      <span class="cta" data-if="cta"><span data-field="cta">Download the report</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span>
+    </section>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>

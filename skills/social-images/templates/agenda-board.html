@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agenda Board</title>
+<link rel="stylesheet" href="../scripts/base.css">
+<script type="application/json" id="template-meta">{
+  "look": "Conference programme on a deep brand field: headline with a date tile, and ruled rows with large times, session names and speakers",
+  "best_for": "Conference and event programmes, meeting agendas, training days, open days, webinar series, weekly schedules",
+  "fields": [
+    "brand",
+    "handle",
+    "eyebrow",
+    "title",
+    "day",
+    "month",
+    "location",
+    "cta"
+  ],
+  "lists": {
+    "items": "3-6 sessions: { \"time\": \"09:00\", \"title\": \"Opening\", \"text\": \"speaker or room\" } (text optional)"
+  },
+  "images": {
+    "logo": "optional, use a light version"
+  },
+  "accent": "*word* in title: secondary color",
+  "colors": "primary is the background, always darkened; secondary is the times and the date tile, keep it light or saturated; tertiary is the text, keep it light",
+  "notes": "Keep session names under ~40 characters with 5 or 6 rows"
+}</script>
+<style>
+/* THEME */
+:root{--primary:#2b2d5b;--secondary:#9be15d;--tertiary:#f5f6ff}
+/* DESIGN */
+#canvas{--pad:calc(var(--s)*6)}
+#canvas.f-story{--pad-y:calc(var(--s)*25)}
+#canvas.f-landscape{--pad:calc(var(--s)*4.8)}
+.frame{position:absolute;inset:var(--pad-y,var(--pad)) var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--s)*2)}
+.brand{display:flex;align-items:center;font-weight:700;font-size:calc(var(--s)*2.6)}
+.brand img{height:calc(var(--s)*4.8);max-width:calc(var(--s)*28)}
+.handle{font-size:max(calc(var(--s)*1.9),19px);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:calc(var(--s)*1);padding:calc(var(--s)*1.4) calc(var(--s)*2.6);border-radius:calc(var(--s)*.8);font-size:calc(var(--s)*2.3);font-weight:700}
+.cta svg{width:1em;height:1em;flex:none}
+#canvas{--bg:color-mix(in srgb,var(--primary) 82%,#05060f);--rule:color-mix(in srgb,var(--tertiary) 26%,transparent);background:var(--bg);color:var(--tertiary)}
+.edge{position:absolute;inset:0 0 auto;height:calc(var(--s)*1.4);background:var(--secondary)}
+.f-landscape .edge{inset:0 auto 0 0;width:calc(var(--s)*1.4);height:auto}
+.frame{display:grid;grid-template-rows:auto auto 1fr auto;grid-template-areas:"top" "head" "rows" "foot";gap:calc(var(--s)*2.6)}
+.f-landscape .frame{grid-template-columns:37% 1fr;grid-template-rows:auto 1fr auto;grid-template-areas:"top rows" "head rows" "foot rows";column-gap:calc(var(--s)*5)}
+.top{grid-area:top}
+.head{grid-area:head;display:grid;grid-template-columns:1fr auto;gap:calc(var(--s)*4);align-items:end}
+.f-landscape .head{grid-template-columns:1fr;align-content:center;justify-items:start;gap:calc(var(--s)*2.4)}
+.ht{display:flex;flex-direction:column;gap:calc(var(--s)*1.1);min-width:0}
+.eyebrow{font-size:max(calc(var(--s)*2),19px);font-weight:600;color:var(--secondary)}
+.title{font-size:calc(var(--s)*6.4);font-weight:600;line-height:1.05;letter-spacing:-.04em}
+.f-portrait .title{font-size:calc(var(--s)*7)}
+.f-story .title{font-size:calc(var(--s)*7.6)}
+.f-landscape .title{font-size:calc(var(--s)*5.4)}
+.title em{font-style:normal;color:var(--secondary)}
+.date{min-width:calc(var(--s)*15);padding:calc(var(--s)*1.6) calc(var(--s)*2);background:var(--secondary);color:var(--on-secondary);display:flex;flex-direction:column}
+.f-landscape .date{flex-direction:row;align-items:baseline;gap:calc(var(--s)*1.2);padding:calc(var(--s)*1) calc(var(--s)*1.8)}
+.day{font-size:calc(var(--s)*7.4);font-weight:700;line-height:1;letter-spacing:-.05em}
+.f-landscape .day{font-size:calc(var(--s)*4.6)}
+.month{font-size:calc(var(--s)*2.3);font-weight:700;line-height:1.3}
+.rows{grid-area:rows;list-style:none;display:flex;flex-direction:column;min-height:0}
+.rows li{flex:1;display:grid;grid-template-columns:calc(var(--s)*17) 1fr;gap:calc(var(--s)*2);align-items:center;border-top:2px solid var(--rule);padding:calc(var(--s)*.8) 0}
+.rows li:last-child{border-bottom:2px solid var(--rule)}
+.f-landscape .rows li{grid-template-columns:calc(var(--s)*13.5) 1fr}
+.hr{font-size:calc(var(--s)*4.2);font-weight:600;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--secondary);white-space:nowrap}
+.f-landscape .hr{font-size:calc(var(--s)*3.6)}
+.ss{display:flex;flex-direction:column;gap:calc(var(--s)*.2);min-width:0}
+.st{font-size:calc(var(--s)*2.8);font-weight:600;line-height:1.2}
+.f-story .st,.f-portrait .st{font-size:calc(var(--s)*3.1)}
+.f-landscape .st{font-size:calc(var(--s)*2.5)}
+.sp{font-size:max(calc(var(--s)*2),19px);font-weight:500;line-height:1.3;color:color-mix(in srgb,var(--tertiary) 82%,var(--bg))}
+.foot{grid-area:foot;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--s)*2)}
+.f-landscape .foot{flex-direction:column;align-items:flex-start;gap:calc(var(--s)*1.6)}
+.loc{display:flex;align-items:center;gap:calc(var(--s)*1);font-size:calc(var(--s)*2.3);font-weight:600;line-height:1.3}
+.loc svg{flex:none;width:1.2em;height:1.2em;color:var(--secondary)}
+.cta{background:var(--tertiary);color:var(--bg)}
+</style>
+</head>
+<body>
+<div id="canvas" data-template="agenda-board">
+  <i class="edge" aria-hidden="true"></i>
+  <div class="frame">
+    <header class="top">
+      <div class="brand"><img data-image="logo" alt=""><span data-field="brand">Meridian Forum</span></div>
+      <span class="handle" data-field="handle">@meridianforum</span>
+    </header>
+    <section class="head">
+      <div class="ht"><span class="eyebrow" data-field="eyebrow">Programme</span><h1 class="title" data-field="title" data-fit="3">Operations <em>leaders</em> day</h1></div>
+      <div class="date" data-if="day month"><span class="day" data-field="day">09</span><span class="month" data-field="month">April</span></div>
+    </section>
+    <ol class="rows" data-list="items" data-min="3" data-max="6">
+      <li data-item><span class="hr" data-item-field="time">09:00</span><span class="ss"><span class="st" data-item-field="title">Opening keynote</span><span class="sp" data-item-field="text">Tomas Erling</span></span></li>
+      <li data-item><span class="hr" data-item-field="time">10:15</span><span class="ss"><span class="st" data-item-field="title">Planning with fewer meetings</span><span class="sp" data-item-field="text">Panel, main hall</span></span></li>
+      <li data-item><span class="hr" data-item-field="time">12:00</span><span class="ss"><span class="st" data-item-field="title">Lunch and introductions</span><span class="sp" data-item-field="text">Garden terrace</span></span></li>
+      <li data-item><span class="hr" data-item-field="time">14:00</span><span class="ss"><span class="st" data-item-field="title">Supply chain workshop</span><span class="sp" data-item-field="text">Priya Lund</span></span></li>
+      <li data-item><span class="hr" data-item-field="time">16:30</span><span class="ss"><span class="st" data-item-field="title">Closing remarks</span><span class="sp" data-item-field="text">Main hall</span></span></li>
+    </ol>
+    <footer class="foot" data-if="location cta">
+      <span class="loc" data-if="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span data-field="location">Harbour Conference Centre</span></span>
+      <span class="cta" data-if="cta"><span data-field="cta">Register</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </footer>
+  </div>
+</div>
+<script src="../scripts/engine.js"></script>
+</body>
+</html>
