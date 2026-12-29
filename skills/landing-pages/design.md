@@ -1,4 +1,6 @@
-# Design rules for landing pages
+# Design rules
+
+Sections 1 to 11 are for landing pages. For an admin panel or a login screen read 4 to 7 and then 12 and 13.
 
 Read this before writing copy, changing a template or creating a new one. Each rule says what to do and how to check it.
 
@@ -150,6 +152,38 @@ If you see one of these, fix it before delivering:
 - Every corner and every shadow the same.
 - Sample text, `example.com` links or "Lorem ipsum".
 
+## 12. Admin panels
+
+People open a panel many times a day to do something. Speed and calm win over surprise.
+
+- **Start with the question.** The first screen answers "is everything all right?" in five seconds: one notice if something is wrong, then the figures, then the detail. If nothing is wrong, there is no notice.
+- **A figure needs a comparison.** "37 open orders" says little; "+5 this week" or "goal: 95 %" says whether to act. Use `tone` for what the change means, not for its direction: more broken pieces is `bad` even if the number goes up.
+- **Three to five figures, not twelve.** Each one must be able to change what somebody does today.
+- **Choose the chart by the question.** Over time: line. Comparing a few periods: bars. Parts of a total: donut, up to 6 parts. Order: ranking. Exact values: table.
+- **Tables:** 4 to 6 visible columns, the name first, figures at the right. The rest goes in `hidden` columns, in the detail panel. Status is a word with a color, never only a color.
+- **Color means something.** Good, warning, bad and information keep the same color on every screen. The brand color is for the main button and the current page.
+- **Names:** the menu uses the nouns of the team (Orders, Stock), buttons say what they do ("Create the order"), not "Submit" or "OK".
+- **One main button per screen.** Everything else is a quiet button.
+- **Empty is a state.** Say what will appear there and how to start. Never leave a blank box.
+- **No decoration that moves.** No `Backdrop`, `Ticker` or `Seal` in a panel. The charts draw themselves once and stop.
+- **Phone:** the same tasks, not the same layout. Rows become cards, the month becomes a list, the menu opens from the side. The components do this already.
+
+Signs of a panel nobody finished: a greeting that takes half of the screen, every card with an icon in a colored circle, charts without units, figures with three decimals, the same figure in two places, a search box that does nothing.
+
+## 13. Login screens
+
+Nobody came to see the login. It must be quick, clear and recognizable.
+
+- The title says where the person is: "Welcome back", "Create your account". One form, one filled button.
+- Ask for the minimum. To sign in: email and password. To sign up: do not ask for the phone, the company or the password twice.
+- Labels above the fields, always visible. A placeholder is not a label.
+- Let people see the password, paste it and use their password manager. `Fields` sets the right `autocomplete`; use `new-password` when a password is created.
+- Ask for length, not for symbols: "12 characters or more. A phrase is fine."
+- Do not reveal whether an account exists: "If there is an account with that address, the link is on its way."
+- Every screen has a way out: back to sign in, use another email, create an account.
+- The brand may be loud next to the form, never behind the fields.
+- The message at the side is one sentence. A testimonial must be real.
+
 ## Components
 
 Compose sections with these before writing new markup. In the project they are in `components/`.
@@ -176,6 +210,22 @@ Compose sections with these before writing new markup. In the project they are i
 | `<Ticker words ornament reverse>` | Band of words that slides | Between two sections |
 | `<Scene name>` | Illustration in the brand colors | Image slot |
 | `<Reveal as="li">` | Its content rises when it enters the screen | Below the first screen |
+
+| Import from `@/components/app` | Shows |
+|---|---|
+| `<BrandMark content>`, `<ViewNav content>`, `<NavDrawer content>` | Logo with a link to the start; menu of the views; the same menu for phones |
+| `<Tools content>` | Page finder (Ctrl K), theme, notifications and account |
+| `<ViewHead content>`, `<Blocks content>` | Title and action of the current view; its blocks |
+| `<AccessView content>`, `<SidePanel side>`, `<AccessFoot content>` | Form or message of the current view; message of the brand; footer |
+
+| Import from `@/components/app-client` | Shows |
+|---|---|
+| `<DataTable title columns rows perPage ui>` | `columns`: `{ label, type, hidden }`. `rows`: lists of `{ t, s, tone }` (text, value to sort by, color) |
+| `<Board columns ui>`, `<Inbox title threads action ui>` | The same data as the content file |
+| `<AppForm action button ui>`, `<Fields fields ui prefix>` | Form that says when it is not connected; its fields |
+| `<Modal title side ui onClose>`, `<ActionDialog>`, `<Pop label icon count>`, `<Tabs tabs label>` | Dialog or side panel; button with a form; small menu; tabs |
+
+A template of these two layouts imports `@/styles/app.css` after its fonts and before its own `style.css`, puts the frame in an element with the class `shell` (panels only), and changes the look with `--r`, `--ctl-r`, `--gap-b`, `--pad` and its own rules. Check it also with `tertiary` dark if it starts light, and the other way round.
 
 Classes: `enter` on the text column of the hero brings its children in one after another; `marked` on a title draws a marker line under its `*emphasis*`.
 

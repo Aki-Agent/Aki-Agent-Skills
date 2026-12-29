@@ -1,0 +1,14 @@
+{
+  "layout": "admin",
+  "look": "Sunlit hall: the menu runs along a band of color and the content rises over its edge",
+  "best_for": "Panels with few sections, customer areas, small businesses, people who enter once a week",
+  "colors": {
+    "primary": "#A63D2A",
+    "secondary": "#F0C36B",
+    "tertiary": "#FAF6F0"
+  },
+  "fonts": [
+    "bricolage-grotesque",
+    "figtree"
+  ]
+}

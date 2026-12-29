@@ -26,6 +26,8 @@
     if (!n.data.trim() || hidden(el) || !shown(el) || el.closest('option,select')) continue;
     const g = document.createRange(); g.selectNodeContents(n);
     const r = [...g.getClientRects()].filter(q => q.width > 1);
+    // A wide table scrolls inside its block: the part that is not in view is not on the page yet.
+    const roll = el.closest('[data-scroll]'); if (roll && r.some(q => q.right > roll.getBoundingClientRect().right + 1)) continue;
     if (r.length) texts.push({ el, q: r, r: { l: Math.min(...r.map(q => q.left)), t: Math.min(...r.map(q => q.top)), R: Math.max(...r.map(q => q.right)), b: Math.max(...r.map(q => q.bottom)) }, lines: new Set(r.map(q => Math.round(q.top))).size, n: n.data.trim().length });
   }
 
@@ -116,8 +118,8 @@
     if (r.height < 43.5 || r.width < 32) add('error', 'small_target', el, `${Math.round(r.width)} x ${Math.round(r.height)} px; the minimum height is 44 px`);
   }
 
-  // 7. The main button is visible without scrolling
-  const btn = [...document.querySelectorAll('.btn')].filter(b => shown(b) && !b.closest('.nav'))[0];
+  // 7. The main button is visible without scrolling. A panel (.shell) has no single main button.
+  const btn = !document.querySelector('.shell') && [...document.querySelectorAll('.btn')].filter(b => shown(b) && !b.closest('.nav'))[0];
   if (btn && btn.getBoundingClientRect().bottom + scrollY > H) add('warning', 'cta_below_fold', btn, `The main button ends at ${Math.round(btn.getBoundingClientRect().bottom + scrollY)} px and the window is ${H} px high. Shorten the hero text`);
 
   // 8. Sections that lost their content

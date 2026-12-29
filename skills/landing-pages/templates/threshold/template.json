@@ -1,0 +1,15 @@
+{
+  "layout": "access",
+  "look": "Two halves: the form on plain paper, the message of the brand on a field of color with fine moving lines",
+  "best_for": "Products with something to say at the door: B2B tools, services, platforms",
+  "colors": {
+    "primary": "#17498F",
+    "secondary": "#FF9D5C",
+    "tertiary": "#FFFFFF"
+  },
+  "fonts": [
+    "bricolage-grotesque",
+    "figtree"
+  ],
+  "background": "threads"
+}

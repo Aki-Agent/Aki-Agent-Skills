@@ -1,0 +1,53 @@
+{
+  "name": "access",
+  "goal": "Let a person enter, create an account or recover it without help",
+  "use_when": "Sign in, sign up, forgotten password, code, new password, invitation, and messages such as a sent email or an expired link",
+  "required": ["views"],
+  "common": ["meta", "brand", "visuals"],
+  "notes": [
+    "A view is a screen with its own address. The first one is the start page. Delete the views that the product does not have.",
+    "Links between views are written \"@id\", for example \"@signup\".",
+    "Ask only for what is needed to enter. Every extra field loses people.",
+    "Use \"autocomplete\": \"new-password\" where a password is created, so the browser offers a strong one.",
+    "action is the address of the server that checks the data, always https. These screens do not check passwords: without an action they say that nothing was sent.",
+    "kind \"message\" is a screen without a form: icon, title, text and a button (cta)."
+  ],
+  "fields": {
+    "side": { "title": "max:62", "text": "max:180", "points": "list:0-4", "points[]": "req max:60", "quote": { "text": "req max:190", "author": "req max:34", "role": "max:44" } },
+    "views": "req list:1-10",
+    "footer": { "links": "list:0-4", "links[]": { "label": "req max:22 generic", "href": "req href" } }
+  },
+  "view": {
+    "id": "req free", "label": "req max:26 generic", "kind": "one:form,message", "icon": "icon", "step": "number", "steps": "number", "title": "req max:40 generic", "text": "max:140 generic",
+    "providers": "list:0-3", "providers[]": { "label": "req max:34 generic", "icon": "icon", "href": "req href" },
+    "fields": "list:0-8", "fields[]": "@field", "help": "@link", "button": "max:26 generic", "action": "href",
+    "cta": "@link", "note": "max:160 generic", "links": "list:0-3", "links[]": { "text": "max:40 generic", "label": "req max:34 generic", "href": "req href" }
+  },
+  "sample": {
+    "meta": { "title": "Sign in to Kilnhouse", "description": "Access to the back office of the workshop." },
+    "brand": { "name": "Kilnhouse" },
+    "side": {
+      "title": "The whole workshop, *from clay to delivery*", "text": "Orders, stock and kilns in one place, so nobody has to ask how a batch is going.",
+      "points": ["See today's deliveries first", "Know which batch is in each kiln", "Answer customers with the real date"],
+      "quote": { "text": "The first thing I open in the morning, before the kiln door.", "author": "Sample Customer", "role": "Workshop manager" }
+    },
+    "views": [
+      { "id": "login", "label": "Sign in", "title": "Welcome back", "text": "Sign in to continue where you left off.",
+        "providers": [{ "label": "Continue with company account", "icon": "key", "href": "https://example.com/sso" }],
+        "fields": [{ "name": "email", "label": "Email", "type": "email" }, { "name": "password", "label": "Password", "type": "password" }, { "name": "remember", "label": "Keep me signed in", "type": "check", "optional": true }],
+        "help": { "label": "I forgot my password", "href": "@forgot" }, "button": "Sign in", "links": [{ "text": "New here?", "label": "Create an account", "href": "@signup" }] },
+      { "id": "signup", "label": "Create account", "step": 1, "steps": 2, "title": "Create your account", "text": "It takes about a minute. You can invite your team later.",
+        "fields": [{ "name": "name", "label": "Your name", "autocomplete": "name" }, { "name": "email", "label": "Work email", "type": "email" }, { "name": "password", "label": "Password", "type": "password", "autocomplete": "new-password", "hint": "12 characters or more. A phrase is fine." }, { "name": "terms", "label": "I accept the terms of service", "type": "check" }],
+        "button": "Create account", "links": [{ "text": "Already have an account?", "label": "Sign in", "href": "@login" }] },
+      { "id": "code", "label": "Confirm email", "icon": "mail", "step": 2, "steps": 2, "title": "Enter the code", "text": "We sent six digits to your email. They are valid for 10 minutes.",
+        "fields": [{ "name": "code", "label": "Code", "type": "code" }], "button": "Confirm", "note": "Nothing arrived? Look in the spam folder.", "links": [{ "label": "Use another email", "href": "@signup" }] },
+      { "id": "forgot", "label": "Recover password", "icon": "key", "title": "Recover your password", "text": "Write your email and we will send you a link to choose a new one.",
+        "fields": [{ "name": "email", "label": "Email", "type": "email" }], "button": "Send the link", "links": [{ "label": "Back to sign in", "href": "@login" }] },
+      { "id": "sent", "label": "Link sent", "kind": "message", "icon": "mail", "title": "Check your email", "text": "If there is an account with that address, the link is on its way. It works for 30 minutes.",
+        "cta": { "label": "Back to sign in", "href": "@login" }, "links": [{ "text": "Wrong address?", "label": "Write it again", "href": "@forgot" }] },
+      { "id": "reset", "label": "New password", "icon": "lock", "title": "Choose a new password", "text": "The other devices will have to sign in again.",
+        "fields": [{ "name": "password", "label": "New password", "type": "password", "autocomplete": "new-password", "hint": "12 characters or more. A phrase is fine." }, { "name": "repeat", "label": "Repeat it", "type": "password", "autocomplete": "new-password" }], "button": "Save and sign in" }
+    ],
+    "footer": { "links": [{ "label": "Privacy", "href": "https://example.com/privacy" }, { "label": "Help", "href": "https://example.com/help" }] }
+  }
+}

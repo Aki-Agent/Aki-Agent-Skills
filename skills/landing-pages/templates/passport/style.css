@@ -1,0 +1,19 @@
+:root{--display:"Big Shoulders",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif;--r:16px;--ctl-r:6px;--h1:clamp(2.4rem,2rem + 1.6vw,3.3rem)}
+h1,.side-title{font-weight:850;line-height:.95;letter-spacing:-.01em}
+.counter{display:grid;grid-template-rows:1fr auto;gap:24px;min-height:100vh;padding:20px clamp(16px,5vw,72px) 10px;overflow:clip}
+.pair{display:grid;gap:26px;align-content:center;width:100%;max-width:1160px;margin-inline:auto}
+.pair header{display:grid;gap:22px;align-content:center}
+.pair .mark{font-size:1.5rem}
+.counter .side-panel>:not(.side-title){display:none}
+.side-title{font-size:clamp(2.2rem,1.2rem + 5.6vw,6rem);line-height:.9}
+.paper{position:relative;justify-self:center;width:100%;max-width:480px;padding:0 clamp(22px,4vw,40px) clamp(26px,4vw,40px);border-radius:var(--r);box-shadow:0 14px 22px -16px rgb(0 0 0/.55)}
+.paper .btn{background:var(--primary);color:var(--on-primary)}
+.stub{display:flex;justify-content:space-between;gap:16px;margin:0 calc(-1*clamp(22px,4vw,40px)) 26px;padding:16px clamp(22px,4vw,40px);border-bottom:3px dashed var(--line);font:750 1.15rem/1.2 var(--display)}
+.stub::before,.stub::after{content:"";position:absolute;top:43px;width:22px;height:22px;border-radius:50%;background:var(--primary)}
+.stub::before{left:-11px}.stub::after{right:-11px}
+.paper .access{max-width:none}
+.paper .seal{display:none;position:absolute;right:-92px;top:-52px;width:122px;rotate:12deg}
+@media(min-width:960px){.pair{grid-template-columns:minmax(0,1.15fr) minmax(0,480px);gap:clamp(48px,7vw,110px)}.counter .side-panel>:not(.side-title){display:grid}.counter .side-panel>figure{display:none}}
+/* The stamp hangs outside the card, so it needs a margin around it. */
+@media(min-width:1400px){.paper .seal{display:grid}}
+@media(max-width:699px){.pair .side-panel{display:none}.counter{padding-top:10px}.pair{gap:10px}.stub{margin-bottom:18px;padding-block:10px}.stub::before,.stub::after{top:32px}}

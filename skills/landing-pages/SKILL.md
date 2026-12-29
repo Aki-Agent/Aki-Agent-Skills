@@ -1,20 +1,21 @@
 ---
 name: landing-pages
-description: Builds landing pages as Next.js projects with a static export (the finished site is a folder that works on any hosting) from twenty premade templates in four layouts - software signup, service lead form, single product sale and event registration - using a JSON file with the user's texts, images and three brand colors. Ships reusable React components and a visual library in the brand colors - twelve moving backgrounds, section dividers, ornaments, illustrations, rotating seals and tickers. Includes design, motion and copy rules, content checks that reject sample text, dead links and missing data, and a browser check that measures overflow, overlap, contrast over moving backgrounds, touch targets and headings at phone, tablet and desktop width. Use when a user wants a landing page, sales page, product page, one-page site, signup or lead page, campaign page, or an event, course or webinar page, or wants to redesign one.
+description: Builds landing pages, admin panels and login screens as Next.js projects with a static export (the finished site is a folder that works on any hosting) from twenty-eight premade templates in six layouts - software signup, service lead form, single product sale, event registration, admin panel with several screens, and access (sign in, sign up, recovery, code) - using a JSON file with the user's texts, images and three brand colors. Ships reusable React components and a visual library in the brand colors - twelve moving backgrounds, section dividers, ornaments, illustrations, rotating seals and tickers - and panel blocks such as sortable tables, charts, boards, calendars, inboxes and settings forms, with light and dark themes. Includes design, motion and copy rules, content checks that reject sample text, dead links and missing data, and a browser check that measures overflow, overlap, contrast over moving backgrounds, touch targets and headings at phone, tablet and desktop width. Use when a user wants a landing page, sales page, product page, one-page site, signup or lead page, campaign page, an event, course or webinar page, a dashboard, back office or admin panel interface, or a login or signup screen, or wants to redesign one.
 ---
 
-# Landing Pages (experimental)
+# Landing Pages, Admin Panels and Login Screens (experimental)
 
 Pick a layout for the goal, pick a template for the look, fill one JSON file, build, check, look at the screenshots.
 
-**Every landing is a Next.js project with static export.** `next build` writes the finished site to `out/`: HTML, CSS, JavaScript, fonts and images. No Node server is needed to host it. Do not deliver a hand-written HTML page, and do not turn off `output: 'export'`.
+**Every page is a Next.js project with static export.** `next build` writes the finished site to `out/`: HTML, CSS, JavaScript, fonts and images. No Node server is needed to host it. Do not deliver a hand-written HTML page, and do not turn off `output: 'export'`.
 
 ## Use this skill when
 
 - The user wants one page with one goal: sell, collect leads, get signups or registrations.
 - They want a page that matches their brand colors, logo and photos.
+- They need the interface of an admin panel, dashboard or customer area, or the screens to sign in, sign up and recover a password.
 
-Do not use it for a site with several pages, a blog, a store with a cart, or an application. The skill does not publish the page, process payments or store form data.
+Do not use it for a site with several public pages, a blog or a store with a cart. The skill does not publish the page, process payments, store data or check passwords: panels and login screens are the interface, and the API behind them is separate work (see [Panels and login screens](#panels-and-login-screens)).
 
 ## Requirements
 
@@ -62,6 +63,7 @@ Follow them in order. Do not skip step 6.
 | `templates/<name>/` | Structure (`index.jsx`) and style (`style.css`) of the page | Only for a change that the content file cannot do |
 | `components/ui.jsx` | Navigation, buttons, prices, questions, form, footer | Rarely |
 | `components/visuals.jsx` | Backgrounds, dividers, ornaments, scenes, seal, ticker | To add a drawing |
+| `components/app.jsx`, `components/app-client.jsx` | Blocks, menu and forms of panels and login screens | To connect the data, or to add a block |
 | `lib/`, `styles/`, `app/`, `next.config.mjs` | Color engine, shared styles, route, static export | No |
 
 Limits of a static export: no server actions, API routes, redirects, headers or image optimizer. The form posts to `form.action`, an external endpoint.
@@ -74,6 +76,8 @@ Limits of a static export: no server actions, API routes, redirects, headers or 
 | `service` | Call, message or form | hero, trust, services, how, about, reviews, faq, contact + form |
 | `product` | Buy one product | hero, benefits, story, details, gallery, reviews, offer, faq |
 | `event` | Register before a date | hero, about, speakers, agenda, tickets, venue, faq |
+| `admin` | See how the business is doing and work on its records | user, notices, views made of blocks |
+| `access` | Enter, create an account or recover it | side message, views with a form or a message |
 
 Which one, when it is not obvious:
 
@@ -84,6 +88,8 @@ Which one, when it is not obvious:
 | Restaurant, hotel, gym | `service`, with the form as a reservation |
 | Agency, freelancer, consultant | `service` |
 | Mobile app | `software`, with the store link in the buttons |
+| Customer area, internal tool, reports | `admin` |
+| Invitation, expired link, "check your email" | `access`, as a view with `"kind": "message"` |
 | Free guide in exchange for an email | `service`: `services` lists what is inside, the form asks only for the email |
 
 ## Templates
@@ -118,6 +124,26 @@ Which one, when it is not obvious:
 | `evening` | event | Dark invitation, date inside a moon, programme set like a menu | Dinners, concerts, tastings, galas | `#F2A98F` / `#A98BE8` / `#1E1528` |
 | `campus` | event | Registration card that stays beside the text | Workshops, courses, webinars, open days | `#0B62A8` / `#FFCE4B` / `#FFFFFF` |
 
+**Admin panels**, with light and dark themes. The colors are the starting theme:
+
+| Template | Layout | Look | Best for | primary / secondary / tertiary |
+|---|---|---|---|---|
+| `ledger` | admin | Quiet office paper: sidebar with groups, hairlines, dense and even blocks | Shops, workshops, offices, teams that work in it all day | `#1F5D4C` / `#E0A33A` / `#F4F5F1` |
+| `cockpit` | admin | Control room at night: rail of icons, one ruled surface without gaps, large figures | Monitoring, logistics, infrastructure, data, wall screens | `#7CE0C3` / `#FF9F6E` / `#12181C` |
+| `atrium` | admin | Menu along a band of color, content rising over its edge | Panels with few sections, customer areas, occasional users | `#A63D2A` / `#F0C36B` / `#FAF6F0` |
+| `studio` | admin | Floating dark menu, large rounded cards, wide spaces | Wellness, education, creative studios, personal finance | `#3E6B2F` / `#F3A6C0` / `#EAEFE3` |
+
+**Login screens**, with a moving background:
+
+| Template | Layout | Look | Best for | Background | primary / secondary / tertiary |
+|---|---|---|---|---|---|
+| `threshold` | access | Two halves: form on plain paper, message on a field of color with fine lines | B2B tools, services, platforms | `threads` | `#17498F` / `#FF9D5C` / `#FFFFFF` |
+| `keyhole` | access | One card in the middle of a moving landscape | Consumer apps, communities, tourism, short forms | `contours` | `#0F6E63` / `#FFC46B` / `#E9F3EF` |
+| `passport` | access | Travel document with a perforated edge and a turning stamp, on loud color | Events, clubs, travel, food, culture | `rays` | `#C5341D` / `#1D2B4F` / `#FBF4E6` |
+| `vault` | access | Dark room: very large title, fields drawn with one line, circles of light | Finance, security, studios, music | `pulse` | `#E8C46A` / `#7FA8FF` / `#12131A` |
+
+For a product that needs both, create two projects with the same `brand` and `colors`, and point the `action` of the login to the server that opens the panel.
+
 Templates of the same layout read the same fields, so you can change the look and keep the content:
 
 ```bash
@@ -125,7 +151,7 @@ node scripts/build.js --project landing-output --use terrain
 node scripts/build.js --gallery signal,orbit,mosaic --out landing-gallery
 ```
 
-`--use` keeps the colors of the user and replaces them only if they were still the defaults of the previous template. `--gallery` builds the sample page of each template in one project, to compare them; `all` builds the twenty.
+`--use` keeps the colors of the user and replaces them only if they were still the defaults of the previous template. `--gallery` builds the sample page of each template in one project, to compare them; `all` builds the twenty-eight.
 
 ## Backgrounds and components
 
@@ -135,6 +161,50 @@ node scripts/build.js --gallery signal,orbit,mosaic --out landing-gallery
 
 Visitors can stop the motion with the "Pause motion" button of the footer. If their system asks for reduced motion, nothing moves.
 
+## Panels and login screens
+
+These two layouts have several screens in one `content/page.json`. Each item of `views` is a screen with its own address: the first one is the start page, the others are folders (`out/orders/`). The menu is made from the views. Links between them are written `"@id"`.
+
+```json
+{
+  "template": "ledger",
+  "user": { "name": "...", "role": "...", "links": [{ "label": "Sign out", "href": "https://..." }] },
+  "views": [
+    { "id": "overview", "label": "Overview", "icon": "home", "title": "...", "action": { "label": "See the orders", "href": "@orders" },
+      "blocks": [
+        { "type": "stats", "items": [{ "label": "Open orders", "value": "37", "change": "+5", "tone": "info", "trend": [28, 30, 37] }] },
+        { "type": "chart", "title": "Sales", "kind": "line", "prefix": "$", "ranges": [{ "label": "Week", "labels": ["Mon", "Tue"], "series": [{ "name": "Sales", "values": [1900, 2300] }] }] },
+        { "type": "table", "title": "Orders", "size": "full",
+          "columns": [{ "key": "id", "label": "Order" }, { "key": "state", "label": "Status", "type": "status" }, { "key": "email", "label": "Email", "hidden": true }],
+          "tones": { "Late": "bad" }, "rows": [{ "id": "K-1", "state": "Late", "email": "..." }] }
+      ] }
+  ]
+}
+```
+
+| Block | Shows | Default width |
+|---|---|---|
+| `stats` | 2 to 4 figures with change, note and small trend line | full |
+| `chart` | Lines or bars, 1 to 3 series, one tab for each range | two-thirds |
+| `donut`, `ranking` | Parts of a total; ordered list with bars | third |
+| `table` | Records with search, filter by status, sorting, pages, detail panel and CSV export | full |
+| `board` | Cards in columns that move by dragging or with arrow buttons | full |
+| `calendar` | One month with events; a list on phones | two-thirds |
+| `activity` | What happened or what comes next | third |
+| `inbox` | Conversations with a reply box | full |
+| `form` | Settings in sections: texts, selects, dates, switches | full |
+| `notice`, `empty` | One warning with a link; a screen that has no data yet | full |
+
+Order of a screen: what needs attention, then figures, then records. `"size"` changes the width (`full`, `two-thirds`, `half`, `third`); make each row add up to one. Three to five blocks per screen are enough.
+
+**Tell the user these limits. Do not present the result as a working system:**
+
+- The data is the one written in `content/page.json`, and it is public: anyone with the address can read it. Never put real customers, passwords or keys there. Use invented records and say that they are examples.
+- A static login protects nothing. The server must check the user on every request for data. Hiding a screen is not security.
+- Moving a card or typing a setting changes only the open page. Forms post to their `action`; without it they answer "This form is not connected yet".
+
+**To connect real data**, replace the content of the block with a request from the browser: make a component with `'use client'` that asks the API in `useEffect` with `credentials: 'include'`, shows a loading and an error state, and passes the rows to `DataTable`, `Board` or `Inbox` of `components/app-client.jsx`. They receive everything by props.
+
 ## Ask the user
 
 | Always | Only if it applies |
@@ -143,6 +213,8 @@ Visitors can stop the motion with the "Pause motion" button of the footer. If th
 | Real prices, dates, phone, address | Photos and screenshots |
 | Brand colors and logo, or permission to choose | Reviews, customers and figures that can be published |
 | | Address of the page, and whether it goes in a subfolder |
+| | Panel: who uses it, what they check first, which records they manage and with which columns and statuses |
+| | Login: ways to enter (password, company account, code) and the address of the server |
 
 If they do not answer something, leave the section out and list it as pending. **Never invent** customers, reviews, ratings, figures, prices, certifications or deadlines.
 
@@ -174,7 +246,7 @@ If they do not answer something, leave the section out and list it as pending. *
 | Without an image | The template shows a drawn screen, an illustration or a composition in the brand colors; `counsel` omits it. Tell the user it is a placeholder |
 | Links | `#section`, `https://`, `mailto:`, `tel:` or a relative path. A link to a section that is not on the page is an error |
 | Text | `*word*` for emphasis: italic, color or a marker stroke, depending on the template. `\n` for a line break |
-| Other languages | Set `lang` and translate the six `ui` texts. The fonts cover Latin and Latin Extended |
+| Other languages | Set `lang` and translate the `ui` texts: six in a landing page, about thirty in a panel or a login. `--init` writes them in the content file. The fonts cover Latin and Latin Extended |
 | `meta.url` | Final address of the page. Without it there is no canonical link or social image |
 | Icons | `node scripts/build.js --list` prints the names at the end |
 
@@ -201,11 +273,15 @@ If your harness has an image generator, use it for backgrounds, still lifes or i
 | `missing_image`, `remote_image` | Put the file in `public/img/` |
 | `missing_alt` | Describe the image, or `""` if it is only decorative |
 | `unknown_background` | Use a name of the list |
+| `unknown_view`, `unknown_block`, `unknown_column`, `bad_option` | A name that does not exist. The message lists the valid ones |
+| `chart_mismatch`, `bad_number`, `bad_date` | One value for each label; numbers without quotes; dates as 2026-03-14 |
+| `sample_data` (warning) | A screen still shows the sample records. Replace them, or tell the user that they are examples |
+| `password_in_content`, `insecure_action` | Delete the password from the file; send it only to `https://` |
 | `form_without_action` (warning) | The form does not send anything. Ask for the endpoint |
 
 Exit code 1 is a problem of the tools: the message of npm or Next.js is printed as it is. If npm cannot run or there is another package manager, pass it with `--pm "<command>"`, for example `--pm pnpm`. `Cannot find matching keyid` comes from an old Corepack: update Corepack or Node.
 
-`check.js` serves `out/`, opens it at 360, 768 and 1440 px, and saves full-page screenshots and `report.json` in `check/`.
+`check.js` serves `out/`, opens it at 360, 768 and 1440 px, and saves full-page screenshots and `report.json` in `check/`. If the browser stops answering for 45 seconds it tries that page again in a new tab; a second failure is exit code 1 with the name of the page.
 
 | Problem | Fix |
 |---|---|
@@ -227,6 +303,7 @@ The checks measure; they do not know whether the page is good. Look at the scree
 - Do the cards in a row have a similar amount of text?
 - Do all the buttons lead to the same action?
 - Is there any fact the user did not give me?
+- In a panel: do I see first what needs attention? Does every status have the right color? Does each row of blocks end at the same height?
 
 ## Limits
 
@@ -234,6 +311,9 @@ The checks measure; they do not know whether the page is good. Look at the scree
 - Contrast over a moving background is measured at 0, 4 and 9 seconds of the animation, not at every instant.
 - The rising entrance of the blocks (`Reveal`) uses CSS scroll animations. Browsers without them show the blocks still.
 - No cookie banner, analytics or form backend.
+- Panels and login screens have no server: no users, sessions, permissions, live data or saved changes.
+- The checks open every view in its starting theme, with menus and dialogs closed.
+- Panels and login screens ask search engines not to list them (`noindex`). That does not make them private.
 - Fonts do not cover Cyrillic, Greek, Arabic or Asian scripts: the system font is used.
 
 ## Quick test
@@ -249,7 +329,8 @@ Measured on Windows with Edge:
 |---|---|---|
 | `build.js --gallery workshop,orbit`, first time | exit 0 | 15.5 s to install packages + 5.2 s to build |
 | `check.js` on those two pages, 6 views | 0 errors, 0 warnings | 8.5 s |
-| `build.js --project`, packages already installed | exit 0 | 3 to 4 s |
-| `build.js --gallery all`, packages already installed | exit 0; per page, compressed: HTML 6 to 19 KB, CSS 7 to 8 KB, JavaScript 134 KB | 4.2 s |
-| `check.js`, the 20 samples, 60 views | 0 errors, 0 warnings | 64 s |
+| `build.js --project`, packages already installed | exit 0 | 3 to 9 s |
+| `build.js --gallery all`, packages already installed | exit 0; per page, compressed: landing pages HTML 6 to 19 KB, CSS 7 to 8 KB, JavaScript 134 KB; panels and logins HTML 5 to 13 KB, CSS 13 KB, JavaScript 140 KB | 8.2 s |
+| `check.js`, the 28 samples with all their screens, 216 views | 0 errors, 0 warnings | 141 s |
 | `check.js`, 60 pages with minimum, medium and maximum content, images, other palettes and the 12 backgrounds, 180 views | 0 errors, 20 warnings (first screen texts at their maximum length) | 240 s |
+| `check.js`, 32 panels and logins with minimum and maximum content, other palettes and the opposite theme, 468 views | 0 errors, 12 warnings (logins with every field at its maximum) | 258 s |

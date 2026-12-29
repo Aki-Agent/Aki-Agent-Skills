@@ -1,0 +1,13 @@
+{
+  "layout": "admin",
+  "look": "Soft desk: a floating dark panel for the menu, large rounded cards, wide spaces",
+  "best_for": "Wellness, education, creative studios, personal finance, apps for the general public",
+  "colors": {
+    "primary": "#3E6B2F",
+    "secondary": "#F3A6C0",
+    "tertiary": "#EAEFE3"
+  },
+  "fonts": [
+    "manrope"
+  ]
+}

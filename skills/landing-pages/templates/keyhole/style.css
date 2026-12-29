@@ -1,0 +1,8 @@
+:root{--display:"Manrope",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif;--r:28px;--ctl-r:14px;--h1:clamp(1.7rem,1.5rem + .8vw,2.1rem)}
+.field-of-view{display:grid;grid-template-rows:1fr auto;justify-items:center;gap:20px;min-height:100vh;padding:24px 16px 12px}
+main{display:grid;justify-items:center;align-content:center;gap:20px;width:100%}
+main>.mark{font-size:1.35rem}
+.card{--muted:var(--n-muted);width:100%;max-width:470px;padding:clamp(24px,5vw,42px);border-radius:var(--r);background:var(--card);box-shadow:0 2px 0 var(--line),0 40px 80px -40px color-mix(in srgb,var(--deep) 60%,transparent)}
+.card .access{max-width:none}
+.motto{max-width:34ch;font-weight:650;text-align:center;text-wrap:balance}
+:has(>.card) .access-text{margin-top:-8px}

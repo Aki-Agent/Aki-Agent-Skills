@@ -1,0 +1,12 @@
+:root{--display:"Archivo",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif;--r:10px;--ctl-r:7px;--gap-b:16px;--pad:20px}
+h1,h2,.stat b,.mark{font-stretch:108%}
+.shell{display:grid;min-height:100vh}
+.side{display:none;border-right:1px solid var(--line)}
+.side>div{position:sticky;top:0;display:grid;gap:26px;align-content:start;max-height:100vh;overflow-y:auto;padding:14px 14px 28px}
+.side .mark{padding-left:8px}
+.side [aria-current]{box-shadow:inset 3px 0 0 var(--primary-ink)}
+.work{min-width:0}
+.bar{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px clamp(12px,2.6vw,32px);border-bottom:1px solid var(--line)}
+.bar>p{font-weight:650}
+main{display:grid;gap:22px;max-width:1360px;padding:clamp(20px,2.6vw,32px) clamp(16px,2.6vw,32px) 56px}
+@media(min-width:1024px){.shell{grid-template-columns:236px minmax(0,1fr)}.side{display:block}.bar>p{visibility:hidden}}

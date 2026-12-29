@@ -73,8 +73,12 @@ def main():
     root = given / "out" if (given / "out" / "index.html").exists() else given
     if not (root / "index.html").exists():
         fail(f"No index.html in {root}. Run build.js --project first")
-    routes = sorted(p.parent.name for p in root.glob("*/index.html") if not p.parent.name.startswith(("_", "404")))
-    pages = [r for r in routes if not a.only or r in a.only.split(",")] if routes else [""]
+    # A landing is the index itself, a panel adds one folder per view, and the index of a gallery is only a list of links.
+    folders = sorted(p.parent.relative_to(root).as_posix() for p in root.glob("*/**/index.html"))
+    routes = [r for r in folders if not any(part.startswith(("_", "404")) for part in r.split("/"))]
+    if "page-root" in (root / "index.html").read_text(encoding="utf-8"):
+        routes.insert(0, "")
+    pages = [r for r in routes if not a.only or any(n == (r or "page") or r.startswith(n + "/") for n in a.only.split(","))]
     if not pages:
         fail(f"No page matches --only {a.only}")
     out = Path(a.out).resolve() if a.out else root.parent / "check"
@@ -107,11 +111,12 @@ def main():
                             data = base64.b64encode(page.screenshot(clip=clip, full_page=True)).decode()
                             page.evaluate("url => __landing.measure(url)", f"data:image/png;base64,{data}")
                     contrast = page.evaluate("() => __landing.finish()")
-                    shot = out / f"{name or 'page'}-{w}.png"
+                    label = name.replace("/", "-") or "page"
+                    shot = out / f"{label}-{w}.png"
                     page.screenshot(path=str(shot), full_page=True)
                     page.close()
                     errors = [{"severity": "error", "type": "page_error", "where": "page", "detail": d} for d in dict.fromkeys(broken)]
-                    report.append({"page": name or "page", **result, "min_contrast": contrast["min_contrast"], "issues": errors + result["issues"] + contrast["issues"], "screenshot": str(shot)})
+                    report.append({"page": label, **result, "min_contrast": contrast["min_contrast"], "issues": errors + result["issues"] + contrast["issues"], "screenshot": str(shot)})
             browser.close()
     except Error as e:
         fail(e)

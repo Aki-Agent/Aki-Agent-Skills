@@ -1,0 +1,15 @@
+{
+  "layout": "access",
+  "look": "Travel document: a perforated card with a turning stamp on a field of loud color",
+  "best_for": "Events, clubs, travel, food, culture, brands with humor",
+  "colors": {
+    "primary": "#C5341D",
+    "secondary": "#1D2B4F",
+    "tertiary": "#FBF4E6"
+  },
+  "fonts": [
+    "big-shoulders",
+    "figtree"
+  ],
+  "background": "rays"
+}

@@ -1,0 +1,8 @@
+:root{--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif;--r:14px;--ctl-r:9px;--h1:clamp(1.9rem,1.6rem + 1.2vw,2.5rem)}
+.door{display:grid;min-height:100vh}
+.desk{display:grid;grid-template-rows:auto 1fr auto;gap:28px;padding:22px clamp(20px,5vw,64px)}
+.desk main{display:grid;place-items:center;align-content:center}
+.wall{display:none;padding:clamp(28px,5vw,72px)}
+.wall .side-panel{align-self:end}
+.wall .side-title{font-size:clamp(2.2rem,1rem + 3vw,3.9rem);line-height:1.02}
+@media(min-width:960px){.door{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}.wall{display:grid}}

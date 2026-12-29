@@ -58,9 +58,20 @@ function tokens({ primary, secondary, tertiary }) {
     ['secondary', secondary, vars['on-secondary'], primary, vars['on-secondary']],
     ['deep', deep, vars['on-deep'], vars['primary-on-deep'], vars['secondary-on-deep']],
   ]) { vars[`draw-${name}-a`] = behind(a, base, text); vars[`draw-${name}-b`] = behind(b, base, text); }
+  // Charts need 3:1 against the card. States (paid, late, failed) keep their usual hue, because their meaning depends on it.
+  vars['chart-a'] = ensure(primary, surfaces, 3); vars['chart-b'] = ensure(secondary, surfaces, 3);
+  for (const [name, c] of [['good', '#1f8a4c'], ['warn', '#b26a00'], ['bad', '#c8322b'], ['info', primary]]) {
+    const soft = mix(card, c, dark ? 0.2 : 0.12);
+    vars[`${name}-soft`] = soft; vars[name] = ensure(c, [...surfaces, soft], 4.6);
+  }
   const adjusted = [];
   if (vars['primary-ink'] !== primary) adjusted.push(`primary as text on the page: ${primary} -> ${vars['primary-ink']}`);
   if (vars['secondary-ink'] !== secondary) adjusted.push(`secondary as text on the page: ${secondary} -> ${vars['secondary-ink']}`);
   return { vars, dark, adjusted };
 }
-module.exports = { tokens, contrast, HEX };
+// Light and dark version of the same brand colors, for the pages with a theme button.
+function themes(colors) {
+  const own = tokens(colors), other = own.dark ? mix('#ffffff', colors.primary, 0.04) : darken(mix('#12161b', colors.primary, 0.1), 0.012);
+  return { theme: own.dark ? 'dark' : 'light', other: { theme: own.dark ? 'light' : 'dark', vars: tokens({ ...colors, tertiary: other }).vars } };
+}
+module.exports = { tokens, themes, contrast, HEX };

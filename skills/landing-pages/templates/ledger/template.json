@@ -1,0 +1,14 @@
+{
+  "layout": "admin",
+  "look": "Quiet office paper: sidebar with groups, hairlines, dense and even blocks",
+  "best_for": "Shops, workshops, offices, any team that works in the panel all day",
+  "colors": {
+    "primary": "#1F5D4C",
+    "secondary": "#E0A33A",
+    "tertiary": "#F4F5F1"
+  },
+  "fonts": [
+    "archivo",
+    "figtree"
+  ]
+}

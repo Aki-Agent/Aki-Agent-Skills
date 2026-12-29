@@ -1,0 +1,14 @@
+{
+  "layout": "access",
+  "look": "One card in the middle of a moving landscape in the brand colors",
+  "best_for": "Consumer apps, communities, tourism, wellness, products with a short form",
+  "colors": {
+    "primary": "#0F6E63",
+    "secondary": "#FFC46B",
+    "tertiary": "#E9F3EF"
+  },
+  "fonts": [
+    "manrope"
+  ],
+  "background": "contours"
+}

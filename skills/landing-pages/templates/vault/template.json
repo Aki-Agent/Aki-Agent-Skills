@@ -1,0 +1,15 @@
+{
+  "layout": "access",
+  "look": "Dark room: a very large title on the left, fields drawn with a single line, slow circles of light",
+  "best_for": "Finance, security, studios, music, products that open at night",
+  "colors": {
+    "primary": "#E8C46A",
+    "secondary": "#7FA8FF",
+    "tertiary": "#12131A"
+  },
+  "fonts": [
+    "syne",
+    "figtree"
+  ],
+  "background": "pulse"
+}

@@ -1,0 +1,14 @@
+{
+  "layout": "admin",
+  "look": "Control room at night: rail of icons, one ruled surface without gaps, figures in large type",
+  "best_for": "Monitoring, logistics, infrastructure, security, data teams, screens on a wall",
+  "colors": {
+    "primary": "#7CE0C3",
+    "secondary": "#FF9F6E",
+    "tertiary": "#12181C"
+  },
+  "fonts": [
+    "space-grotesk",
+    "figtree"
+  ]
+}

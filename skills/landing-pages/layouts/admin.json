@@ -1,0 +1,161 @@
+{
+  "name": "admin",
+  "goal": "Let a team see how the business is doing and work on its records",
+  "use_when": "Admin panels, dashboards, back offices, customer areas, internal tools",
+  "required": ["user", "views"],
+  "common": ["meta", "brand"],
+  "notes": [
+    "A view is a screen with its own address. The first one is the start page. The menu is made from the views.",
+    "A view is a list of blocks, in the order of the screen: first what needs attention, then figures, then records. Every block accepts \"size\": full, two-thirds, half or third.",
+    "Links between views are written \"@id\", for example \"@orders\".",
+    "action of a view: \"href\" for a link, or \"fields\" for a form in a dialog.",
+    "table: each row is an object with the keys of the columns. Dates are written 2026-03-14. \"tones\" gives a color to each status: good, warn, bad, info. A column with \"hidden\": true is only shown in the detail of the row.",
+    "The panel is an interface with example data. It does not read a database, save changes or check who enters. That belongs to the API behind it."
+  ],
+  "fields": {
+    "user": { "name": "req max:32", "role": "max:40", "image": "@image", "links": "list:0-5", "links[]": { "label": "req max:26 generic", "href": "req href" } },
+    "notices": "list:0-6", "notices[]": { "text": "req max:90 generic", "time": "max:20 generic", "tone": "one:good,warn,bad,info", "href": "href" },
+    "views": "req list:1-10"
+  },
+  "view": {
+    "id": "req free", "label": "req max:18 generic", "icon": "req icon", "group": "max:20 generic", "badge": "max:4 free", "title": "req max:44", "text": "max:130",
+    "action": { "label": "req max:22 generic", "href": "href", "title": "max:44 generic", "fields": "list:0-10", "fields[]": "@field", "button": "max:22 generic", "action": "href" },
+    "blocks": "req list:1-8"
+  },
+  "block": { "type": "req free", "size": "one:full,two-thirds,half,third" },
+  "blocks": {
+    "stats": { "items": "req list:2-4", "items[]": { "label": "req max:30", "value": "req max:12", "change": "max:12", "tone": "one:good,warn,bad,info", "note": "max:44", "trend": "list:0-31", "trend[]": "number" } },
+    "chart": { "title": "req max:44", "text": "max:110", "kind": "one:line,bar", "prefix": "max:4 generic", "suffix": "max:4 generic", "ranges": "req list:1-4", "ranges[]": { "label": "req max:14 generic", "labels": "req list:2-31", "labels[]": "req max:7 generic", "series": "req list:1-3", "series[]": { "name": "req max:22 generic", "values": "req list:2-31", "values[]": "number" } } },
+    "donut": { "title": "req max:44", "text": "max:110", "total": "max:9", "caption": "max:16 generic", "items": "req list:2-6", "items[]": { "label": "req max:26", "value": "req number" } },
+    "ranking": { "title": "req max:44", "text": "max:110", "items": "req list:3-8", "items[]": { "label": "req max:34", "value": "req number", "display": "max:12", "note": "max:50" } },
+    "table": { "title": "req max:44", "text": "max:110", "per_page": "number", "columns": "req list:2-10", "columns[]": { "key": "req free", "label": "req max:18 generic", "type": "one:text,person,status,number,date,progress", "hidden": "free" }, "tones": "map", "rows": "rows" },
+    "board": { "title": "req max:44", "text": "max:110", "columns": "req list:2-5", "columns[]": { "title": "req max:20 generic", "cards": "list:0-12", "cards[]": { "title": "req max:60", "text": "max:90", "tag": "max:16 generic", "tone": "one:good,warn,bad,info", "person": "max:24", "date": "max:12" } } },
+    "calendar": { "title": "req max:44", "text": "max:110", "month": "req free", "week_start": "one:monday,sunday", "events": "list:0-40", "events[]": { "day": "req number", "title": "req max:34", "time": "max:8 generic", "tone": "one:good,warn,bad,info" } },
+    "activity": { "title": "req max:44", "text": "max:110", "items": "req list:2-10", "items[]": { "text": "req max:110", "time": "max:20 generic", "icon": "icon", "tone": "one:good,warn,bad,info" } },
+    "inbox": { "title": "req max:44", "text": "max:110", "action": "href", "threads": "req list:1-14", "threads[]": { "name": "req max:28", "subject": "req max:44", "time": "max:10 generic", "unread": "free", "messages": "req list:1-20", "messages[]": { "text": "req max:400", "time": "max:20 generic", "mine": "free" } } },
+    "form": { "title": "req max:44", "text": "max:110", "button": "req max:24 generic", "action": "href", "sections": "req list:1-6", "sections[]": { "title": "req max:40 generic", "text": "max:130", "fields": "req list:1-10", "fields[]": "@field" } },
+    "notice": { "text": "req max:150", "tone": "one:good,warn,bad,info", "link": "@link" },
+    "empty": { "icon": "icon", "title": "req max:44", "text": "req max:150", "link": "@link" }
+  },
+  "sample": {
+    "meta": { "title": "Kilnhouse back office", "description": "Orders, stock, production and messages of a tile workshop." },
+    "brand": { "name": "Kilnhouse" },
+    "user": { "name": "Nora Sample", "role": "Workshop manager", "links": [{ "label": "Workshop settings", "href": "@settings" }, { "label": "Sign out", "href": "https://example.com/signout" }] },
+    "notices": [
+      { "text": "Order K-2041 is two days late", "time": "20 min ago", "tone": "bad", "href": "@orders" },
+      { "text": "Cobalt glaze is below the minimum", "time": "1 h ago", "tone": "warn", "href": "@stock" },
+      { "text": "Kiln 2 finished its firing", "time": "3 h ago", "tone": "good" }
+    ],
+    "views": [
+      {
+        "id": "overview", "label": "Overview", "icon": "home", "group": "Workshop", "title": "Good morning, Nora", "text": "Three orders leave today and one is late.",
+        "action": { "label": "See the orders", "href": "@orders" },
+        "blocks": [
+          { "type": "notice", "tone": "warn", "text": "*Order K-2041* was due on Monday. The customer asked for a new date.", "link": { "label": "Answer the message", "href": "@messages" } },
+          { "type": "stats", "items": [
+            { "label": "Sales this month", "value": "$48,260", "change": "+12 %", "tone": "good", "note": "$43,100 last month", "trend": [22, 26, 24, 31, 29, 34, 33, 41, 44, 48] },
+            { "label": "Open orders", "value": "37", "change": "+5", "tone": "info", "note": "9 leave this week", "trend": [28, 30, 27, 31, 33, 32, 34, 33, 36, 37] },
+            { "label": "Delivered on time", "value": "94 %", "change": "+3 pts", "tone": "good", "note": "Goal: 95 %", "trend": [86, 88, 87, 90, 91, 89, 92, 93, 92, 94] },
+            { "label": "Broken in firing", "value": "2.8 %", "change": "+0.6 pts", "tone": "bad", "note": "Kiln 1 needs a check", "trend": [2.1, 2, 2.2, 1.9, 2.1, 2.3, 2.2, 2.5, 2.6, 2.8] }
+          ] },
+          { "type": "chart", "title": "Sales and cost of materials", "kind": "line", "prefix": "$", "ranges": [
+            { "label": "12 months", "labels": ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar"], "series": [{ "name": "Sales", "values": [28400, 31200, 29800, 34100, 32600, 36900, 39400, 42800, 46100, 38700, 43100, 48260] }, { "name": "Materials", "values": [11200, 12100, 11900, 13400, 12800, 13900, 14600, 15800, 17200, 14900, 15300, 16400] }] },
+            { "label": "30 days", "labels": ["1", "4", "7", "10", "13", "16", "19", "22", "25", "28"], "series": [{ "name": "Sales", "values": [3900, 4200, 3700, 5100, 4800, 4400, 5600, 5900, 5200, 5460] }, { "name": "Materials", "values": [1500, 1300, 1700, 1600, 1500, 1800, 1700, 1900, 1600, 1800] }] },
+            { "label": "Week", "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "series": [{ "name": "Sales", "values": [1900, 2300, 1700, 2600, 2900, 1200] }, { "name": "Materials", "values": [700, 640, 820, 760, 900, 300] }] }
+          ] },
+          { "type": "donut", "title": "Where the orders come from", "total": "214", "caption": "orders", "items": [{ "label": "Architects", "value": 88 }, { "label": "Online shop", "value": 62 }, { "label": "Showroom", "value": 39 }, { "label": "Resellers", "value": 25 }] },
+          { "type": "activity", "title": "Latest movements", "size": "half", "items": [
+            { "text": "*Tomas* packed order K-2046", "time": "12 min ago", "icon": "box", "tone": "good" },
+            { "text": "Payment received for *K-2044*", "time": "48 min ago", "icon": "wallet", "tone": "good" },
+            { "text": "*Iris* moved Sea Green 10x10 to glazing", "time": "2 h ago", "icon": "board" },
+            { "text": "The delivery of white clay is delayed until Thursday", "time": "Yesterday", "icon": "truck", "tone": "warn" }
+          ] },
+          { "type": "ranking", "title": "Best sellers this month", "size": "half", "items": [
+            { "label": "Sea Green 10x10", "value": 9840, "display": "$9,840", "note": "412 boxes" }, { "label": "Chalk White hexagon", "value": 8120, "display": "$8,120", "note": "365 boxes" }, { "label": "Terracotta plank", "value": 6470, "display": "$6,470", "note": "240 boxes" }, { "label": "Cobalt star and cross", "value": 5210, "display": "$5,210", "note": "128 boxes" }
+          ] }
+        ]
+      },
+      {
+        "id": "orders", "label": "Orders", "icon": "file", "group": "Workshop", "badge": "9", "title": "Orders", "text": "Open an order to see its delivery details.",
+        "action": { "label": "New order", "title": "New order", "button": "Create the order", "fields": [{ "name": "customer", "label": "Customer" }, { "name": "product", "label": "Product", "type": "select", "options": ["Sea Green 10x10", "Chalk White hexagon", "Terracotta plank", "Cobalt star and cross"] }, { "name": "boxes", "label": "Boxes", "type": "number" }, { "name": "delivery", "label": "Delivery date", "type": "date" }, { "name": "notes", "label": "Notes for the workshop", "type": "textarea", "optional": true }] },
+        "blocks": [
+          { "type": "table", "title": "All orders", "per_page": 8,
+            "columns": [{ "key": "order", "label": "Order" }, { "key": "customer", "label": "Customer", "type": "person" }, { "key": "status", "label": "Status", "type": "status" }, { "key": "delivery", "label": "Delivery", "type": "date" }, { "key": "total", "label": "Total", "type": "number" }, { "key": "product", "label": "Product", "hidden": true }, { "key": "address", "label": "Address", "hidden": true }, { "key": "email", "label": "Email", "hidden": true }],
+            "tones": { "Delivered": "good", "In production": "info", "Late": "bad", "Waiting for payment": "warn" },
+            "rows": [
+              { "order": "K-2046", "customer": "Arden Studio", "status": "In production", "delivery": "2026-03-20", "total": "$3,180", "product": "Sea Green 10x10, 96 boxes", "address": "14 Sample Street, Sampleville", "email": "arden@example.com" },
+              { "order": "K-2045", "customer": "Lena Brook", "status": "Waiting for payment", "delivery": "2026-03-24", "total": "$640", "product": "Chalk White hexagon, 18 boxes", "address": "3 Sample Lane, Sampleville", "email": "lena@example.com" },
+              { "order": "K-2044", "customer": "Harbor Kitchens", "status": "In production", "delivery": "2026-03-19", "total": "$5,420", "product": "Terracotta plank, 160 boxes", "address": "88 Sample Avenue, Sampleville", "email": "harbor@example.com" },
+              { "order": "K-2043", "customer": "Oskar Vale", "status": "Delivered", "delivery": "2026-03-12", "total": "$415", "product": "Cobalt star and cross, 9 boxes", "address": "7 Sample Court, Sampleville", "email": "oskar@example.com" },
+              { "order": "K-2042", "customer": "Mill Row Hotel", "status": "In production", "delivery": "2026-03-27", "total": "$8,960", "product": "Sea Green 10x10, 270 boxes", "address": "1 Sample Square, Sampleville", "email": "mill@example.com" },
+              { "order": "K-2041", "customer": "Petra Lind", "status": "Late", "delivery": "2026-03-14", "total": "$1,240", "product": "Chalk White hexagon, 36 boxes", "address": "52 Sample Road, Sampleville", "email": "petra@example.com" },
+              { "order": "K-2040", "customer": "Fig and Olive Cafe", "status": "Delivered", "delivery": "2026-03-10", "total": "$2,075", "product": "Terracotta plank, 61 boxes", "address": "20 Sample Street, Sampleville", "email": "fig@example.com" },
+              { "order": "K-2039", "customer": "Rowan Architects", "status": "Delivered", "delivery": "2026-03-09", "total": "$6,310", "product": "Sea Green 10x10, 190 boxes", "address": "9 Sample Avenue, Sampleville", "email": "rowan@example.com" },
+              { "order": "K-2038", "customer": "Ida Stone", "status": "Waiting for payment", "delivery": "2026-03-26", "total": "$380", "product": "Cobalt star and cross, 8 boxes", "address": "31 Sample Lane, Sampleville", "email": "ida@example.com" },
+              { "order": "K-2037", "customer": "Quayside Baths", "status": "Late", "delivery": "2026-03-13", "total": "$4,150", "product": "Sea Green 10x10, 125 boxes", "address": "66 Sample Road, Sampleville", "email": "quayside@example.com" },
+              { "order": "K-2036", "customer": "Marlow Interiors", "status": "Delivered", "delivery": "2026-03-06", "total": "$2,890", "product": "Chalk White hexagon, 84 boxes", "address": "12 Sample Court, Sampleville", "email": "marlow@example.com" },
+              { "order": "K-2035", "customer": "Emil Frost", "status": "Delivered", "delivery": "2026-03-05", "total": "$295", "product": "Terracotta plank, 8 boxes", "address": "5 Sample Street, Sampleville", "email": "emil@example.com" }
+            ] }
+        ]
+      },
+      {
+        "id": "stock", "label": "Stock", "icon": "box", "group": "Workshop", "title": "Stock", "text": "Finished tiles and materials in the warehouse.",
+        "blocks": [
+          { "type": "table", "title": "Finished tiles", "size": "two-thirds", "per_page": 6,
+            "columns": [{ "key": "tile", "label": "Tile" }, { "key": "state", "label": "State", "type": "status" }, { "key": "boxes", "label": "Boxes", "type": "number" }, { "key": "level", "label": "Level", "type": "progress" }, { "key": "shelf", "label": "Shelf", "hidden": true }],
+            "tones": { "Enough": "good", "Low": "warn", "Out": "bad" },
+            "rows": [
+              { "tile": "Sea Green 10x10", "state": "Enough", "boxes": 420, "level": 84, "shelf": "A-1" }, { "tile": "Chalk White hexagon", "state": "Enough", "boxes": 310, "level": 62, "shelf": "A-3" }, { "tile": "Terracotta plank", "state": "Low", "boxes": 74, "level": 18, "shelf": "B-2" },
+              { "tile": "Cobalt star and cross", "state": "Out", "boxes": 0, "level": 0, "shelf": "B-4" }, { "tile": "Ink Black square", "state": "Enough", "boxes": 205, "level": 51, "shelf": "C-1" }, { "tile": "Sand Beige plank", "state": "Low", "boxes": 48, "level": 12, "shelf": "C-2" }, { "tile": "Moss Green border", "state": "Enough", "boxes": 160, "level": 70, "shelf": "C-5" }
+            ] },
+          { "type": "ranking", "title": "Materials left", "text": "Percentage of the usual purchase.", "items": [{ "label": "White clay", "value": 71, "display": "71 %" }, { "label": "Red clay", "value": 58, "display": "58 %" }, { "label": "Clear glaze", "value": 44, "display": "44 %" }, { "label": "Cobalt glaze", "value": 9, "display": "9 %", "note": "Next delivery on March 19" }] },
+          { "type": "chart", "title": "Boxes made and sold", "kind": "bar", "size": "full", "ranges": [{ "label": "8 weeks", "labels": ["W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11"], "series": [{ "name": "Made", "values": [310, 340, 295, 360, 380, 350, 410, 395] }, { "name": "Sold", "values": [280, 325, 330, 310, 365, 390, 372, 402] }] }] }
+        ]
+      },
+      {
+        "id": "production", "label": "Production", "icon": "board", "group": "Workshop", "title": "Production", "text": "Drag a card, or use its arrows, when a batch changes stage.",
+        "blocks": [
+          { "type": "board", "title": "Batches in progress", "columns": [
+            { "title": "To press", "cards": [{ "title": "Terracotta plank, 160 boxes", "text": "Order K-2044", "tag": "Due Thursday", "tone": "warn", "person": "Tomas" }, { "title": "Sand Beige plank, 90 boxes", "text": "For stock", "person": "Iris" }] },
+            { "title": "Drying", "cards": [{ "title": "Sea Green 10x10, 270 boxes", "text": "Order K-2042", "person": "Iris", "date": "Day 2 of 3" }] },
+            { "title": "Glazing", "cards": [{ "title": "Chalk White hexagon, 36 boxes", "text": "Order K-2041", "tag": "Late", "tone": "bad", "person": "Bruno" }, { "title": "Sea Green 10x10, 96 boxes", "text": "Order K-2046", "person": "Iris" }] },
+            { "title": "Firing", "cards": [{ "title": "Moss Green border, 60 boxes", "text": "Kiln 2, 1,040 degrees", "tag": "Ends at 16:00", "tone": "info", "person": "Bruno" }] }
+          ] }
+        ]
+      },
+      {
+        "id": "calendar", "label": "Calendar", "icon": "calendar", "group": "Planning", "title": "Calendar", "text": "Deliveries, firings and visits.",
+        "blocks": [
+          { "type": "calendar", "title": "This month", "month": "2026-03", "events": [
+            { "day": 3, "title": "Firing, kiln 1", "tone": "info" }, { "day": 5, "title": "Delivery K-2035", "tone": "good" }, { "day": 9, "title": "Delivery K-2039", "tone": "good" }, { "day": 12, "title": "Firing, kiln 2", "tone": "info" }, { "day": 14, "title": "K-2041 was due", "tone": "bad" },
+            { "day": 17, "time": "10:00", "title": "Visit: Mill Row", "tone": "warn" }, { "day": 19, "title": "Delivery K-2044", "tone": "good" }, { "day": 19, "title": "Glaze arrives", "tone": "info" }, { "day": 20, "title": "Delivery K-2046", "tone": "good" }, { "day": 24, "time": "15:30", "title": "Kiln 1 service", "tone": "warn" }, { "day": 27, "title": "Delivery K-2042", "tone": "good" }
+          ] },
+          { "type": "activity", "title": "Next days", "items": [
+            { "text": "*Visit from Mill Row Hotel* to approve the green", "time": "Tuesday, 10:00", "icon": "users", "tone": "warn" }, { "text": "*Harbor Kitchens* picks up 160 boxes", "time": "Thursday, 09:00", "icon": "truck", "tone": "good" }, { "text": "*Cobalt glaze* arrives, 40 kg", "time": "Thursday, 12:00", "icon": "box" }
+          ] }
+        ]
+      },
+      {
+        "id": "messages", "label": "Messages", "icon": "chat", "group": "Planning", "badge": "2", "title": "Messages", "text": "Conversations with customers and suppliers.",
+        "blocks": [
+          { "type": "inbox", "title": "Conversations", "threads": [
+            { "name": "Petra Lind", "subject": "When will K-2041 arrive?", "time": "09:12", "unread": true, "messages": [{ "text": "Hello, the tiler comes on Wednesday and the tiles were due on Saturday. Do you have a new date?", "time": "09:12" }, { "text": "Hello Petra. Your batch is being glazed today and fires tonight. I will confirm the date this afternoon.", "time": "09:30", "mine": true }, { "text": "Thank you. If it helps, I can pick up half of the boxes first.", "time": "09:41" }] },
+            { "name": "Mill Row Hotel", "subject": "Visit on Tuesday", "time": "08:50", "unread": true, "messages": [{ "text": "Two of us will come on Tuesday at 10:00 to see the green under daylight. Can you have three samples ready?", "time": "08:50" }] },
+            { "name": "Glaze supplier", "subject": "Cobalt, 40 kg", "time": "Mon", "messages": [{ "text": "Your cobalt leaves our warehouse on Wednesday and arrives on Thursday at noon.", "time": "Monday" }, { "text": "Perfect, somebody will be at the gate.", "time": "Monday", "mine": true }] },
+            { "name": "Rowan Architects", "subject": "Photos of the finished bath", "time": "Fri", "messages": [{ "text": "The bath is finished and it looks great. We can send you photos if you want to use them.", "time": "Friday" }] }
+          ] }
+        ]
+      },
+      {
+        "id": "settings", "label": "Settings", "icon": "settings", "group": "Planning", "title": "Settings", "text": "Workshop details, notices and connections.",
+        "blocks": [
+          { "type": "form", "title": "Workshop", "button": "Save changes", "sections": [
+            { "title": "Contact details", "text": "They appear on quotes and delivery notes.", "fields": [{ "name": "name", "label": "Name of the workshop", "value": "Kilnhouse" }, { "name": "email", "label": "Email", "type": "email", "value": "hello@example.com" }, { "name": "currency", "label": "Currency", "type": "select", "options": ["US dollar", "Euro", "Pound sterling"], "value": "US dollar" }] },
+            { "title": "Notices", "text": "Choose what is worth an interruption.", "fields": [{ "name": "late", "label": "Late orders", "type": "toggle", "value": true, "hint": "As soon as the delivery date passes" }, { "name": "stock", "label": "Low stock", "type": "toggle", "value": true, "hint": "When a tile falls below 20 %" }, { "name": "weekly", "label": "Weekly summary", "type": "toggle", "hint": "Every Monday at 08:00" }] }
+          ] },
+          { "type": "empty", "icon": "link", "title": "No connected shops yet", "text": "Connect an online shop and its orders will appear in the list with the rest.", "link": { "label": "See the available shops", "href": "https://example.com/shops" } }
+        ]
+      }
+    ]
+  }
+}
