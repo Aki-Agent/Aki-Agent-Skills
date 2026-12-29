@@ -1,0 +1,15 @@
+{
+  "layout": "product",
+  "look": "Retro packaging: sun rays turning behind the product, tall condensed letters and a rotating stamp",
+  "best_for": "Food, drinks, coffee, sauces, sweets, toys, anything sold in a fun package",
+  "colors": {
+    "primary": "#E2401B",
+    "secondary": "#FFC53A",
+    "tertiary": "#FFF3DC"
+  },
+  "fonts": [
+    "big-shoulders",
+    "figtree"
+  ],
+  "background": "rays"
+}

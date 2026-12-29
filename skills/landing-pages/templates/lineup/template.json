@@ -1,0 +1,13 @@
+{
+  "layout": "event",
+  "look": "Programme poster: the date as the largest element beside the title, a facts bar, sessions as a wide ruled list",
+  "best_for": "Conferences, meetups, festivals, community days",
+  "colors": {
+    "primary": "#2D22A6",
+    "secondary": "#FF8266",
+    "tertiary": "#F4F4FA"
+  },
+  "fonts": [
+    "space-grotesk"
+  ]
+}

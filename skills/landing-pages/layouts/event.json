@@ -1,0 +1,76 @@
+{
+  "name": "event",
+  "goal": "Get a visitor to register or buy a ticket before a date",
+  "use_when": "Conferences, workshops, courses with a start date, webinars, concerts, openings",
+  "required": ["hero", "agenda", "tickets"],
+  "notes": [
+    "Order of the argument: what, when and where -> who it is for -> who speaks -> program -> tickets -> how to get there -> doubts.",
+    "hero.date, hero.time and hero.place are always visible in the first screen. Write the date with the month as a word.",
+    "Speakers must be confirmed people. Without speakers, delete the section.",
+    "For an online event delete venue and write \"Online\" in hero.place.",
+    "Section ids for nav links: #about #speakers #agenda #tickets #venue #faq"
+  ],
+  "fields": {
+    "hero": { "eyebrow": "max:44", "title": "req max:52", "text": "req max:180", "date": "req max:24", "time": "max:28", "place": "req max:44", "cta": "req @link", "cta2": "@link", "note": "max:80", "image": "@image" },
+    "about": { "title": "req max:70", "text": "req max:360", "points": "list:0-4", "points[]": "req max:80" },
+    "speakers": { "title": "req max:60", "text": "max:160", "items": "req list:1-8", "items[]": { "name": "req max:32", "role": "max:56", "topic": "max:80", "image": "@image" } },
+    "agenda": { "title": "req max:60", "text": "max:160", "items": "req list:3-10", "items[]": { "time": "req max:12", "title": "req max:64", "text": "max:140", "who": "max:44" } },
+    "tickets": { "title": "req max:60", "text": "max:160", "plans": "req list:1-3", "plans[]": { "name": "req max:24", "price": "req max:12", "period": "max:36", "text": "max:90", "points": "req list:1-6", "points[]": "req max:60", "cta": "req @link", "featured": "free", "badge": "max:20" } },
+    "venue": { "title": "req max:60", "text": "max:220", "address": "req max:90", "link": "@link", "image": "@image" },
+    "faq": { "title": "req max:60 generic", "items": "req list:3-8", "items[]": { "q": "req max:90", "a": "req max:360" } }
+  },
+  "sample": {
+    "meta": { "title": "Small Kitchens 2031: one day for restaurant owners", "description": "A one-day conference on running a restaurant with fewer than forty seats. Four talks, a workshop and lunch at shared tables." },
+    "brand": { "name": "Small Kitchens" },
+    "nav": [{ "label": "Speakers", "href": "#speakers" }, { "label": "Program", "href": "#agenda" }, { "label": "Tickets", "href": "#tickets" }, { "label": "Venue", "href": "#venue" }],
+    "hero": {
+      "eyebrow": "A conference for restaurant owners",
+      "title": "One day for kitchens *under forty seats*",
+      "text": "Owners of small restaurants open their books and explain what works: menus, suppliers, shifts and prices.",
+      "date": "14 March 2031", "time": "9 am to 7 pm", "place": "Old Market Hall, Sampleville",
+      "cta": { "label": "Get a ticket", "href": "#tickets" },
+      "cta2": { "label": "See the program", "href": "#agenda" },
+      "note": "240 places. Lunch included."
+    },
+    "about": { "title": "For people who cook, serve and do the accounts", "text": "Most advice for restaurants is written for groups with ten locations. This day is for the other ones: a small team, one kitchen and a landlord. Every speaker runs a place like yours and brings real numbers.", "points": ["Talks of 30 minutes, questions of 15", "A template to cost your own menu", "Tables by city at lunch"] },
+    "speakers": {
+      "title": "Four owners, four open books",
+      "items": [
+        { "name": "Speaker One", "role": "Owner, Example Bistro", "topic": "A menu with nine dishes" },
+        { "name": "Speaker Two", "role": "Chef, Example Canteen", "topic": "Buying from five farms" },
+        { "name": "Speaker Three", "role": "Owner, Example Noodle Bar", "topic": "Four-day weeks for the team" },
+        { "name": "Speaker Four", "role": "Partner, Example Bakery", "topic": "When to raise your prices" }
+      ]
+    },
+    "agenda": {
+      "title": "Program",
+      "text": "The hall opens at 8:30 with coffee.",
+      "items": [
+        { "time": "9:00", "title": "A menu with nine dishes", "text": "Why cutting half the menu raised the margin, and which dishes came back.", "who": "Speaker One" },
+        { "time": "10:00", "title": "Buying from five farms", "text": "Contracts, deliveries and what to do when the tomatoes do not arrive.", "who": "Speaker Two" },
+        { "time": "11:30", "title": "Workshop: cost one dish", "text": "Bring a recipe. You leave with its real cost and a price." },
+        { "time": "13:00", "title": "Lunch at shared tables" },
+        { "time": "14:30", "title": "Four-day weeks for the team", "text": "The schedule, the wages and the months that did not work.", "who": "Speaker Three" },
+        { "time": "16:00", "title": "When to raise your prices", "text": "How to announce it and what happened to the regulars.", "who": "Speaker Four" }
+      ]
+    },
+    "tickets": {
+      "title": "Tickets",
+      "text": "You can change the name on a ticket until the day before.",
+      "plans": [
+        { "name": "One person", "price": "$120", "period": "until 31 January, then $150", "points": ["All talks and the workshop", "Lunch and coffee", "Recordings and templates"], "cta": { "label": "Buy one ticket", "href": "https://example.com/ticket" } },
+        { "name": "Kitchen team", "price": "$300", "period": "for three people", "points": ["Three full tickets", "A reserved table at lunch", "30 minutes with a speaker"], "cta": { "label": "Buy a team ticket", "href": "https://example.com/team" }, "featured": true, "badge": "Three for less" }
+      ]
+    },
+    "venue": { "title": "Old Market Hall", "text": "A covered market from 1911, five minutes on foot from the central station. Step-free access from the east door.", "address": "1 Sample Square, Sampleville", "link": { "label": "Open the map", "href": "https://example.com/map" } },
+    "faq": {
+      "title": "Questions",
+      "items": [
+        { "q": "Can I get a refund?", "a": "Yes, the full amount until 14 February. After that you can give the ticket to someone else." },
+        { "q": "Will the talks be recorded?", "a": "Yes. Everyone with a ticket receives the recordings and slides a week later." },
+        { "q": "Is the food suitable for allergies?", "a": "Tell us when you buy the ticket. The kitchen prepares a separate plate with your name." }
+      ]
+    },
+    "footer": { "note": "Small Kitchens is a fictional event used as sample content.", "links": [{ "label": "Code of conduct", "href": "https://example.com/conduct" }, { "label": "Privacy", "href": "https://example.com/privacy" }] }
+  }
+}

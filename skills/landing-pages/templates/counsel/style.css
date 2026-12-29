@@ -1,0 +1,42 @@
+:root{--display:"Fraunces",Georgia,serif;--body:"Figtree",system-ui,sans-serif;--r:2px;--btn-r:2px;--wide:1140px;--h1:clamp(2.5rem,1.3rem + 4.8vw,5.1rem)}
+h1,h2{font-weight:400;letter-spacing:-.03em}
+h3{font-weight:500;font-size:clamp(1.3rem,1.2rem + .5vw,1.6rem)}
+em{font-style:italic}
+.brand{font-weight:500;font-size:1.45rem}
+.hero .wrap{display:grid;gap:clamp(36px,5vw,64px);padding-block:clamp(48px,8vw,120px)}
+.hero h1{max-width:15ch}
+.hero .side{display:grid;gap:24px;justify-items:start}
+.hero .photo{position:relative;overflow:hidden;aspect-ratio:21/9;background:var(--deep-card)}
+.hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eyebrow{color:var(--secondary-ink);font-weight:500}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:26px var(--gap);padding-block:clamp(32px,4vw,52px);border-bottom:1px solid var(--line)}
+.trust b{display:block;font:400 2.7rem/1 var(--display);letter-spacing:-.03em}
+.trust span{display:block;margin-top:8px;color:var(--muted);max-width:28ch}
+.duo{display:grid;gap:clamp(24px,5vw,96px)}
+.duo .head{margin:0}
+.areas li{display:grid;gap:8px;padding:28px 0;border-top:1px solid var(--line)}
+.areas li:first-child{padding-top:0;border:0}
+.areas p{color:var(--muted);max-width:56ch}
+.areas b{font-weight:600;color:var(--secondary-ink)}
+.how{border-block:1px solid var(--line)}
+.how ol{display:grid;gap:clamp(28px,4vw,56px)}
+.how li{display:grid;gap:12px;align-content:start}
+.how li b{font:italic 400 2.6rem/1 var(--display);color:var(--secondary-ink)}
+.how li p{color:var(--muted)}
+.about .txt{display:grid;gap:26px;align-content:start}
+.about .txt>p:first-child{font:400 clamp(1.25rem,1.1rem + .8vw,1.65rem)/1.5 var(--display)}
+.about .frame{aspect-ratio:4/5;max-width:300px;margin-top:32px}
+.sign b,.revs b,.revs .note{display:block}
+.revs{display:grid;gap:clamp(36px,5vw,64px)}
+.revs blockquote{font:italic 400 clamp(1.2rem,1.1rem + .5vw,1.45rem)/1.5 var(--display)}
+.revs li{display:grid;align-content:space-between;gap:22px}
+.faq summary{font:500 1.22rem/1.35 var(--display)}
+.call .txt{display:grid;gap:24px;align-content:start}
+.call h2{font-size:clamp(2.2rem,1.5rem + 3vw,3.9rem)}
+.sec{--sec:clamp(72px,9vw,128px)}
+@media(min-width:900px){
+.hero .side{grid-template-columns:1fr auto;align-items:end;gap:20px 64px}.hero .side .note{grid-column:2}
+.duo{grid-template-columns:.7fr 1fr}
+.how ol,.revs{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.call{grid-template-columns:1fr .85fr}
+}

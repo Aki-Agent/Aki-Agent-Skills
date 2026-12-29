@@ -1,0 +1,15 @@
+{
+  "layout": "service",
+  "look": "Contour lines of a map drifting behind a tall serif, soft curved edges between earth-colored sections",
+  "best_for": "Landscaping, architecture, guides, retreats, farms, sustainable building",
+  "colors": {
+    "primary": "#2E5339",
+    "secondary": "#D9753B",
+    "tertiary": "#F3EEE2"
+  },
+  "fonts": [
+    "instrument-serif",
+    "figtree"
+  ],
+  "background": "contours"
+}

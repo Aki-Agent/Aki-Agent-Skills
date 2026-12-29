@@ -1,0 +1,15 @@
+{
+  "layout": "software",
+  "look": "Night sky: wide rounded lettering, planets turning around the product and features set on orbit lines",
+  "best_for": "Platforms, integrations, AI and data tools that connect many things",
+  "colors": {
+    "primary": "#C6F24E",
+    "secondary": "#FF7A59",
+    "tertiary": "#10162B"
+  },
+  "fonts": [
+    "unbounded",
+    "figtree"
+  ],
+  "background": "orbits"
+}

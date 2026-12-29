@@ -1,0 +1,13 @@
+{
+  "layout": "product",
+  "look": "The product stands in the middle of a colored field, headline on one side and price on the other",
+  "best_for": "Objects with a strong silhouette: homeware, cosmetics, bottles, gadgets. Best with a transparent PNG",
+  "colors": {
+    "primary": "#7A1F3D",
+    "secondary": "#F5B3BF",
+    "tertiary": "#FFF8F9"
+  },
+  "fonts": [
+    "bricolage-grotesque"
+  ]
+}

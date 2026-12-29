@@ -1,0 +1,15 @@
+{
+  "layout": "software",
+  "look": "Wall of geometric tiles that turn, thick outlines and flat blocks of color like a modernist poster",
+  "best_for": "Creative, education and design tools; products with a playful, confident brand",
+  "colors": {
+    "primary": "#1F3FD6",
+    "secondary": "#FFB61D",
+    "tertiary": "#FBF4E6"
+  },
+  "fonts": [
+    "syne",
+    "figtree"
+  ],
+  "background": "tiles"
+}

@@ -19,6 +19,8 @@ document-ocr-output/
 presentation-output/
 video-output/
 social-output/
+landing-output/
+landing-gallery/
 *.mp4
 *.pdf
 *.pptx

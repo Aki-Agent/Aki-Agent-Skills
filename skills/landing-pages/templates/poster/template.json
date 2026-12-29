@@ -1,0 +1,13 @@
+{
+  "layout": "product",
+  "look": "Street poster: expanded black lettering across the full width, one loud color, specifications as oversized figures",
+  "best_for": "Sport, audio, tools, drinks, streetwear, limited editions",
+  "colors": {
+    "primary": "#FF5B1F",
+    "secondary": "#15171B",
+    "tertiary": "#E6E8EB"
+  },
+  "fonts": [
+    "archivo"
+  ]
+}

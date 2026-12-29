@@ -1,0 +1,50 @@
+:root{--display:"Syne",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif;--r:0px;--btn-r:0px;--b:2px solid var(--ink);--h1:clamp(2.1rem,1.35rem + 2.5vw,3.7rem)}
+h1,h2{font-weight:800;letter-spacing:-.045em;line-height:1}
+h3{font-weight:700}
+.brand{font-weight:800}
+.nav{border-bottom:var(--b)}
+.hero,.end{display:grid;grid-template-columns:minmax(0,1fr);border-bottom:var(--b)}
+.hero .copy,.end .copy{display:grid;gap:24px;align-content:center;padding:clamp(36px,5vw,72px) var(--gutter)}
+.eyebrow{font-weight:700;color:var(--primary-ink)}
+.wall{position:relative;min-height:clamp(240px,46vw,340px);border-top:var(--b);display:grid;place-items:center;padding:clamp(20px,4vw,64px)}
+.wall .screen{width:100%;border:var(--b);box-shadow:none}
+.ticker{padding-block:20px;border-bottom:var(--b);font:700 clamp(1.15rem,1rem + .8vw,1.6rem)/1.2 var(--display);letter-spacing:-.02em}
+.ticker .orn{color:var(--primary-ink)}
+.blocks{display:grid;border:solid var(--ink);border-width:2px 0 0 2px}
+.blocks li{display:grid;gap:12px;align-content:start;padding:clamp(24px,2.8vw,40px);border:solid var(--ink);border-width:0 2px 2px 0;background:var(--card)}
+.blocks .ico{width:2.6rem;height:2.6rem;margin-bottom:clamp(12px,3vw,44px)}
+.blocks p{color:var(--muted)}
+.blocks li:nth-child(6n+1){background:var(--primary);color:var(--on-primary);--muted:var(--on-primary-muted)}
+.blocks li:nth-child(6n+5){background:var(--secondary);color:var(--on-secondary);--muted:var(--on-secondary)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:30px var(--gap);padding-block:clamp(40px,5vw,72px)}
+.stats b{display:block;font:800 clamp(2.5rem,2rem + 2vw,3.7rem)/1 var(--display);letter-spacing:-.06em}
+.stats span{display:block;margin-top:14px;max-width:26ch}
+.stop{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+.stop+.stop{margin-top:clamp(56px,7vw,104px)}
+.stop .txt{display:grid;gap:16px}
+.stop .orn{width:64px;height:64px;color:var(--primary-ink)}
+.stop h3{font-size:clamp(1.5rem,1.2rem + 1.3vw,2.2rem);line-height:1.1;letter-spacing:-.03em}
+.stop p{color:var(--muted)}
+.tray{padding:clamp(18px,4vw,56px);background:var(--secondary)}
+.stop:nth-of-type(even) .tray{background:var(--primary)}
+.tray .screen{border:var(--b);box-shadow:none}
+.how ol{display:grid;gap:36px var(--gap)}
+.how li{display:grid;gap:10px;align-content:start}
+.how b{font:800 clamp(4rem,3rem + 4vw,7rem)/1.05 var(--display);letter-spacing:-.07em;color:var(--secondary-ink)}
+.how p{color:var(--muted)}
+.say blockquote{font:700 clamp(1.5rem,1rem + 2.6vw,3.1rem)/1.12 var(--display);letter-spacing:-.035em;max-width:26ch;text-wrap:balance}
+.say figcaption{display:flex;align-items:center;gap:16px;margin-top:34px}
+.say .face{width:68px;height:68px;border-radius:0 50% 50% 50%}
+.say b,.say .note{display:block}
+.cost{background:var(--tint)}
+.plan{border:var(--b)}
+.plan.is-main{background:var(--secondary);color:var(--on-secondary);--ink:var(--on-secondary);--muted:var(--on-secondary);--primary-ink:var(--on-secondary);border-color:var(--ink)}
+.plan.is-main .badge{background:var(--primary);color:var(--on-primary)}
+.ask{display:grid;gap:clamp(12px,4vw,64px)}
+.end{border-top:var(--b)}
+.end h2{font-size:clamp(1.85rem,1.2rem + 3.6vw,4.2rem)}
+.end .wall{border-top:0;border-bottom:var(--b);min-height:200px}
+@media(min-width:700px){.blocks{grid-template-columns:repeat(6,1fr)}.blocks li{grid-column:span 2}.blocks li:first-child:nth-last-child(4),.blocks li:first-child:nth-last-child(4)~li,.blocks li:nth-child(4):nth-last-child(2),.blocks li:nth-child(5):last-child{grid-column:span 3}
+.how ol{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
+@media(min-width:900px){.hero,.end{grid-template-columns:1fr 1fr}.hero .copy,.end .copy{padding-left:max(var(--gutter),calc((100vw - var(--wide))/2));padding-right:clamp(28px,4vw,64px)}.hero{min-height:min(720px,calc(100vh - 170px))}.hero .wall{border-top:0;border-left:var(--b)}.end .wall{border-bottom:0;border-right:var(--b);min-height:460px}.end .copy{padding-left:clamp(28px,4vw,64px);padding-right:max(var(--gutter),calc((100vw - var(--wide))/2))}
+.stop{grid-template-columns:.7fr 1fr}.stop:nth-of-type(even) .txt{order:2}.ask{grid-template-columns:.7fr 1fr}}

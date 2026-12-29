@@ -1,0 +1,14 @@
+{
+  "layout": "product",
+  "look": "Printed catalog: tall photo against the edge, light condensed serif, captions, uneven gallery and a specification table",
+  "best_for": "Furniture, fashion, ceramics, food, books: things sold through photography and craft",
+  "colors": {
+    "primary": "#2F5240",
+    "secondary": "#DE8A3A",
+    "tertiary": "#E9EEE8"
+  },
+  "fonts": [
+    "instrument-serif",
+    "figtree"
+  ]
+}

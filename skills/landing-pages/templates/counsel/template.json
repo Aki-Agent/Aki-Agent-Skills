@@ -1,0 +1,14 @@
+{
+  "layout": "service",
+  "look": "Letter-like and restrained: large serif, a deep first screen without decoration, text set in columns with thin rules",
+  "best_for": "Law, accounting, consulting, architecture, private advice",
+  "colors": {
+    "primary": "#23395B",
+    "secondary": "#C58B3B",
+    "tertiary": "#EEF1F5"
+  },
+  "fonts": [
+    "fraunces",
+    "figtree"
+  ]
+}

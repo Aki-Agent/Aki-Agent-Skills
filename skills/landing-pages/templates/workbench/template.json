@@ -1,0 +1,14 @@
+{
+  "layout": "software",
+  "look": "Precise grid drawn with hairlines: split hero with the screen running off the right edge, features in ruled cells",
+  "best_for": "Technical, operational and B2B tools that must look dependable",
+  "colors": {
+    "primary": "#0E6B50",
+    "secondary": "#F4B63F",
+    "tertiary": "#F5F7F4"
+  },
+  "fonts": [
+    "space-grotesk",
+    "figtree"
+  ]
+}

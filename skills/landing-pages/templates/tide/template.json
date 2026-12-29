@@ -1,0 +1,15 @@
+{
+  "layout": "product",
+  "look": "Calm water: layered waves moving at the foot of the first screen, light wide letters and round image windows",
+  "best_for": "Skin care, wellness, perfume, bath, bedding, tea",
+  "colors": {
+    "primary": "#0F5C6E",
+    "secondary": "#F2B8A0",
+    "tertiary": "#EFF7F6"
+  },
+  "fonts": [
+    "syne",
+    "manrope"
+  ],
+  "background": "waves"
+}

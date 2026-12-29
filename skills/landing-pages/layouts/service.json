@@ -1,0 +1,89 @@
+{
+  "name": "service",
+  "goal": "Get a visitor to call, write or send the request form",
+  "use_when": "Trades, clinics, studios, law and consulting firms, repair shops, any business that sells a service and needs leads",
+  "required": ["hero", "services", "contact"],
+  "notes": [
+    "Order of the argument: what you solve and where -> why trust you -> services -> how it goes -> people -> reviews -> doubts -> contact.",
+    "Every call to action points to #contact or to a tel: link. Do not add a second goal.",
+    "form.action is the endpoint that receives the request. Without it the form does not send anything: ask the user for it.",
+    "form.fields[].type: text, email, tel, date, textarea or select (with options). Five fields or fewer.",
+    "reviews, trust and about need real people and real data. Delete them if the user has none.",
+    "Section ids for nav links: #services #how #about #reviews #faq #contact"
+  ],
+  "fields": {
+    "hero": { "eyebrow": "max:44", "title": "req max:64", "text": "req max:190", "cta": "req @link", "cta2": "@link", "note": "max:80", "image": "@image" },
+    "trust": { "items": "req list:2-4", "items[]": { "value": "req max:12", "label": "req max:48" } },
+    "services": { "title": "req max:70", "text": "max:190", "items": "req list:3-6", "items[]": { "icon": "icon", "title": "req max:40", "text": "req max:150", "price": "max:28" } },
+    "how": { "title": "req max:70", "items": "req list:3-4", "items[]": { "title": "req max:44", "text": "req max:140" } },
+    "about": { "title": "req max:70", "text": "req max:320", "points": "list:0-4", "points[]": "req max:70", "name": "max:40", "role": "max:60", "image": "@image" },
+    "reviews": { "title": "req max:60", "items": "req list:1-3", "items[]": { "text": "req max:220", "author": "req max:40", "role": "max:50", "rating": "free" } },
+    "faq": { "title": "req max:60 generic", "items": "req list:3-8", "items[]": { "q": "req max:90", "a": "req max:360" } },
+    "contact": { "title": "req max:60", "text": "max:180", "phone": "@link", "email": "@link", "address": "max:90", "hours": "max:90" },
+    "form": { "title": "max:50 generic", "action": "href", "fields": "req list:1-6", "fields[]": { "name": "req free", "label": "req max:32 generic", "type": "free", "optional": "free", "options": "list:0-10", "options[]": "req max:40" }, "button": "req max:28 generic", "note": "max:120" }
+  },
+  "sample": {
+    "meta": { "title": "Northgate Plumbing: repairs with a fixed price", "description": "Leaks, blocked drains and water heaters repaired by licensed plumbers. You approve a fixed price before any work starts." },
+    "brand": { "name": "Northgate" },
+    "nav": [{ "label": "Services", "href": "#services" }, { "label": "How it works", "href": "#how" }, { "label": "Reviews", "href": "#reviews" }, { "label": "Questions", "href": "#faq" }],
+    "hero": {
+      "eyebrow": "Plumbing repairs in Northgate",
+      "title": "Fixed today, at the *price we agreed*",
+      "text": "Tell us what is leaking. A licensed plumber confirms a two-hour window, looks at the problem and gives you one price before touching a tool.",
+      "cta": { "label": "Request a visit", "href": "#contact" },
+      "cta2": { "label": "Call 555 0142", "href": "tel:+15555550142" },
+      "note": "Monday to Saturday, 7 am to 8 pm"
+    },
+    "trust": { "items": [{ "value": "2 h", "label": "arrival window, confirmed by message" }, { "value": "18", "label": "years working in the same district" }, { "value": "12 mo", "label": "written guarantee on every repair" }] },
+    "services": {
+      "title": "What we fix most weeks",
+      "text": "If your problem is not here, describe it in the form. We tell you if we can help before sending anyone.",
+      "items": [
+        { "icon": "tool", "title": "Leaks and burst pipes", "text": "We find the leak, isolate it and replace the damaged section with the wall opened as little as possible.", "price": "From $90" },
+        { "icon": "refresh", "title": "Blocked drains", "text": "Kitchen, bathroom and yard drains cleared with a machine, then checked with a camera.", "price": "From $75" },
+        { "icon": "bolt", "title": "Water heaters", "text": "Repair, yearly service or replacement of gas and electric units, with the old one taken away.", "price": "From $120" },
+        { "icon": "leaf", "title": "Toilets and taps", "text": "Running cisterns, dripping taps and low pressure, usually solved in one visit.", "price": "From $60" }
+      ]
+    },
+    "how": {
+      "title": "What happens after you write",
+      "items": [
+        { "title": "We confirm a window", "text": "You get a message with the plumber's name and a two-hour arrival window." },
+        { "title": "You approve one price", "text": "Parts and labor included. If you say no, you only pay for the visit." },
+        { "title": "We fix it and clean up", "text": "You receive photos of the repair and the written guarantee." }
+      ]
+    },
+    "about": { "title": "The person who answers is the person who comes", "text": "Northgate is a team of four plumbers who live in the area. There is no call center: whoever picks up the phone knows the building you are talking about and will probably be the one at your door.", "points": ["Licensed and insured", "Parts for common repairs in the van", "Same price on Saturdays"], "name": "Sample Owner", "role": "Master plumber" },
+    "reviews": {
+      "title": "What neighbors say",
+      "items": [
+        { "text": "The kitchen was flooding at nine in the morning. By noon it was dry and the price was the one they had told me.", "author": "Sample Customer A", "role": "Water leak", "rating": 5 },
+        { "text": "They explained that the heater could be repaired instead of selling me a new one. Two years later it still works.", "author": "Sample Customer B", "role": "Water heater", "rating": 5 },
+        { "text": "They sent a photo of the blocked pipe before and after. I finally understood what the problem was.", "author": "Sample Customer C", "role": "Drain cleaning", "rating": 5 }
+      ]
+    },
+    "faq": {
+      "title": "Frequent questions",
+      "items": [
+        { "q": "How much does the visit cost?", "a": "The visit is $35 and is deducted from the repair if you go ahead." },
+        { "q": "Do you work on Sundays?", "a": "Only for emergencies with running water. Call the same number and we tell you who is on duty." },
+        { "q": "What does the guarantee cover?", "a": "Parts and labor of the repair we did, for twelve months. If it fails, we come back at no cost." },
+        { "q": "Can I pay by card?", "a": "Yes, by card, transfer or cash when the job is finished. You receive an invoice by email." }
+      ]
+    },
+    "contact": { "title": "Tell us what is happening", "text": "We answer within the hour during opening times.", "phone": { "label": "555 0142", "href": "tel:+15555550142" }, "email": { "label": "hello@example.com", "href": "mailto:hello@example.com" }, "address": "12 Sample Street, Northgate", "hours": "Monday to Saturday, 7 am to 8 pm" },
+    "form": {
+      "title": "Request a visit",
+      "action": "https://example.com/request",
+      "fields": [
+        { "name": "name", "label": "Name", "type": "text" },
+        { "name": "phone", "label": "Phone", "type": "tel" },
+        { "name": "service", "label": "What do you need?", "type": "select", "options": ["Leak or burst pipe", "Blocked drain", "Water heater", "Something else"] },
+        { "name": "details", "label": "Details", "type": "textarea", "optional": true }
+      ],
+      "button": "Request a visit",
+      "note": "We only use your phone number to arrange this visit."
+    },
+    "footer": { "note": "Northgate is a fictional business used as sample content.", "links": [{ "label": "Privacy", "href": "https://example.com/privacy" }] }
+  }
+}

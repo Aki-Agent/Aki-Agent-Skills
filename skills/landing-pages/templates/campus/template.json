@@ -1,0 +1,13 @@
+{
+  "layout": "event",
+  "look": "Course page: a registration card with date, time and place stays beside the text while the reader scrolls",
+  "best_for": "Workshops, courses, training, webinars, open days",
+  "colors": {
+    "primary": "#0B62A8",
+    "secondary": "#FFCE4B",
+    "tertiary": "#FFFFFF"
+  },
+  "fonts": [
+    "manrope"
+  ]
+}

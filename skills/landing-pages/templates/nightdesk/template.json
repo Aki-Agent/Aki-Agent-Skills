@@ -1,0 +1,13 @@
+{
+  "layout": "software",
+  "look": "Dark slate page, left-aligned headline over a full-width screen, features in a mosaic of unequal tiles",
+  "best_for": "Developer, creative and data products whose interface is dark",
+  "colors": {
+    "primary": "#8FB6FF",
+    "secondary": "#FFC78A",
+    "tertiary": "#191D26"
+  },
+  "fonts": [
+    "manrope"
+  ]
+}

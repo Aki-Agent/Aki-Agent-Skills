@@ -1,0 +1,13 @@
+{
+  "layout": "service",
+  "look": "Heavy wide lettering on a flat color field, photo cut into the corner, services as a price list",
+  "best_for": "Trades, repairs, moving, garages, cleaning: urgent jobs where the phone matters",
+  "colors": {
+    "primary": "#F6BE0A",
+    "secondary": "#1E2B37",
+    "tertiary": "#FFFFFF"
+  },
+  "fonts": [
+    "archivo"
+  ]
+}

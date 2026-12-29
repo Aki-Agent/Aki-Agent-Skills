@@ -1,0 +1,14 @@
+{
+  "layout": "software",
+  "look": "Saturated color field with a centered headline; the product screen crosses the edge into the page",
+  "best_for": "Launches and tools with one clear promise and a good screenshot",
+  "colors": {
+    "primary": "#F0563A",
+    "secondary": "#1C2A5E",
+    "tertiary": "#FFFFFF"
+  },
+  "fonts": [
+    "bricolage-grotesque",
+    "figtree"
+  ]
+}

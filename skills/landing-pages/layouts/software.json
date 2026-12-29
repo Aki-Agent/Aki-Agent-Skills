@@ -1,0 +1,85 @@
+{
+  "name": "software",
+  "goal": "Get a visitor to start a trial, create an account or book a demo",
+  "use_when": "SaaS, apps, online tools, plugins, any digital product with a signup",
+  "required": ["hero", "features", "final"],
+  "notes": [
+    "Order of the argument: what it does -> what it looks like -> how it works -> proof -> price -> doubts -> action.",
+    "hero.image and tour.items[].image are product screenshots, at least 1400 px wide. Without them a drawn screen is shown; replace it before publishing.",
+    "stats and quote need real data. Delete them if the user has none.",
+    "Section ids for nav links: #features #tour #how #pricing #faq #start"
+  ],
+  "fields": {
+    "hero": { "eyebrow": "max:44", "title": "req max:64", "text": "req max:190", "cta": "req @link", "cta2": "@link", "note": "max:80", "image": "@image" },
+    "stats": { "items": "req list:2-4", "items[]": { "value": "req max:9", "label": "req max:52" } },
+    "features": { "title": "req max:70", "text": "max:190", "items": "req list:3-6", "items[]": { "icon": "icon", "title": "req max:42", "text": "req max:150" } },
+    "tour": { "title": "max:70", "items": "req list:1-3", "items[]": { "title": "req max:60", "text": "req max:240", "points": "list:0-4", "points[]": "req max:64", "image": "@image" } },
+    "how": { "title": "req max:70", "items": "req list:3-4", "items[]": { "title": "req max:44", "text": "req max:140" } },
+    "quote": { "text": "req max:260", "author": "req max:40", "role": "max:60", "image": "@image" },
+    "pricing": { "title": "req max:70", "text": "max:160", "plans": "req list:1-3", "plans[]": { "name": "req max:20", "price": "req max:12", "period": "max:30", "text": "max:90", "points": "req list:2-7", "points[]": "req max:60", "cta": "req @link", "featured": "free", "badge": "max:20" } },
+    "faq": { "title": "req max:60 generic", "items": "req list:3-8", "items[]": { "q": "req max:90", "a": "req max:360" } },
+    "final": { "title": "req max:64", "text": "max:160", "cta": "req @link", "note": "max:80" }
+  },
+  "sample": {
+    "meta": { "title": "Tallyroom: stock counts that finish the same day", "description": "Count inventory from any phone, see differences as they appear and send the adjusted stock to your store system." },
+    "brand": { "name": "Tallyroom" },
+    "nav": [{ "label": "Features", "href": "#features" }, { "label": "How it works", "href": "#how" }, { "label": "Pricing", "href": "#pricing" }, { "label": "Questions", "href": "#faq" }],
+    "hero": {
+      "eyebrow": "Inventory counting for shops",
+      "title": "Count the whole store *before closing time*",
+      "text": "Your team scans shelves with their own phones. Tallyroom adds up the counts, flags what does not match and sends the corrected stock to your system.",
+      "cta": { "label": "Start a free count", "href": "#start" },
+      "cta2": { "label": "See how it works", "href": "#how" },
+      "note": "Free for 14 days. No card needed."
+    },
+    "stats": { "items": [{ "value": "3 h", "label": "to count a 2,000-item store with four people" }, { "value": "0", "label": "extra scanners to buy, phones are enough" }, { "value": "11", "label": "point-of-sale systems connected" }] },
+    "features": {
+      "title": "Built for the way a stockroom actually works",
+      "text": "People interrupt you, the signal drops and two people count the same shelf. Tallyroom expects all of that.",
+      "items": [
+        { "icon": "phone-screen", "title": "Scan with any phone", "text": "The camera reads barcodes in low light and beeps on every hit, so nobody has to look at the screen." },
+        { "icon": "refresh", "title": "Keeps counting offline", "text": "Counts are stored on the phone and sync when the signal returns. Nothing is counted twice." },
+        { "icon": "users", "title": "One zone per person", "text": "Split the floor into zones and see who is where. If two people overlap, both get a notice." },
+        { "icon": "chart", "title": "Differences as they appear", "text": "Compare each count with the expected stock and recount only the lines that look wrong." },
+        { "icon": "link", "title": "Sends stock to your system", "text": "Approve the adjustments once. Tallyroom writes them to your point of sale or exports a file." },
+        { "icon": "lock", "title": "A record of every change", "text": "Who counted, who approved and what changed, kept for as long as you need it." }
+      ]
+    },
+    "tour": {
+      "title": "From the first shelf to the final report",
+      "items": [
+        { "title": "Follow the floor live", "text": "Each zone fills in as your team moves. You see what is done, what is left and which lines need a second look.", "points": ["Progress by zone and by person", "Recounts assigned in one tap", "Works on a laptop or a tablet"] },
+        { "title": "Approve with the evidence in front of you", "text": "Every difference shows both counts, the last sale and the last delivery, so you can decide without walking back to the shelf.", "points": ["Largest differences first", "Notes and photos on each line"] }
+      ]
+    },
+    "how": {
+      "title": "Your first count, step by step",
+      "items": [
+        { "title": "Import your products", "text": "Upload a spreadsheet or connect your point of sale. Barcodes come along with the names." },
+        { "title": "Draw the zones", "text": "Name the aisles and the back room, then share a link with whoever is counting." },
+        { "title": "Scan and approve", "text": "Review the differences, approve them and the corrected stock is sent." }
+      ]
+    },
+    "quote": { "text": "We used to close on a Sunday to count. Now four of us do it on a Tuesday evening and the shop opens as usual the next morning.", "author": "Sample Customer", "role": "Owner, Example Hardware" },
+    "pricing": {
+      "title": "Pay per store, not per person",
+      "text": "Add as many people as you need on counting day.",
+      "plans": [
+        { "name": "Single", "price": "$29", "period": "per month", "text": "One store that counts a few times a year.", "points": ["1 store", "Unlimited people", "Spreadsheet export"], "cta": { "label": "Start with Single", "href": "#start" } },
+        { "name": "Chain", "price": "$79", "period": "per month", "text": "Several stores with one shared catalog.", "points": ["Up to 5 stores", "Point-of-sale connection", "Approval by role", "Change history"], "cta": { "label": "Start with Chain", "href": "#start" }, "featured": true, "badge": "Most stores" },
+        { "name": "Warehouse", "price": "$190", "period": "per month", "text": "Large sites with their own systems.", "points": ["Unlimited locations", "API access", "Onboarding session"], "cta": { "label": "Start with Warehouse", "href": "#start" } }
+      ]
+    },
+    "faq": {
+      "title": "Questions before you start",
+      "items": [
+        { "q": "Do we need barcode scanners?", "a": "No. The phone camera reads the usual retail barcodes. If you already own Bluetooth scanners, they work too." },
+        { "q": "What if a product has no barcode?", "a": "Search it by name or print a label from Tallyroom. You can also count it by hand and add a photo." },
+        { "q": "Can we stop halfway through a count?", "a": "Yes. Pause it and continue the next day. Sales made in between are subtracted from the result." },
+        { "q": "How do we cancel?", "a": "From the account page, at any time. You keep access until the end of the month and can export everything." }
+      ]
+    },
+    "final": { "title": "Try it on one aisle today", "text": "Import a spreadsheet, scan a shelf and see the differences in about ten minutes.", "cta": { "label": "Start a free count", "href": "https://example.com/signup" }, "note": "Free for 14 days. No card needed." },
+    "footer": { "note": "Tallyroom is a fictional product used as sample content.", "links": [{ "label": "Privacy", "href": "https://example.com/privacy" }, { "label": "Terms", "href": "https://example.com/terms" }] }
+  }
+}

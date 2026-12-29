@@ -1,0 +1,15 @@
+{
+  "layout": "event",
+  "look": "Paper cuts and confetti: zigzag edges, tickets with a stub, every session in its own color",
+  "best_for": "Community days, family events, fairs, anniversaries, school and neighborhood parties",
+  "colors": {
+    "primary": "#0A7F5A",
+    "secondary": "#FF8A3D",
+    "tertiary": "#FFFBF2"
+  },
+  "fonts": [
+    "unbounded",
+    "figtree"
+  ],
+  "background": "confetti"
+}

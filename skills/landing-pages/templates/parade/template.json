@@ -1,0 +1,14 @@
+{
+  "layout": "service",
+  "look": "Rounded lettering, blobs and scalloped edges, a rotating stamp and cheerful blocks of color",
+  "best_for": "Pets, children, bakeries, cleaning, party services, neighborhood shops",
+  "colors": {
+    "primary": "#7A3FF2",
+    "secondary": "#FFC93C",
+    "tertiary": "#FFF6EC"
+  },
+  "fonts": [
+    "fredoka"
+  ],
+  "background": "confetti"
+}

@@ -1,0 +1,15 @@
+{
+  "layout": "event",
+  "look": "Concert poster: stage lights sweeping, full-width condensed letters and bands of moving words",
+  "best_for": "Concerts, festivals, club nights, sport, premieres, street events",
+  "colors": {
+    "primary": "#FF4D8D",
+    "secondary": "#D6FF3F",
+    "tertiary": "#130F1E"
+  },
+  "fonts": [
+    "big-shoulders",
+    "manrope"
+  ],
+  "background": "beams"
+}

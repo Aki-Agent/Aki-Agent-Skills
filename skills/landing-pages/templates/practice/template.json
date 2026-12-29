@@ -1,0 +1,13 @@
+{
+  "layout": "service",
+  "look": "Calm and rounded: portrait in an arch, wide white space, services as soft panels, form beside the contact details",
+  "best_for": "Clinics, therapy, dentists, vets, beauty, wellness, childcare",
+  "colors": {
+    "primary": "#1D6A78",
+    "secondary": "#F7B79C",
+    "tertiary": "#F1F7F8"
+  },
+  "fonts": [
+    "figtree"
+  ]
+}
