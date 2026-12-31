@@ -1,0 +1,15 @@
+{
+  "layout": "launch",
+  "look": "A letter that just arrived: airmail edge, a turning postmark, snapshots pinned at an angle",
+  "best_for": "Books, newsletters, crafts, small brands where a person speaks",
+  "colors": {
+    "primary": "#B23A2E",
+    "secondary": "#2F5C9E",
+    "tertiary": "#EDF2F6"
+  },
+  "fonts": [
+    "young-serif",
+    "figtree"
+  ],
+  "background": "none"
+}

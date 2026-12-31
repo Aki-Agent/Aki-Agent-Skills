@@ -1,0 +1,15 @@
+{
+  "layout": "place",
+  "look": "Dim dining room: a glowing round window, very large italic serif and the menu read line by line like a letter",
+  "best_for": "Fine dining, wine and cocktail bars, small hotels, tasting rooms",
+  "colors": {
+    "primary": "#EFA860",
+    "secondary": "#C2604F",
+    "tertiary": "#15221E"
+  },
+  "fonts": [
+    "bodoni-moda",
+    "figtree"
+  ],
+  "background": "aurora"
+}

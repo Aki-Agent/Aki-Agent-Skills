@@ -142,9 +142,13 @@ function check(cfg, layout, pub, isSample) {
     if (rule === 'object' || rule.includes('@')) { if (typeof v !== 'object' || Array.isArray(v)) add('error', 'bad_type', p, 'Must be an object'); continue; }
     if (/(^| )(rows|map)( |$)/.test(rule)) { if (typeof v !== 'object') add('error', 'bad_type', p, 'Must be an object'); continue; }
     if (typeof v === 'object') { add('error', 'bad_type', p, 'Must be text'); continue; }
-    if (/(^| )number( |$)/.test(rule)) { if (typeof v !== 'number' || !Number.isFinite(v) || v < 0) add('error', 'bad_number', p, `Must be a number from 0 up, without quotes or symbols. Got ${JSON.stringify(v)}`); continue; }
+    if (/(^| )number( |$)/.test(rule)) { if (typeof v !== 'number' || !Number.isFinite(v) || v < 0) add('error', 'bad_number', p, `Must be a number from 0 up, without quotes or symbols. Got ${JSON.stringify(v)}`); else if (!isSample && !layout.view && at(layout.sample, p) === v) add('warning', 'sample_figure', p, `${v} is also the sample figure. Confirm that it is real`); continue; }
     const one = ruleArg(rule, 'one');
     if (one) { if (!one.split(',').includes(v)) add('error', 'bad_option', p, `"${v}" is not valid. Use: ${one.split(',').join(', ')}`); continue; }
+    if (/(^| )moment( |$)/.test(rule)) {
+      if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?(Z|[+-]\d\d:\d\d)$/.test(v) || Number.isNaN(Date.parse(v))) add('error', 'bad_date', p, `"${v}" must have date, time and time zone, as in 2031-03-14T09:00:00-03:00`);
+      else if (Date.parse(v) < Date.now()) add('error', 'past_date', p, `"${v}" has already passed. Ask for the new date or delete the section`);
+    }
     const s = String(v), max = +ruleArg(rule, 'max') || 0, len = s.replace(/\*/g, '').length;
     if (max && len > max) add(len > max * 1.35 ? 'error' : 'warning', 'too_long', p, `${len} characters, the design holds ${max}. Shorten it`);
     if (/(^| )href( |$)/.test(rule)) {
@@ -179,6 +183,8 @@ function check(cfg, layout, pub, isSample) {
     }
   };
   walk(cfg, '');
+  const shares = cfg.use && Array.isArray(cfg.use.items) && layout.fields.use ? cfg.use.items.reduce((t, x) => t + (x && x.percent), 0) : 100;
+  if (Math.abs(shares - 100) > 1) add('error', 'bad_sum', 'use.items', `The percentages add up to ${shares}, not 100`);
   if (cfg.form && none(cfg.form.action)) add('warning', 'form_without_action', 'form.action', 'The form does not send data anywhere. Tell the user and ask for the endpoint');
   if (!isSample && cfg.lang && !/^en/i.test(cfg.lang)) {
     const left = Object.entries(layout.view ? { ...UI, ...APP_UI } : UI).filter(([k, v]) => (!cfg.ui || none(cfg.ui[k]) || cfg.ui[k] === v) && !(k === 'menu' && cfg.ui && cfg.ui.menu));

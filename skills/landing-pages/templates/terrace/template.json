@@ -1,0 +1,15 @@
+{
+  "layout": "place",
+  "look": "Morning by the sea: three tall arches that move at different speeds, waves at their feet and one rounded card for each part of the menu",
+  "best_for": "Cafes, beach bars, guest houses, spas, brunch places",
+  "colors": {
+    "primary": "#BE4B2C",
+    "secondary": "#F6C95F",
+    "tertiary": "#EAF2FB"
+  },
+  "fonts": [
+    "bricolage-grotesque",
+    "figtree"
+  ],
+  "background": "waves"
+}

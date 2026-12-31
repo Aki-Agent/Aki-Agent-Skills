@@ -1,0 +1,15 @@
+{
+  "layout": "portfolio",
+  "look": "Stack of colored cards: each project covers the previous one as you scroll, pictures lean towards the pointer",
+  "best_for": "Illustrators, product and brand designers, small agencies with a playful voice",
+  "colors": {
+    "primary": "#2C2A72",
+    "secondary": "#FF8FC0",
+    "tertiary": "#EDF3DC"
+  },
+  "fonts": [
+    "syne",
+    "figtree"
+  ],
+  "background": "bubbles"
+}

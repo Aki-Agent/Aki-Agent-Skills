@@ -1,5 +1,5 @@
-// Shared visual library: moving backgrounds, dividers, ornaments, scenes, seal, ticker and reveal.
-// Everything is SVG and CSS in the brand colors, decorative (aria-hidden) and without client JavaScript.
+// Shared visual library: moving backgrounds, dividers, ornaments, scenes, seal, ticker, and the movements of the content.
+// Everything is SVG and CSS in the brand colors, and without client JavaScript. The drawings are decorative (aria-hidden).
 // The styles and the animations are in styles/visuals.css.
 
 const r1 = n => Math.round(n * 10) / 10;
@@ -68,6 +68,27 @@ const BACKDROPS = {
       return <svg key={i} viewBox="0 0 40 40" className={`bit-${i % 3}`} style={{ left: `${r1(x)}%`, top: `${r1(y)}%`, width: `${r1(s)}px`, animationDelay: `${-r1(rnd() * 12)}s`, animationDuration: `${r1(9 + rnd() * 9)}s` }}>{BITS[(i * 5 + Math.floor(rnd() * 3)) % 6]}</svg>;
     });
   },
+  stars: () => {
+    const rnd = seeded(19);
+    return (
+      <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+        <g className="sky">{times(110, i => { const x = r1(rnd() * 1320 - 60), y = r1(rnd() * 880 - 40), r = r1(0.9 + rnd() * rnd() * 3.4), tw = i % 3 === 0; return <circle key={i} className={tw ? 'tw' : undefined} style={tw ? { animationDelay: `${-r1(rnd() * 6)}s` } : undefined} cx={x} cy={y} r={r} />; })}</g>
+        <g className="sky-2">{times(7, i => <path key={i} className="tw" style={{ animationDelay: `${-i * 0.9}s` }} transform={`translate(${r1(60 + i * 172 + rnd() * 60)} ${r1(60 + rnd() * 620)}) scale(${r1(0.7 + rnd() * 0.9)})`} d="M0-16C1-5 5-1 16 0 5 1 1 5 0 16-1 5-5 1-16 0-5-1-1-5 0-16z" />)}</g>
+        <path className="comet" d="M0 0l190-62-184 74z" />
+      </svg>
+    );
+  },
+  bubbles: () => {
+    const rnd = seeded(63);
+    return times(22, i => <i key={i} style={{ left: `${r1(((i * 37) % 100) + rnd() * 4 - 4)}%`, width: `${r1(14 + rnd() * rnd() * 110)}px`, animationDuration: `${r1(15 + rnd() * 15)}s`, animationDelay: `${-r1(rnd() * 30)}s` }} />);
+  },
+  petals: () => {
+    const rnd = seeded(29);
+    return times(24, i => <svg key={i} viewBox="0 0 40 40" className={`petal-${i % 3}`} style={{ left: `${r1(((i * 41) % 100) + rnd() * 4 - 3)}%`, width: `${r1(16 + rnd() * 26)}px`, animationDuration: `${r1(16 + rnd() * 14)}s`, animationDelay: `${-r1(rnd() * 30)}s` }}><path d={i % 2 ? 'M20 2C34 12 36 28 20 38 4 28 6 12 20 2z' : 'M4 34C2 14 16 4 37 3 38 24 26 38 4 34z'} /></svg>);
+  },
+  halftone: () => <svg viewBox="0 0 1216 760" preserveAspectRatio="xMidYMid slice">{times(160, i => { const x = i % 16, y = Math.floor(i / 16); return <circle key={i} cx={38 + x * 76} cy={38 + y * 76} r="33" className={(x + y) % 5 === 0 ? 'alt' : undefined} style={{ animationDelay: `${-r1((Math.hypot(x - 11, (y - 4) * 1.2) * 0.75) % 9)}s` }} />; })}</svg>,
+  bars: () => times(28, i => <i key={i} style={{ animationDuration: `${r1(9 + ((i * 7) % 5) * 1.3)}s`, animationDelay: `${-r1((i * 2.7) % 9)}s` }} />),
+  stripes: () => <i />,
 };
 export const BACKDROP_NAMES = Object.keys(BACKDROPS);
 
@@ -87,6 +108,9 @@ const EDGES = {
   scallop: `M0 121V60${times(18, () => 'a40 40 0 0 1 80 0').join('')}V121Z`,
   zigzag: `M0 121V70${times(24, () => 'l30-50 30 50').join('')}V121Z`,
   steps: 'M0 121V90H240V60H480V30H720V0H960V30H1200V60H1440V121Z',
+  arches: `M0 121V0${times(12, () => 'a60 84 0 0 0 120 0').join('')}V121Z`,
+  drips: 'M0 121V34q40 0 40 30t34 30 34-30 40-30h52q36 0 36 22t30 22 30-22 36-22h88q44 0 44 38t36 38 36-38 44-38h70q34 0 34 18t28 18 28-18 34-18h110q42 0 42 34t34 34 34-34 42-34h72q36 0 36 24t30 24 30-24 36-24h94V121Z',
+  checks: `M0 121V80${times(18, () => 'h40v-40h40v40').join('')}V121Z${times(18, i => `M${i * 80} 0h40v40h-40z`).join('')}`,
   torn: 'M0 121V62l70-14 58 18 84-30 66 22 92-12 74 26 88-34 70 16 96-8 62 24 88-28 78 18 84-22 66 26 92-20 70 14 98-24 104 20V121Z',
 };
 // Last child of a section with position: relative. "to" is the background of the next section.
@@ -112,6 +136,11 @@ const ORNAMENTS = {
   half: <path d="M2 74a48 48 0 0 1 96 0z" />,
   drop: <path d="M50 3c20 26 32 40 32 58a32 32 0 0 1-64 0C18 43 30 29 50 3z" />,
   leaf: <path d="M8 92C4 40 34 8 94 6 96 62 64 96 18 84 34 62 48 48 66 34 44 44 24 62 8 92z" />,
+  heart: <path d="M50 91C20 70 4 52 4 31A24 24 0 0 1 50 22 24 24 0 0 1 96 31C96 52 80 70 50 91z" />,
+  moon: <path d="M66 5a46 46 0 1 0 29 58A38 38 0 0 1 66 5z" />,
+  eye: <path fillRule="evenodd" d="M2 50C20 22 80 22 98 50 80 78 20 78 2 50zm48-19a19 19 0 1 0 0 38 19 19 0 0 0 0-38zm0 11a8 8 0 1 1 0 16 8 8 0 0 1 0-16z" />,
+  sprig: <><path className="o-line" d="M50 98V26" /><path d="M50 30C38 22 40 8 50 2c10 6 12 20 0 28zM48 56C32 58 20 48 18 32c16-2 28 8 30 24zM52 56c16 2 28-8 30-24-16-2-28 8-30 24zM48 84C32 86 20 76 18 60c16-2 28 8 30 24zM52 84c16 2 28-8 30-24-16-2-28 8-30 24z" /></>,
+  checker: <path d="M2 2h24v24H2zM50 2h24v24H50zM26 26h24v24H26zM74 26h24v24H74zM2 50h24v24H2zM50 50h24v24H50zM26 74h24v24H26zM74 74h24v24H74z" />,
 };
 export const ORNAMENT_NAMES = Object.keys(ORNAMENTS);
 // motion: "spin", "sway", "float" or nothing. Size and place come from the className of the template.
@@ -144,9 +173,47 @@ export function Ticker({ words, ornament = 'spark', reverse = false }) {
   );
 }
 
-// The content rises a little when it enters the screen. Without support for scroll animations it is simply visible.
-export function Reveal({ as: Tag = 'div', className = '', children, ...rest }) {
-  return <Tag className={`reveal ${className}`} data-reveal="" {...rest}>{children}</Tag>;
+/* ---------- Movements of the content ---------- */
+// They follow the scroll and happen once. Without support for scroll animations, everything is simply visible and still.
+
+// The content comes in when it enters the screen. effect: "rise", "left", "right", "zoom", "wipe", "tilt" or "fade".
+// order: 0, 1, 2... makes the items of a row come in one after another.
+export function Reveal({ as: Tag = 'div', effect = 'rise', order = 0, className = '', style, children, ...rest }) {
+  return <Tag className={`reveal${effect === 'rise' ? '' : ` reveal-${effect}`} ${className}`} data-reveal="" style={order ? { ...style, '--o': order } : style} {...rest}>{children}</Tag>;
+}
+
+// Title whose words come in one after another, once. text accepts *emphasis* and line breaks, like rich().
+export function Words({ text }) {
+  let n = 0;
+  const split = (s, k) => s.split(/(\s+)/).map((w, i) => (/^\s*$/.test(w) ? w && ' ' : <span className="word" key={`${k}-${i}`} style={{ '--i': n++ }}>{w}</span>));
+  return <span className="words" data-words="">{String(text).split(/(\*[^*\n]+\*|\r?\n)/).map((part, i) => (/^\*.+\*$/.test(part) ? <em key={i}>{split(part.slice(1, -1), i)}</em> : /^\r?\n$/.test(part) ? <br key={i} /> : split(part, i)))}</span>;
+}
+
+// Moves a little slower or faster than the page. depth: -2 to 2. For drawings and pictures with free space around, never for text.
+export function Parallax({ depth = 1, className = '', children }) {
+  return <div className={`parallax ${className}`} data-reveal="" style={{ '--d': depth }}>{children}</div>;
+}
+
+// Line that draws itself while it enters the screen. Size and color come from its class.
+const TRACES = {
+  road: ['0 0 200 800', 'M100 0C100 90 20 110 20 200S180 310 180 400 20 510 20 600 100 710 100 800'],
+  line: ['0 0 800 20', 'M4 10H796'],
+  underline: ['0 0 400 40', 'M6 26C90 8 210 6 394 16 280 18 190 24 130 34'],
+  ring: ['0 0 400 160', 'M214 12C96 4 10 36 10 84s88 66 196 64 184-34 182-76S300 14 168 20'],
+  swirl: ['0 0 400 200', 'M4 150C70 30 190 20 196 96s-104 78-94 10S250 10 396 70'],
+};
+export function Trace({ kind = 'line', className = '' }) {
+  return <svg className={`trace trace-${kind} ${className}`} viewBox={TRACES[kind][0]} preserveAspectRatio={kind === 'swirl' ? undefined : 'none'} aria-hidden="true" data-reveal=""><path pathLength="1" d={TRACES[kind][1]} /></svg>;
+}
+
+// Row of pictures or cards that slides sideways without stopping. Put no links inside: they would run away from the pointer.
+export function Marquee({ children, reverse = false, className = '' }) {
+  return <div className={`marquee${reverse ? ' reverse' : ''} ${className}`} data-moves="" data-scroll=""><div><div>{children}</div><div aria-hidden="true">{children}</div></div></div>;
+}
+
+// Thin bar at the top of the window with the part of the page already read. For long pages.
+export function ReadBar() {
+  return <span className="read-bar" data-reveal="" aria-hidden="true" />;
 }
 
 /* ---------- Scenes: illustration for an image slot without a photo ---------- */
@@ -160,6 +227,13 @@ const SCENES = {
   plants: <><rect className="s-sky" width="800" height="800" /><circle className="s-b s-rise" cx="400" cy="330" r="190" /><g className="s-a s-sway"><path d="M400 640C300 520 280 340 400 190 520 340 500 520 400 640z" /></g><g className="s-a2"><path d="M390 640C240 620 150 500 150 360 290 380 390 490 390 640z" /><path d="M410 640c0-150 100-260 240-280 0 140-90 260-240 280z" /></g><path className="s-a" d="M280 620h240l-34 180H314z" /></>,
   home: <><rect className="s-sky" width="800" height="800" /><circle className="s-b s-rise" cx="620" cy="190" r="72" /><path className="s-a1" d="M0 620h800v180H0z" /><path className="s-a2" d="M200 380h400v300H200z" /><path className="s-a" d="M150 400l250-210 250 210h-70L400 250 220 400z" /><path className="s-page" d="M250 440h110v100H250zM440 440h110v100H440z" /><path className="s-b" d="M360 560h80v120h-80z" /><path className="s-line" d="M305 440v100M250 490h110M495 440v100M440 490h110" /></>,
   paws: <><rect className="s-sky" width="800" height="800" /><circle className="s-a1" cx="400" cy="420" r="300" /><path className="s-a" d="M220 800c0-160 60-250 180-250s180 90 180 250z" /><path className="s-a" d="M250 380c0-150 40-190 70-190 34 0 40 60 80 60s46-60 80-60c30 0 70 40 70 190 0 110-60 190-150 190S250 490 250 380z" /><g className="s-page"><circle cx="340" cy="390" r="19" /><circle cx="460" cy="390" r="19" /><path d="M364 452h72l-36 38z" /></g><path className="s-b" d="M290 560q110 56 220 0v36q-110 56-220 0z" /><circle className="s-b" cx="400" cy="636" r="24" /></>,
+  plate: <><rect className="s-sky" width="800" height="800" /><path className="s-a1" d="M0 0h130v800H0zM670 0h130v800H670z" /><circle className="s-a2" cx="400" cy="412" r="262" /><circle className="s-page" cx="400" cy="400" r="258" /><circle className="s-sky" cx="400" cy="400" r="182" /><path className="s-b" d="M268 430a134 134 0 0 1 250-88c-30 60-90 30-120 62s-60 60-130 26z" /><g className="s-a s-sway"><path d="M470 520c-60-10-90-60-70-120 56 10 88 60 70 120z" /><path d="M480 516c0-56 40-90 96-86-4 56-40 88-96 86z" /></g><g className="s-a2"><circle cx="330" cy="500" r="24" /><circle cx="384" cy="528" r="17" /><circle cx="318" cy="352" r="15" /></g><path className="s-line" d="M66 250v300M42 250v80q0 26 24 26t24-26v-80M734 550V250q-36 30-36 100t36 60" /></>,
+  shopfront: <><rect className="s-sky" width="800" height="800" /><path className="s-a1" d="M90 130h620v600H90z" /><path className="s-a" d="M70 90h660v60H70zM150 400h270v240H150zM490 400h160v330H490z" /><path className="s-page" d="M166 416h238v208H166zM508 418h124v150H508z" /><path className="s-b" d="M100 250h600v60a43 43 0 0 1-86 0 43 43 0 0 1-86 0 43 43 0 0 1-85 0 43 43 0 0 1-86 0 43 43 0 0 1-86 0 43 43 0 0 1-85 0 43 43 0 0 1-86 0z" /><path className="s-page" d="M186 250h85v60a43 43 0 0 1-85 0zM357 250h86v60a43 43 0 0 1-86 0zM528 250h86v60a43 43 0 0 1-86 0z" /><g className="s-a2"><path d="M190 624v-70h44v70zM256 624v-104h40v104zM318 624v-54h60v54z" /></g><path className="s-a2" d="M0 730h800v70H0z" /><g className="s-b s-sway"><circle cx="112" cy="600" r="46" /><circle cx="70" cy="630" r="34" /></g><path className="s-a" d="M60 660h100l-14 70H74z" /></>,
+  frames: <><rect className="s-sky" width="800" height="800" /><path className="s-a1" d="M0 640h800v160H0z" /><path className="s-a" d="M90 110h260v340H90zM400 200h180v180H400zM620 110h110v150H620zM620 300h110v150H620z" /><path className="s-page" d="M108 128h224v304H108zM416 216h148v148H416zM634 124h82v122h-82zM634 314h82v122h-82z" /><circle className="s-b" cx="220" cy="240" r="66" /><path className="s-a2" d="M108 432V340q70-60 130-10t94-20v122z" /><path className="s-b" d="M416 364l74-100 74 100z" /><path className="s-a2" d="M634 246l82-122v122zM675 330a44 44 0 0 1 0 90z" /><path className="s-a" d="M250 620h300v26H250zM280 646h24v84h-24zM496 646h24v84h-24z" /></>,
+  shore: <><rect className="s-sky" width="800" height="800" /><circle className="s-b s-rise" cx="400" cy="300" r="130" /><path className="s-a1" d="M0 400h800v400H0z" /><g className="s-sway"><path className="s-a" d="M470 480h180l-34 48H500z" /><path className="s-page" d="M556 250v210h-90z" /><path className="s-a2" d="M568 290v170h66z" /></g><path className="s-a2" d="M0 530q100-44 200 0t200 0 200 0 200 0v270H0z" /><path className="s-a" d="M0 620q100-44 200 0t200 0 200 0 200 0v180H0z" /><path className="s-page" d="M0 740c180-60 420-40 800 10v50H0z" /></>,
+  crowd: <><rect className="s-sky" width="800" height="800" /><circle className="s-b s-rise" cx="400" cy="250" r="150" /><g className="s-a1"><circle cx="150" cy="370" r="58" /><path d="M50 800V540a100 100 0 0 1 200 0v260z" /><circle cx="650" cy="370" r="58" /><path d="M550 800V540a100 100 0 0 1 200 0v260z" /></g><g className="s-a2"><circle cx="290" cy="400" r="64" /><path d="M180 800V590a110 110 0 0 1 220 0v210z" /><circle cx="530" cy="420" r="62" /><path d="M420 800V600a110 110 0 0 1 220 0v200z" /></g><path className="s-a" d="M296 800V660a108 108 0 0 1 60-96L300 420l40-18 62 140 74-128 38 22-64 134a108 108 0 0 1 60 96v134z" /><circle className="s-a" cx="406" cy="478" r="62" /></>,
+  parcel: <><rect className="s-sky" width="800" height="800" /><ellipse className="s-a1" cx="400" cy="676" rx="300" ry="50" /><path className="s-a" d="M190 360h420v310H190z" /><path className="s-a2" d="M190 360h420l-30 60H220z" /><path className="s-b" d="M366 360h68v310h-68z" /><g className="s-rise"><path className="s-a" d="M164 280h472v90H164z" /><path className="s-b" d="M366 280h68v90h-68zM400 280c-90 10-170-20-160-74 10-50 120-40 160 74zM400 280c90 10 170-20 160-74-10-50-120-40-160 74z" /></g><g className="s-page"><path d="M120 200l10 26 26 10-26 10-10 26-10-26-26-10 26-10zM670 140l12 32 32 12-32 12-12 32-12-32-32-12 32-12z" /></g></>,
+  lens: <><rect className="s-a" width="800" height="800" /><circle className="s-a2" cx="400" cy="400" r="330" /><circle className="s-a1" cx="400" cy="400" r="270" /><g className="s-turn"><circle className="s-a" cx="400" cy="400" r="226" />{times(6, i => <path key={i} className={i % 2 ? 's-a2' : 's-b'} transform={`rotate(${i * 60} 400 400)`} d="M400 174A226 226 0 0 1 596 287L456 368 400 336z" />)}<path className="s-page" d="M400 336l56 32v64l-56 32-56-32v-64z" /></g><circle className="s-page" cx="290" cy="270" r="26" /></>,
 };
 export const SCENE_NAMES = Object.keys(SCENES);
 export function Scene({ name }) {

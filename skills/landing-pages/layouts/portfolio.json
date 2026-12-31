@@ -1,0 +1,72 @@
+{
+  "name": "portfolio",
+  "goal": "Show the work of a person or a studio and get an inquiry",
+  "use_when": "Designers, photographers, architects, illustrators, filmmakers, writers, small studios and agencies",
+  "required": ["hero", "work", "contact"],
+  "notes": [
+    "Order of the argument: who you are and what you do -> the work -> what you can be hired for -> the person -> who trusts you -> contact.",
+    "Three to six good projects beat twenty. Put the best one first: it gets the largest picture in some templates.",
+    "work.items[].image is the heart of the page. Without it a drawn scene is shown; replace it before publishing.",
+    "work.items[].text says what the problem was and what changed, not a list of tools.",
+    "clients and quote need permission to be published. Delete them if the user has none.",
+    "Section ids for nav links: #work #services #about #clients #contact"
+  ],
+  "fields": {
+    "hero": { "eyebrow": "max:44", "title": "req max:60", "text": "req max:190", "cta": "req @link", "cta2": "@link", "note": "max:80", "image": "@image" },
+    "work": { "title": "req max:60", "text": "max:160", "items": "req list:3-8", "items[]": { "title": "req max:40", "type": "max:32", "year": "max:9", "text": "max:140", "link": "@link", "image": "@image" } },
+    "services": { "title": "req max:70", "text": "max:190", "items": "req list:2-6", "items[]": { "title": "req max:36", "text": "req max:130" } },
+    "about": { "title": "req max:70", "text": "req max:360", "points": "list:0-4", "points[]": "req max:70", "name": "max:40", "role": "max:60", "image": "@image" },
+    "clients": { "title": "req max:60", "items": "req list:3-10", "items[]": "req max:26" },
+    "quote": { "text": "req max:240", "author": "req max:40", "role": "max:60", "image": "@image" },
+    "contact": { "title": "req max:60", "text": "max:180", "phone": "@link", "email": "@link", "address": "max:90", "hours": "max:90" },
+    "form": { "title": "max:50 generic", "action": "href", "fields": "req list:1-6", "fields[]": { "name": "req free", "label": "req max:32 generic", "type": "free", "optional": "free", "options": "list:0-10", "options[]": "req max:40" }, "button": "req max:28 generic", "note": "max:120" }
+  },
+  "sample": {
+    "meta": { "title": "Studio Halden: signs, books and identities for places", "description": "A two-person design studio that makes signs, books and identities for museums, markets and public buildings." },
+    "brand": { "name": "Studio Halden" },
+    "nav": [{ "label": "Work", "href": "#work" }, { "label": "Services", "href": "#services" }, { "label": "About", "href": "#about" }],
+    "hero": {
+      "eyebrow": "Graphic design for places",
+      "title": "We help people *find their way*",
+      "text": "Studio Halden draws signs, books and identities for museums, markets and public buildings. Two designers, one project at a time.",
+      "cta": { "label": "Tell us about your place", "href": "#contact" },
+      "cta2": { "label": "See the work", "href": "#work" },
+      "note": "Next free date: September 2031"
+    },
+    "work": {
+      "title": "Selected work",
+      "text": "Six projects from the last four years.",
+      "items": [
+        { "title": "Harbor Museum", "type": "Signs", "year": "2030", "text": "Visitors kept asking for the exit. Now the floor tells them, with a line that changes color by hall.", "link": { "label": "Read the case", "href": "https://example.com/harbor" } },
+        { "title": "Eastgate Market", "type": "Identity", "year": "2030", "text": "Forty stalls with forty tastes. One awning alphabet that each stall spells in its own way.", "link": { "label": "Read the case", "href": "https://example.com/eastgate" } },
+        { "title": "A Field Guide to Benches", "type": "Book", "year": "2029", "text": "Two hundred benches measured, drawn and sorted by how long people stay on them." },
+        { "title": "Linden Public Library", "type": "Signs", "year": "2029", "text": "Shelf signs that can be read from a wheelchair, from the stairs and by a child of six." },
+        { "title": "Night Tram", "type": "Campaign", "year": "2028", "text": "Posters that only made sense after dark, printed with ink that reflects headlights." },
+        { "title": "Orchard School", "type": "Identity", "year": "2027", "text": "An emblem that the pupils redraw every year. The rules fit on one page." }
+      ]
+    },
+    "services": {
+      "title": "What you can ask us for",
+      "items": [
+        { "title": "Signs and wayfinding", "text": "From the first walk through the building to the last screw on the wall." },
+        { "title": "Identities", "text": "A name, a mark and rules short enough that people follow them." },
+        { "title": "Books and exhibitions", "text": "Editing, drawing and print supervision for texts that need pictures." }
+      ]
+    },
+    "about": { "title": "Two people who walk the building first", "text": "We spend the first day of every project getting lost in it. We write down where people stop, who they ask and what they misread. The design starts from those notes, and we come back a month after the opening to see what still fails.", "points": ["You always talk to the person who draws", "Files and fonts handed over at the end", "One visit after the opening, included"], "name": "Sample Designer", "role": "Founder, Studio Halden" },
+    "clients": { "title": "Places we have worked with", "items": ["Harbor Museum", "Eastgate Market", "Linden Library", "Orchard School", "Sampleville Trams"] },
+    "quote": { "text": "In the first week the desk got half the questions it used to get. In the second, nobody mentioned the signs at all, which is the point.", "author": "Sample Client", "role": "Director, Harbor Museum" },
+    "contact": { "title": "Where do people get lost?", "text": "Tell us about the place and the date you have in mind. We answer within two working days.", "email": { "label": "studio@example.com", "href": "mailto:studio@example.com" }, "phone": { "label": "555 0117", "href": "tel:+15555550117" }, "address": "3 Sample Lane, Sampleville" },
+    "form": {
+      "action": "https://example.com/inquiry",
+      "fields": [
+        { "name": "name", "label": "Name", "type": "text" },
+        { "name": "email", "label": "Email", "type": "email" },
+        { "name": "project", "label": "What do you need?", "type": "textarea" }
+      ],
+      "button": "Send the inquiry",
+      "note": "We only use your address to answer you."
+    },
+    "footer": { "note": "Studio Halden is a fictional studio used as sample content.", "links": [{ "label": "Privacy", "href": "https://example.com/privacy" }] }
+  }
+}

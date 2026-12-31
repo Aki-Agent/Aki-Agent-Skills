@@ -1,0 +1,15 @@
+{
+  "layout": "cause",
+  "look": "Garden in the wind: petals falling, a picture inside a leaf shape and soft panels that grow like beds of plants",
+  "best_for": "Environment, animals, childhood, neighborhood and care projects",
+  "colors": {
+    "primary": "#2B7350",
+    "secondary": "#F5A3B7",
+    "tertiary": "#F4FAF0"
+  },
+  "fonts": [
+    "fraunces",
+    "figtree"
+  ],
+  "background": "petals"
+}

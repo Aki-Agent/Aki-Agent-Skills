@@ -82,6 +82,37 @@
 .bg-confetti .bit-line{fill:none;stroke:var(--a1);stroke-width:5;stroke-linecap:round}.bg-confetti .bit-1 .bit-line{stroke:var(--b1)}
 @keyframes bob{from{transform:translateY(-22px) rotate(-30deg)}to{transform:translateY(26px) rotate(70deg)}}
 
+.bg-stars circle{fill:color-mix(in srgb,var(--a) 80%,var(--base))}.bg-stars .sky-2 path{fill:color-mix(in srgb,var(--b) 90%,var(--base))}
+.bg-stars .sky{transform-origin:600px 400px;animation:sky 60s ease-in-out infinite alternate}.bg-stars .sky-2{animation:sky 44s ease-in-out infinite alternate-reverse}
+.bg-stars .tw{animation:twinkle 6s ease-in-out infinite alternate}
+.bg-stars .comet{fill:color-mix(in srgb,var(--b) 70%,var(--base));animation:comet 16s linear infinite}
+@keyframes sky{from{transform:translate(-20px,10px) rotate(-2deg)}to{transform:translate(24px,-14px) rotate(3deg)}}
+@keyframes twinkle{0%,30%{opacity:.25}100%{opacity:1}}
+@keyframes comet{0%,70%{transform:translate(1300px,60px);opacity:0}74%{opacity:1}92%{opacity:1}100%{transform:translate(-300px,580px);opacity:0}}
+
+.bg-bubbles,.bg-petals{container-type:size}
+.bg-bubbles i{position:absolute;top:100%;aspect-ratio:1;border:2px solid color-mix(in srgb,var(--a) 55%,var(--base));border-radius:50%;animation:bubble 20s linear infinite}
+.bg-bubbles i:nth-child(3n){border:0;background:color-mix(in srgb,var(--b) 40%,var(--base))}.bg-bubbles i:nth-child(4n){border-color:color-mix(in srgb,var(--b) 70%,var(--base))}
+@keyframes bubble{from{transform:translate(0,0)}25%{transform:translate(16px,calc(-25cqh - 32px))}50%{transform:translate(-10px,calc(-50cqh - 65px))}75%{transform:translate(14px,calc(-75cqh - 98px))}to{transform:translate(0,calc(-100cqh - 130px))}}
+
+.bg-petals>svg{position:absolute;inset:auto;top:-60px;height:auto;aspect-ratio:1;fill:color-mix(in srgb,var(--a) 48%,var(--base));animation:petal 22s linear infinite}
+.bg-petals>.petal-1{fill:color-mix(in srgb,var(--b) 75%,var(--base))}.bg-petals>.petal-2{fill:color-mix(in srgb,var(--a) 26%,var(--base))}
+@keyframes petal{from{transform:translate(0,0) rotate(0)}25%{transform:translate(54px,calc(25cqh + 28px)) rotate(110deg)}50%{transform:translate(-14px,calc(50cqh + 56px)) rotate(170deg)}75%{transform:translate(60px,calc(75cqh + 84px)) rotate(290deg)}to{transform:translate(10px,calc(100cqh + 112px)) rotate(360deg)}}
+
+.bg-halftone{--k:42%}
+.bg-halftone circle{fill:var(--a1);transform-box:fill-box;transform-origin:center;animation:tone 9s ease-in-out infinite}
+.bg-halftone .alt{fill:var(--b1)}
+@keyframes tone{0%,100%{transform:scale(.12)}50%{transform:scale(1)}}
+
+.bg-bars{display:flex;align-items:flex-end;gap:.9%;padding-inline:1%}
+.bg-bars i{flex:1;height:78%;background:linear-gradient(0deg,var(--a1),color-mix(in srgb,var(--a1) 40%,var(--base)));border-radius:6px 6px 0 0;transform-origin:50% 100%;animation:level 10s ease-in-out infinite}
+.bg-bars{--k:38%}.bg-bars i:nth-child(4n){background:linear-gradient(0deg,var(--b1),color-mix(in srgb,var(--b1) 40%,var(--base)))}
+@media(max-width:699px){.bg-bars i:nth-child(n+13){display:none}}
+@keyframes level{0%,100%{transform:scaleY(.16)}22%{transform:scaleY(.62)}41%{transform:scaleY(.3)}63%{transform:scaleY(.94)}82%{transform:scaleY(.4)}}
+
+.bg-stripes i{position:absolute;inset:0 -160px 0 0;background:repeating-linear-gradient(90deg,var(--a1) 0 40px,transparent 40px 80px,var(--b1) 80px 120px,transparent 120px 160px);animation:awning 14s linear infinite}
+@keyframes awning{to{transform:translateX(-160px)}}
+
 /* ---------- Divider ---------- */
 :has(>.divider){position:relative}
 .divider{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(28px,6vw,96px);fill:currentColor;pointer-events:none}
@@ -109,8 +140,40 @@
 /* ---------- Reveal ---------- */
 @supports(animation-timeline:view()){
   .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  .reveal{animation-range:entry calc(var(--o,0)*9%) entry calc(55% + var(--o,0)*9%)}
+  .reveal-left{animation-name:from-left}.reveal-right{animation-name:from-right}.reveal-zoom{animation-name:zoom-in}.reveal-wipe{animation-name:wipe}.reveal-tilt{animation-name:tilt-in}.reveal-fade{animation-name:fade-in}
+  .reveal-wipe{animation-range:entry 10% entry 90%}
   @keyframes rise{from{opacity:0;transform:translateY(38px)}}
+  @keyframes from-left{from{opacity:0;transform:translateX(-56px)}}
+  @keyframes from-right{from{opacity:0;transform:translateX(56px)}}
+  @keyframes zoom-in{from{opacity:0;transform:scale(.86)}}
+  @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  @keyframes tilt-in{from{opacity:0;transform:translateY(60px) rotate(5deg)}}
+  @keyframes fade-in{from{opacity:0}}
+  .parallax{animation:parallax linear both;animation-timeline:view()}
+  @keyframes parallax{from{transform:translateY(calc(var(--d)*34px))}to{transform:translateY(calc(var(--d)*-34px))}}
+  .trace{animation:trace linear both;animation-timeline:view();animation-range:entry 20% cover 62%}
+  @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .grow{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 18%}
+  @keyframes grow{from{transform:scaleX(0)}}
+  .read-bar{animation:read linear both;animation-timeline:scroll(root)}
+  @keyframes read{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
+.trace{stroke-dasharray:1;stroke-dashoffset:0;display:block;overflow:visible;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+.grow{transform-origin:0 50%}
+.read-bar{position:fixed;z-index:40;left:0;top:0;width:100%;height:4px;background:var(--primary-ink);transform:scaleX(0);transform-origin:0 50%}
+.word{display:inline-block;max-width:100%;animation:word .7s calc(var(--i)*70ms) cubic-bezier(.2,.8,.2,1) both}
+@keyframes word{from{opacity:0;transform:translateY(.5em) rotate(4deg)}}
+
+/* ---------- Marquee, stacked cards, tilt ---------- */
+.marquee{overflow:hidden}
+.marquee>div{display:flex;width:max-content;animation:flow 60s linear infinite}
+.marquee.reverse>div{animation-direction:reverse}
+.marquee>div>div{display:flex;flex:none;min-width:100vw;justify-content:space-around}
+.marquee:hover>div{animation-play-state:paused}
+/* Cards that stay at the top while the next one covers them. Only where a whole card fits in the window. */
+@media(min-width:900px) and (min-height:720px){.stack>*{position:sticky;top:calc(84px + var(--n,0)*14px)}}
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out}
 /* Entrance of the first screen: put .enter on the text column; its children come in one after another. */
 .enter>*{animation:enter .8s cubic-bezier(.2,.7,.2,1) both}
 .enter>:nth-child(2){animation-delay:.09s}.enter>:nth-child(3){animation-delay:.18s}.enter>:nth-child(n+4){animation-delay:.27s}
@@ -128,12 +191,15 @@
 .s-beam path{transform-origin:50% 0;transform-box:fill-box;animation:sway 7s ease-in-out infinite alternate}.s-beam path:nth-child(2){animation-direction:alternate-reverse}
 .s-sway{transform-origin:50% 100%;transform-box:fill-box;animation:lean 6s ease-in-out infinite alternate}
 .s-rise{animation:float 9s ease-in-out infinite alternate}
+.s-turn{transform-origin:400px 400px;animation:lens 14s ease-in-out infinite alternate}
+@keyframes lens{from{transform:rotate(-12deg)}to{transform:rotate(48deg)}}
 .s-blink{animation:blink 7s steps(1) infinite}
 @keyframes lean{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
 @keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.25}}
 
 /* ---------- Control of motion ---------- */
 .motion-toggle{display:none;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.3em;cursor:pointer}
-.page-root:has([data-moves]) .motion-toggle{display:inline-flex;align-items:center}
-[data-motion=paused] :is(.bg,.ticker,.orn,.seal,.scene),[data-motion=paused] :is(.bg,.ticker,.orn,.seal,.scene) *{animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){.page-root:has([data-moves]) .motion-toggle{display:none}}
+.page-root:has([data-moves],.s-beam,.s-sway,.s-rise,.s-turn,.s-blink,.orn-spin,.orn-sway,.orn-float,.seal) .motion-toggle{display:inline-flex;align-items:center}
+[data-motion=paused] :is(.bg,.ticker,.marquee,.orn,.seal,.scene),[data-motion=paused] :is(.bg,.ticker,.marquee,.orn,.seal,.scene) *{animation-play-state:paused!important}
+[data-motion=paused] .marquee{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){.page-root:has([data-moves],.s-beam,.s-sway,.s-rise,.s-turn,.s-blink,.orn-spin,.orn-sway,.orn-float,.seal) .motion-toggle{display:none}.marquee{overflow-x:auto}.marquee [aria-hidden]{display:none!important}}

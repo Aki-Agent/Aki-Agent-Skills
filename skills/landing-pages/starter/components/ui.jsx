@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import icons from './icons.json';
 import imageSize from '@/lib/image-size';
-import { MotionToggle, PhoneMenu } from './client';
+import { Count, MotionToggle, PhoneMenu } from './client';
 import { Scene } from './visuals';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -127,12 +127,14 @@ export function Faq({ items }) {
 }
 
 // A static site cannot receive data: the form posts to form.action, an external endpoint.
-export function LeadForm({ form, ui }) {
+// level: 2 when the form is in the first screen, right after the h1.
+export function LeadForm({ form, ui, level = 3 }) {
   if (!form) return null;
+  const Title = `h${level}`;
   const auto = f => ({ email: 'email', tel: 'tel' })[f.type] || ({ name: 'name', company: 'organization' })[f.name];
   return (
     <form className="form" method="post" action={form.action}>
-      {form.title && <h3>{rich(form.title)}</h3>}
+      {form.title && <Title>{rich(form.title)}</Title>}
       {form.fields.map(f => {
         const p = { id: `f-${f.name}`, name: f.name, required: !f.optional };
         return (
@@ -157,4 +159,55 @@ export function Ways({ contact }) {
       {rows.map(([icon, v]) => <div key={icon}><dt><Icon name={icon} /></dt><dd>{v.href ? <a href={v.href}>{rich(v.label)}</a> : rich(v)}</dd></div>)}
     </dl>
   );
+}
+
+// Opening hours: [{ day, time }].
+export function Hours({ items }) {
+  return items ? <dl className="hours">{items.map((h, i) => <div key={i}><dt>{rich(h.day)}</dt><dd>{rich(h.time)}</dd></div>)}</dl> : null;
+}
+
+// One group of a menu or price list: { title, note, items: [{ name, text, price, tag }] }.
+export function PriceList({ group }) {
+  return (
+    <div className="pricelist">
+      <h3>{rich(group.title)}</h3>
+      {group.note && <p className="note">{rich(group.note)}</p>}
+      <ul>
+        {group.items.map((x, i) => (
+          <li key={i}>
+            <p className="pl-top"><b>{rich(x.name)}</b><i aria-hidden="true" />{x.price && <span>{rich(x.price)}</span>}</p>
+            {x.text && <p className="pl-text">{rich(x.text)}</p>}
+            {x.tag && <span className="badge">{rich(x.tag)}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// Money raised against the target. The bar and the figure are the numbers of the content file.
+export function Goal({ goal, lang }) {
+  if (!goal) return null;
+  const part = Math.min(100, Math.round((goal.raised / goal.target) * 100));
+  return (
+    <div className="goal">
+      <p><b><Count value={`${goal.prefix || ''}${new Intl.NumberFormat(lang || 'en').format(goal.raised)}${goal.suffix || ''}`} /></b> <span>{rich(goal.label)}</span></p>
+      <div className="fund-bar" role="img" aria-label={`${part} %`}><i className="grow" data-reveal="" style={{ width: `${part}%` }} /></div>
+      {goal.note && <p className="note">{rich(goal.note)}</p>}
+    </div>
+  );
+}
+
+// Amounts to give, each one with its own button.
+export function Amounts({ items }) {
+  return (
+    <ul className="amounts">
+      {items.map((a, i) => <li key={i} className={a.featured ? 'is-main' : undefined}><b>{rich(a.amount)}</b><p>{rich(a.text)}</p><a className="btn" href={a.cta.href}>{rich(a.cta.label)}</a></li>)}
+    </ul>
+  );
+}
+
+// Parts of a total that add up to 100, with a bar that grows.
+export function Shares({ items }) {
+  return <ul className="shares">{items.map((s, i) => <li key={i}><p><b>{rich(s.label)}</b><span>{s.percent} %</span></p><div className="fund-bar"><i className="grow" data-reveal="" style={{ width: `${s.percent}%` }} /></div>{s.text && <p className="note">{rich(s.text)}</p>}</li>)}</ul>;
 }

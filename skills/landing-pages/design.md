@@ -68,7 +68,7 @@ The template receives three colors. The engine derives the rest and guarantees r
 
 ## 6. Type
 
-- Two families at most: one for titles, one for text. The eleven shipped families are the `.css` files in `fonts/`.
+- Two families at most: one for titles, one for text. The fourteen shipped families are the `.css` files in `fonts/`.
 - Size does the work: the title is 3 to 6 times the body text. Two sizes that are almost equal look like a mistake.
 - Body text 16 to 18 px, line height 1.5 to 1.65, 45 to 75 characters per line.
 - The larger the text, the tighter: line height 0.9 to 1.1 and slightly negative letter spacing for titles.
@@ -119,24 +119,45 @@ The visual library is `components/visuals.jsx`. Everything in it is SVG and CSS 
 | `contours` | Map, land | Outdoors, architecture, farms |
 | `tiles` | Geometric poster | Design, education. Never behind text |
 | `confetti` | Party | Children, pets, community events |
+| `stars` | Night, expectation | Openings, games, astronomy. Best on a dark page |
+| `bubbles` | Light, playful | Illustration, drinks, children, cleaning |
+| `petals` | Wind, garden | Environment, weddings, care |
+| `halftone` | Print, street | Fashion, music, limited editions |
+| `bars` | Levels of sound | Music, video, podcasts |
+| `stripes` | Awning, market | Restaurants, bakeries, shops |
 
 Rules for motion:
 
 - One moving background per screen, and at most two per page: the first screen and the last one.
 - Text wins. Pass `calm` with the side where the text is, so the drawing fades there. `strong` (full color) only where there is no text on top.
 - Background movement is slow: 9 seconds or more per cycle. If you notice it while you read, it is too fast.
-- Animate only `transform`, `opacity` and `stroke-dashoffset`.
+- Animate only `transform`, `opacity` and `stroke-dashoffset`. An entrance that happens once may also use `clip-path`.
 - Never move the title, the button, the price or the form after they have appeared. `.enter` moves them once.
-- `Reveal` goes on blocks below the first screen, never on the title or the main button.
+- `Reveal` goes on blocks below the first screen, never on the main button.
+- **Two entrance effects per page, not seven.** One for the pictures (`wipe`, `zoom`) and one for the texts (`rise`, `fade`). `left` and `right` only for two halves that meet. `tilt` only in playful pages.
+- Give each movement a reason:
+
+| Movement | Use it for | Do not use it for |
+|---|---|---|
+| `Words` | The title of the first screen, once per page | Paragraphs, or titles of every section |
+| `Count` | Real figures that matter: people helped, years | Prices, phone numbers, dates |
+| `Countdown` | A real opening date | "Offer ends in": invented urgency |
+| `Trace` | A road that joins steps, a ring around a word | More than two per page |
+| `Parallax` | Drawings and pictures with free space around | Text, buttons, or a picture that touches text |
+| `Marquee` | A strip of pictures already shown on the page | Links, or information that is nowhere else |
+| `Tilt` | One card or picture | Forms, or every card of a grid |
+| `stack` | 3 to 6 projects or steps of similar height | Cards taller than the window |
+| `ReadBar` | Long pages to read, as `gazette` | Short pages |
+
 - Put `data-moves` on any new piece that moves without stopping. It makes the "Pause motion" button of the footer appear, and accessibility rules (WCAG 2.2.2) require that button.
 - Everything decorative is `aria-hidden`. If a `Seal` or a `Ticker` says something important, write it in normal text too.
 - Do not add an animation library, a video background or a canvas.
 
 Rules for drawings:
 
-- One family per page: geometric (`star`, `half`, `arcs`, `rings`), organic (`blob`, `drop`, `leaf`, `flower`) or hand-drawn (`squiggle`, `loop`, `arrow`).
+- One family per page: geometric (`star`, `half`, `arcs`, `rings`, `checker`), organic (`blob`, `drop`, `leaf`, `flower`, `sprig`, `heart`, `moon`, `eye`) or hand-drawn (`squiggle`, `loop`, `arrow`).
 - Large and few beats small and many. An ornament is 60 px or more, or it sits inside the text at the size of a letter.
-- Dividers follow the motif: `wave`, `curve` calm; `scallop` sweet; `zigzag`, `torn` loud; `slant`, `steps` technical. One kind per page.
+- Dividers follow the motif: `wave`, `curve` calm; `scallop`, `drips` sweet; `arches`, `checks` classic; `zigzag`, `torn` loud; `slant`, `steps` technical. One kind per page.
 - A `Scene` fills an image slot until there is a real photo. It is not the product: tell the user it is a placeholder.
 
 ## 11. Signs of a template nobody finished
@@ -199,7 +220,15 @@ Compose sections with these before writing new markup. In the project they are i
 | `<Face person>` | Portrait or initials |
 | `<Icon name>`, `<Stars rating>` | Line icon; stars with a text alternative |
 | `<Points items>`, `<Plans plans>`, `<Faq items>` | Check list, price cards, questions |
-| `<LeadForm form ui>`, `<Ways contact>` | Form with labels; phone, email, address and hours |
+| `<LeadForm form ui level>`, `<Ways contact>` | Form with labels (`level={2}` when it comes right after the main title); phone, email, address and hours |
+| `<Hours items>`, `<PriceList group>` | Opening hours; one group of a menu with prices |
+| `<Goal goal lang>`, `<Amounts items>`, `<Shares items>` | Money raised with its bar; amounts to give; parts that add up to 100 |
+
+| Import from `@/components/client` | Shows |
+|---|---|
+| `<Count value="3,400">` | A figure that counts up once. Without JavaScript, the final figure |
+| `<Countdown to lang after>` | Days, hours and minutes until a date, and `after` when it has passed |
+| `<Tilt className>` | Its content leans towards the mouse. Flat on touch screens |
 
 | Import from `@/components/visuals` | Shows | Where |
 |---|---|---|
@@ -209,7 +238,12 @@ Compose sections with these before writing new markup. In the project they are i
 | `<Seal text ornament>` | Round stamp with turning text | Corner of a picture |
 | `<Ticker words ornament reverse>` | Band of words that slides | Between two sections |
 | `<Scene name>` | Illustration in the brand colors | Image slot |
-| `<Reveal as="li">` | Its content rises when it enters the screen | Below the first screen |
+| `<Reveal as="li" effect order>` | Its content comes in with the scroll. `effect`: `rise`, `left`, `right`, `zoom`, `wipe`, `tilt`, `fade`. `order={i}` staggers a row | Below the first screen |
+| `<Words text>` | Title that comes in word by word, once. Accepts `*emphasis*` | Inside the `h1` |
+| `<Parallax depth className>` | Moves slower or faster than the page, `depth` from -2 to 2 | Around pictures and drawings |
+| `<Trace kind className>` | Line that draws itself: `road`, `line`, `underline`, `ring`, `swirl` | Next to steps, under a word |
+| `<Marquee reverse className>` | Row of pictures that slides without stopping | Between two sections |
+| `<ReadBar />` | Bar at the top with the part already read | First element of the page |
 
 | Import from `@/components/app` | Shows |
 |---|---|
@@ -227,7 +261,7 @@ Compose sections with these before writing new markup. In the project they are i
 
 A template of these two layouts imports `@/styles/app.css` after its fonts and before its own `style.css`, puts the frame in an element with the class `shell` (panels only), and changes the look with `--r`, `--ctl-r`, `--gap-b`, `--pad` and its own rules. Check it also with `tertiary` dark if it starts light, and the other way round.
 
-Classes: `enter` on the text column of the hero brings its children in one after another; `marked` on a title draws a marker line under its `*emphasis*`.
+Classes: `stack` on a list makes each item cover the previous one while scrolling (give each item `--n`, its number, and a solid background; the list must not be a grid); `enter` on the text column of the hero brings its children in one after another; `marked` on a title draws a marker line under its `*emphasis*`.
 
 ## Creating or changing a template
 
@@ -237,9 +271,10 @@ For small changes edit `templates/<name>/` inside the project. It is a copy, so 
 2. Copy the closest template of the same layout to `templates/<name>/`. It has three files: `template.json` (`layout`, `look`, `best_for`, `colors`, `fonts`, `background`), `index.jsx` and `style.css`.
 3. Change structure, not only colors: where the title goes, how the hero is divided, how the items are listed. If the grey version of both looks the same, it is not a new template.
 4. Keep the ids of the sections and wrap each optional one in `{section && (...)}`, so it disappears without data. Every field of the layout must be shown.
-5. Keep it a server component: no `'use client'`, no state, no effects. The two pieces that need the browser are already in `components/client.jsx`.
-6. Pass `visuals?.background` to the `Backdrop` of the hero, with the background of the template as the default.
-7. Colors only through variables. Sizes with `clamp()`. Columns start at a `min-width` media query; the base is one column.
-8. Every image slot has a `scene` or an `art` for when there is no image.
-9. Do not put text over photos.
-10. Build and check it with the sample (`--gallery <name>`), with the shortest and the longest content, with images and with other colors.
+5. Keep it a server component: no `'use client'`, no state, no effects. The pieces that need the browser are already in `components/client.jsx`: import them, and do not add `'use client'` to the template.
+6. Do not name a class `menu`, `nav`, `foot`, `form` or like another class of `styles/base.css`: its rules would apply to your section.
+7. Pass `visuals?.background` to the `Backdrop` of the hero, with the background of the template as the default.
+8. Colors only through variables. Sizes with `clamp()`. Columns start at a `min-width` media query; the base is one column.
+9. Every image slot has a `scene` or an `art` for when there is no image.
+10. Do not put text over photos.
+11. Build and check it with the sample (`--gallery <name>`), with the shortest and the longest content, with images and with other colors.

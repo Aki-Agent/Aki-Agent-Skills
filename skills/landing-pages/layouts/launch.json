@@ -1,0 +1,75 @@
+{
+  "name": "launch",
+  "goal": "Get a visitor to leave their email before something opens",
+  "use_when": "Waitlists, coming-soon pages, crowdfunding previews, new shops, apps, books or albums with an opening date",
+  "required": ["hero", "form"],
+  "notes": [
+    "Order of the argument: what is coming -> leave your email -> a first look -> what those who sign up get -> dates -> who is behind it -> doubts.",
+    "The form is part of the first screen, in the box with the id \"join\". One field is best, two are fine.",
+    "opens.date is the real opening moment with its time zone, as in 2031-03-14T09:00:00-03:00. It feeds the countdown. Without a real date delete \"opens\": an invented countdown is a lie.",
+    "opens.after replaces the countdown when the date has passed.",
+    "Do not write how many people are waiting unless the user gives the figure.",
+    "Section ids for nav links: #join #peek #perks #steps #maker #faq"
+  ],
+  "fields": {
+    "hero": { "eyebrow": "max:44", "title": "req max:52", "text": "req max:180", "cta": "req @link", "image": "@image" },
+    "opens": { "label": "req max:44", "date": "req moment", "after": "max:60" },
+    "form": { "title": "max:50 generic", "action": "href", "fields": "req list:1-3", "fields[]": { "name": "req free", "label": "req max:32 generic", "type": "free", "optional": "free", "options": "list:0-10", "options[]": "req max:40" }, "button": "req max:28 generic", "note": "max:120" },
+    "peek": { "title": "req max:60", "text": "max:180", "items": "req list:2-4", "items[]": { "title": "req max:44", "text": "req max:150", "image": "@image" } },
+    "perks": { "title": "req max:60", "items": "req list:2-4", "items[]": { "icon": "icon", "title": "req max:40", "text": "req max:120" } },
+    "steps": { "title": "req max:60", "items": "req list:3-5", "items[]": { "when": "req max:20", "title": "req max:44", "text": "max:120" } },
+    "maker": { "title": "max:60", "text": "req max:460", "name": "req max:40", "role": "max:60", "image": "@image" },
+    "faq": { "title": "req max:60 generic", "items": "req list:3-8", "items[]": { "q": "req max:90", "a": "req max:360" } },
+    "final": { "title": "req max:60", "text": "max:140", "cta": "req @link" }
+  },
+  "sample": {
+    "meta": { "title": "Dimmer: the lamp that ends your day on time", "description": "A bedside lamp that fades with the sunset and helps you stop scrolling. Leave your email to be told when it opens." },
+    "brand": { "name": "Dimmer" },
+    "nav": [{ "label": "First look", "href": "#peek" }, { "label": "Dates", "href": "#steps" }, { "label": "Questions", "href": "#faq" }],
+    "hero": {
+      "eyebrow": "A bedside lamp, opening soon",
+      "title": "The lamp that *says good night first*",
+      "text": "Dimmer fades little by little during the last hour of your day. When it is out, so are you. No app, no account, one knob.",
+      "cta": { "label": "Join the list", "href": "#join" }
+    },
+    "opens": { "label": "Orders open on 14 March 2031", "date": "2031-03-14T09:00:00Z", "after": "Orders are open." },
+    "form": { "action": "https://example.com/list", "fields": [{ "name": "email", "label": "Your email", "type": "email" }], "button": "Join the list", "note": "Two messages in total: one a week before, one on the day." },
+    "peek": {
+      "title": "A first look",
+      "text": "The third prototype is on our own bedside tables since autumn.",
+      "items": [
+        { "title": "One knob for everything", "text": "Turn it to choose when the light should be gone. Press it if you need five more minutes." },
+        { "title": "A light that gets warmer", "text": "It starts like a reading lamp and ends like the last ember of a fire." },
+        { "title": "Made to be opened", "text": "Four screws and a standard bulb. If something breaks, you can replace it at home." }
+      ]
+    },
+    "perks": {
+      "title": "What the list gets",
+      "items": [
+        { "icon": "tag", "title": "The first price", "text": "$10 less than in the shop, for the whole first week." },
+        { "icon": "clock", "title": "A day of advantage", "text": "Your link works 24 hours before everyone else's." },
+        { "icon": "chat", "title": "A say in the colors", "text": "You vote on the third color. We make the one that wins." }
+      ]
+    },
+    "steps": {
+      "title": "What happens until then",
+      "items": [
+        { "when": "November 2030", "title": "Last prototype", "text": "Thirty lamps go to thirty bedrooms for a month." },
+        { "when": "January 2031", "title": "The list votes", "text": "Three colors, one week to choose." },
+        { "when": "14 March 2031", "title": "Orders open", "text": "The list goes in one day earlier." },
+        { "when": "May 2031", "title": "The first boxes leave", "text": "In the order in which they were bought." }
+      ]
+    },
+    "maker": { "title": "Why we are making it", "text": "I used to fall asleep with the phone in my hand and the light on. I tried apps, alarms and good intentions. What worked was my grandmother's oil lamp: when the oil ran out, the day was over. Dimmer is that lamp, with a plug.", "name": "Sample Founder", "role": "Maker of Dimmer" },
+    "faq": {
+      "title": "Questions so far",
+      "items": [
+        { "q": "How much will it cost?", "a": "$89 in the shop and $79 for the list during the first week. Shipping is added at the end, before you pay." },
+        { "q": "Does joining the list commit me to anything?", "a": "No. You get two messages. Buying or not is up to you, and every message has a link to leave the list." },
+        { "q": "Where do you ship?", "a": "To the whole country from the first day. Other countries come later, and we will say which ones in the first message." }
+      ]
+    },
+    "final": { "title": "Be there when it lights up", "cta": { "label": "Join the list", "href": "#join" } },
+    "footer": { "note": "Dimmer is a fictional product used as sample content.", "links": [{ "label": "Privacy", "href": "https://example.com/privacy" }] }
+  }
+}

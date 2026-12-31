@@ -1,0 +1,15 @@
+{
+  "layout": "portfolio",
+  "look": "Dark screening room: a strip of film that never stops, levels of sound behind the title and pictures as wide as the screen",
+  "best_for": "Film, video, motion, music and event photographers, sound studios",
+  "colors": {
+    "primary": "#FFB59B",
+    "secondary": "#8ED1C4",
+    "tertiary": "#21121A"
+  },
+  "fonts": [
+    "space-grotesk",
+    "figtree"
+  ],
+  "background": "bars"
+}

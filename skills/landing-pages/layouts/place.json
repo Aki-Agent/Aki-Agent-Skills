@@ -1,0 +1,98 @@
+{
+  "name": "place",
+  "goal": "Get a visitor to book a table or a room, or to come",
+  "use_when": "Restaurants, cafes, bars, bakeries, hotels, guest houses, spas, any place with opening hours and a menu or price list",
+  "required": ["hero", "menu", "visit"],
+  "notes": [
+    "Order of the argument: what kind of place -> what is served and what it costs -> what it looks like -> who runs it -> hours, address and booking.",
+    "menu is any list with prices: dishes, drinks, rooms, treatments. Write it as text, never as a photo or a PDF: it must be read on a phone.",
+    "Hours, address and phone must be the real ones. They are what most visitors come for.",
+    "form is the booking request. Without it the page shows only the phone and the address. If the user has a booking service, delete form and point hero.cta to it.",
+    "reviews need real people. Delete them if the user has none.",
+    "Section ids for nav links: #menu #about #gallery #reviews #visit #faq"
+  ],
+  "fields": {
+    "hero": { "eyebrow": "max:44", "title": "req max:52", "text": "req max:180", "cta": "req @link", "cta2": "@link", "note": "max:80", "image": "@image" },
+    "menu": { "title": "req max:60", "text": "max:180", "groups": "req list:1-5", "groups[]": { "title": "req max:28", "note": "max:80", "items": "req list:2-12", "items[]": { "name": "req max:44", "text": "max:110", "price": "max:12", "tag": "max:18" } }, "note": "max:140" },
+    "about": { "title": "req max:70", "text": "req max:360", "points": "list:0-4", "points[]": "req max:70", "image": "@image" },
+    "gallery": { "title": "max:60", "items": "req list:3-6", "items[]": { "caption": "max:60", "image": "@image" } },
+    "reviews": { "title": "req max:60", "items": "req list:1-3", "items[]": { "text": "req max:200", "author": "req max:40", "role": "max:50", "rating": "free" } },
+    "visit": { "title": "req max:60", "text": "max:180", "address": "req max:90", "map": "@link", "phone": "@link", "email": "@link", "hours": "req list:1-7", "hours[]": { "day": "req max:28", "time": "req max:30" } },
+    "form": { "title": "max:50 generic", "action": "href", "fields": "req list:1-6", "fields[]": { "name": "req free", "label": "req max:32 generic", "type": "free", "optional": "free", "options": "list:0-10", "options[]": "req max:40" }, "button": "req max:28 generic", "note": "max:120" },
+    "faq": { "title": "req max:60 generic", "items": "req list:3-8", "items[]": { "q": "req max:90", "a": "req max:360" } }
+  },
+  "sample": {
+    "meta": { "title": "Mirabel: a neighborhood kitchen with nine dishes", "description": "A small restaurant on Sample Street with nine dishes, a short wine list and a courtyard. Dinner from Wednesday to Sunday." },
+    "brand": { "name": "Mirabel" },
+    "nav": [{ "label": "Menu", "href": "#menu" }, { "label": "The place", "href": "#about" }, { "label": "Hours and address", "href": "#visit" }],
+    "hero": {
+      "eyebrow": "Kitchen and courtyard",
+      "title": "Nine dishes and *a long evening*",
+      "text": "We cook what the market had this morning and serve it until it runs out. Thirty seats inside, twelve under the fig tree.",
+      "cta": { "label": "Book a table", "href": "#visit" },
+      "cta2": { "label": "See the menu", "href": "#menu" },
+      "note": "Dinner from Wednesday to Sunday"
+    },
+    "menu": {
+      "title": "On the table this week",
+      "text": "It changes every Wednesday. Bread and water are on the house.",
+      "groups": [
+        { "title": "To begin", "items": [
+          { "name": "Charred leeks", "text": "Hazelnuts, egg yolk and brown butter", "price": "$9", "tag": "Vegetarian" },
+          { "name": "Tomatoes and anchovy", "text": "Three kinds of tomato, toasted bread", "price": "$10" },
+          { "name": "Cold pea soup", "text": "Mint and a spoon of ricotta", "price": "$8", "tag": "Vegetarian" }
+        ] },
+        { "title": "To stay", "items": [
+          { "name": "Handmade pappardelle", "text": "Slow rabbit stew with olives", "price": "$18" },
+          { "name": "Whole grilled bream", "text": "Lemon, capers and new potatoes", "price": "$24" },
+          { "name": "Stuffed peppers", "text": "Rice, raisins and pine nuts", "price": "$16", "tag": "Vegan" },
+          { "name": "Pork shoulder for two", "text": "Eight hours in the oven, bitter greens", "price": "$38" }
+        ] },
+        { "title": "To finish", "items": [
+          { "name": "Fig leaf ice cream", "text": "From the tree outside", "price": "$7" },
+          { "name": "Chocolate and salt tart", "text": "Served warm, with cream", "price": "$8" }
+        ] }
+      ],
+      "note": "Tell us about allergies when you book. The kitchen can change most dishes."
+    },
+    "about": { "title": "A kitchen you can see from every table", "text": "Mirabel was a carpenter's workshop until 2024. We kept the workbench, which is now the bar, and the window through which he used to hand over chairs. Behind it cook two people who will probably bring the plate to your table themselves.", "points": ["Vegetables from four farms nearby", "Wines by the glass, all of them", "Dogs welcome in the courtyard"] },
+    "gallery": { "title": "The room, the fire and the fig tree", "items": [{ "caption": "The workbench is now the bar" }, { "caption": "Twelve seats under the fig tree" }, { "caption": "The menu fits on one board" }, { "caption": "Bread at six, every day" }] },
+    "reviews": {
+      "title": "Heard at the door",
+      "items": [
+        { "text": "We came for a quick dinner and left three hours later with the recipe for the leeks written on a napkin.", "author": "Sample Guest A", "rating": 5 },
+        { "text": "They changed two dishes for my allergy without making me feel like a problem.", "author": "Sample Guest B", "rating": 5 }
+      ]
+    },
+    "visit": {
+      "title": "Come hungry",
+      "text": "For more than eight people, call us. The courtyard cannot be booked: it goes to whoever arrives first.",
+      "address": "27 Sample Street, Sampleville",
+      "map": { "label": "Open the map", "href": "https://example.com/map" },
+      "phone": { "label": "555 0163", "href": "tel:+15555550163" },
+      "email": { "label": "table@example.com", "href": "mailto:table@example.com" },
+      "hours": [{ "day": "Wednesday to Friday", "time": "7 pm to 11 pm" }, { "day": "Saturday", "time": "1 pm to midnight" }, { "day": "Sunday", "time": "1 pm to 5 pm" }, { "day": "Monday and Tuesday", "time": "Closed" }]
+    },
+    "form": {
+      "title": "Book a table",
+      "action": "https://example.com/book",
+      "fields": [
+        { "name": "name", "label": "Name", "type": "text" },
+        { "name": "phone", "label": "Phone", "type": "tel" },
+        { "name": "date", "label": "Date", "type": "date" },
+        { "name": "people", "label": "People", "type": "select", "options": ["2 people", "3 or 4 people", "5 or 6 people", "7 or 8 people"] }
+      ],
+      "button": "Book a table",
+      "note": "We confirm by message on the same day."
+    },
+    "faq": {
+      "title": "Before you come",
+      "items": [
+        { "q": "Do I need to book?", "a": "On Friday and Saturday, yes. On other days there is usually a table before eight." },
+        { "q": "Is there anything for children?", "a": "Half portions of any dish at half the price, and high chairs." },
+        { "q": "Can I bring my own wine?", "a": "Yes, one bottle per table. We charge $12 for opening it." }
+      ]
+    },
+    "footer": { "note": "Mirabel is a fictional restaurant used as sample content.", "links": [{ "label": "Privacy", "href": "https://example.com/privacy" }] }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "layout": "place",
+  "look": "Neighborhood kitchen: awning stripes that slide, a scalloped edge, checkered bands and the menu printed on one large card",
+  "best_for": "Restaurants, pizzerias, bakeries, ice cream shops, delis",
+  "colors": {
+    "primary": "#1F6A48",
+    "secondary": "#F0604A",
+    "tertiary": "#F6F8EA"
+  },
+  "fonts": [
+    "young-serif",
+    "figtree"
+  ],
+  "background": "stripes"
+}

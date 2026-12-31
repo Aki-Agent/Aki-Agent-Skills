@@ -1,6 +1,6 @@
 ---
 name: landing-pages
-description: Builds landing pages, admin panels and login screens as Next.js projects with a static export (the finished site is a folder that works on any hosting) from twenty-eight premade templates in six layouts - software signup, service lead form, single product sale, event registration, admin panel with several screens, and access (sign in, sign up, recovery, code) - using a JSON file with the user's texts, images and three brand colors. Ships reusable React components and a visual library in the brand colors - twelve moving backgrounds, section dividers, ornaments, illustrations, rotating seals and tickers - and panel blocks such as sortable tables, charts, boards, calendars, inboxes and settings forms, with light and dark themes. Includes design, motion and copy rules, content checks that reject sample text, dead links and missing data, and a browser check that measures overflow, overlap, contrast over moving backgrounds, touch targets and headings at phone, tablet and desktop width. Use when a user wants a landing page, sales page, product page, one-page site, signup or lead page, campaign page, an event, course or webinar page, a dashboard, back office or admin panel interface, or a login or signup screen, or wants to redesign one.
+description: Builds landing pages, admin panels and login screens as Next.js projects with a static export (the finished site is a folder that works on any hosting) from forty premade templates in ten layouts - software signup, service lead form, single product sale, event registration, portfolio, launch waitlist, restaurant or hotel booking, donation campaign, admin panel with several screens, and access (sign in, sign up, recovery, code) - using a JSON file with the user's texts, images and three brand colors. Ships reusable React components and a visual library in the brand colors - eighteen moving backgrounds, scroll entrances, animated titles, counters, countdowns, sliding rows, stacked cards, section dividers, ornaments and illustrations - and panel blocks such as sortable tables, charts, boards, calendars, inboxes and settings forms, with light and dark themes. Includes design, motion and copy rules, content checks that reject sample text, dead links and missing data, and a browser check that measures overflow, overlap, contrast over moving backgrounds, touch targets and headings at phone, tablet and desktop width. Use when a user wants a landing page, sales page, product page, one-page site, signup or lead page, campaign page, an event, course or webinar page, a portfolio, a coming-soon page, a restaurant or hotel page, a donation page, a dashboard, back office or admin panel interface, or a login or signup screen, or wants to redesign one.
 ---
 
 # Landing Pages, Admin Panels and Login Screens (experimental)
@@ -62,7 +62,7 @@ Follow them in order. Do not skip step 6.
 | `public/img/` | Images of the page | Always |
 | `templates/<name>/` | Structure (`index.jsx`) and style (`style.css`) of the page | Only for a change that the content file cannot do |
 | `components/ui.jsx` | Navigation, buttons, prices, questions, form, footer | Rarely |
-| `components/visuals.jsx` | Backgrounds, dividers, ornaments, scenes, seal, ticker | To add a drawing |
+| `components/visuals.jsx` | Backgrounds, entrances, dividers, ornaments, scenes, seal, ticker | To add a drawing |
 | `components/app.jsx`, `components/app-client.jsx` | Blocks, menu and forms of panels and login screens | To connect the data, or to add a block |
 | `lib/`, `styles/`, `app/`, `next.config.mjs` | Color engine, shared styles, route, static export | No |
 
@@ -76,6 +76,10 @@ Limits of a static export: no server actions, API routes, redirects, headers or 
 | `service` | Call, message or form | hero, trust, services, how, about, reviews, faq, contact + form |
 | `product` | Buy one product | hero, benefits, story, details, gallery, reviews, offer, faq |
 | `event` | Register before a date | hero, about, speakers, agenda, tickets, venue, faq |
+| `portfolio` | Show the work and get an inquiry | hero, work, services, about, clients, quote, contact + form |
+| `launch` | Leave an email before the opening | hero + form, opens (countdown), peek, perks, steps, maker, faq, final |
+| `place` | Book a table or a room, or come | hero, menu, about, gallery, reviews, visit (hours, address) + form, faq |
+| `cause` | Donate, sign or volunteer | hero, goal, why, give, use, stories, help, faq, final |
 | `admin` | See how the business is doing and work on its records | user, notices, views made of blocks |
 | `access` | Enter, create an account or recover it | side message, views with a form or a message |
 
@@ -85,8 +89,12 @@ Which one, when it is not obvious:
 |---|---|
 | Online course with a start date | `event` |
 | Course or e-book sold at any time | `product` |
-| Restaurant, hotel, gym | `service`, with the form as a reservation |
-| Agency, freelancer, consultant | `service` |
+| Restaurant, cafe, hotel, spa | `place`. The menu can also list rooms or treatments with their prices |
+| Gym, clinic, repair shop | `service` |
+| Designer, photographer, architect, agency with projects to show | `portfolio` |
+| Consultant or agency without pictures of its work | `service` |
+| App, shop, book or product that is not on sale yet | `launch` |
+| Petition, volunteers, scholarship fund | `cause`, with the form or payment page of the user in the buttons |
 | Mobile app | `software`, with the store link in the buttons |
 | Customer area, internal tool, reports | `admin` |
 | Invitation, expired link, "check your email" | `access`, as a view with `"kind": "message"` |
@@ -106,6 +114,15 @@ Which one, when it is not obvious:
 | `tide` | product | Calm water: layered waves, light wide letters, round windows | Skin care, wellness, perfume, bedding, tea | `waves` | `#0F5C6E` / `#F2B8A0` / `#EFF7F6` |
 | `headliner` | event | Concert poster: stage lights, full-width letters, bands of moving words | Concerts, festivals, sport, premieres | `beams` | `#FF4D8D` / `#D6FF3F` / `#130F1E` |
 | `fiesta` | event | Paper cuts and confetti, zigzag edges, tickets with a stub | Community days, family events, fairs, anniversaries | `confetti` | `#0A7F5A` / `#FF8A3D` / `#FFFBF2` |
+| `reel` | portfolio | Dark screening room: a strip of film that never stops, pictures as wide as the screen | Film, video, music and event photography, sound studios | `bars` | `#FFB59B` / `#8ED1C4` / `#21121A` |
+| `deck` | portfolio | Colored cards: each project covers the previous one as you scroll | Illustrators, product and brand designers, small agencies | `bubbles` | `#2C2A72` / `#FF8FC0` / `#EDF3DC` |
+| `liftoff` | launch | Night before the opening: stars, a glowing horizon, a countdown in large figures | Apps, devices, games, shops with a fixed date | `stars` | `#FFD27A` / `#7FB2FF` / `#0D1A30` |
+| `teaser` | launch | Street poster: one acid color, huge wide letters, halftone dots that breathe | Streetwear, drinks, music, limited editions | `halftone` | `#D4F23A` / `#4B1D6B` / `#FFFFFF` |
+| `trattoria` | place | Neighborhood kitchen: awning stripes that slide, scalloped edge, menu on one large card | Restaurants, pizzerias, bakeries, ice cream shops | `stripes` | `#1F6A48` / `#F0604A` / `#F6F8EA` |
+| `lantern` | place | Dim dining room: a glowing round window, large italic serif | Fine dining, wine and cocktail bars, small hotels | `aurora` | `#EFA860` / `#C2604F` / `#15221E` |
+| `terrace` | place | Morning by the sea: three tall arches that move at different speeds | Cafes, beach bars, guest houses, spas | `waves` | `#BE4B2C` / `#F6C95F` / `#EAF2FB` |
+| `beacon` | cause | Campaign poster: rings that spread, condensed capitals, figures that count up | Urgent campaigns, petitions, health, rights | `pulse` | `#C9184A` / `#FFDD57` / `#FFFFFF` |
+| `grove` | cause | Garden in the wind: falling petals, a picture inside a leaf, soft panels | Environment, animals, childhood, care projects | `petals` | `#2B7350` / `#F5A3B7` / `#F4FAF0` |
 
 **Restrained**, still unless you turn on a background:
 
@@ -123,6 +140,9 @@ Which one, when it is not obvious:
 | `lineup` | event | Programme poster, very large date, ruled session list | Conferences, meetups, festivals | `#2D22A6` / `#FF8266` / `#F4F4FA` |
 | `evening` | event | Dark invitation, date inside a moon, programme set like a menu | Dinners, concerts, tastings, galas | `#F2A98F` / `#A98BE8` / `#1E1528` |
 | `campus` | event | Registration card that stays beside the text | Workshops, courses, webinars, open days | `#0B62A8` / `#FFCE4B` / `#FFFFFF` |
+| `folio` | portfolio | Printed index: very large high-contrast serif, projects as ruled rows that open their picture while you scroll | Architects, writers, photographers, quiet studios | `#23443B` / `#D9583B` / `#F2F4F1` |
+| `letterbox` | launch | A letter that just arrived: airmail edge, a turning postmark, pinned snapshots | Books, newsletters, crafts, brands where a person speaks | `#B23A2E` / `#2F5C9E` / `#EDF2F6` |
+| `gazette` | cause | Front page of a newspaper: masthead, columns with thin rules, a coupon to cut out | Reports, heritage, libraries, causes that need explaining | `#8E1F2B` / `#E9CF9A` / `#F5F6F4` |
 
 **Admin panels**, with light and dark themes. The colors are the starting theme:
 
@@ -151,13 +171,13 @@ node scripts/build.js --project landing-output --use terrain
 node scripts/build.js --gallery signal,orbit,mosaic --out landing-gallery
 ```
 
-`--use` keeps the colors of the user and replaces them only if they were still the defaults of the previous template. `--gallery` builds the sample page of each template in one project, to compare them; `all` builds the twenty-eight.
+`--use` keeps the colors of the user and replaces them only if they were still the defaults of the previous template. `--gallery` builds the sample page of each template in one project, to compare them; `all` builds the forty.
 
 ## Backgrounds and components
 
-`visuals.background` changes the background of the first screen in any template: `aurora`, `grid`, `dots`, `rays`, `beams`, `pulse`, `waves`, `threads`, `orbits`, `contours`, `tiles`, `confetti` or `none`. They take the brand colors, and their strength is limited so that the text on top stays readable.
+`visuals.background` changes the background of the first screen in any template: `aurora`, `grid`, `dots`, `rays`, `beams`, `pulse`, `waves`, `threads`, `orbits`, `contours`, `tiles`, `confetti`, `stars`, `bubbles`, `petals`, `halftone`, `bars`, `stripes` or `none`. They take the brand colors, and their strength is limited so that the text on top stays readable.
 
-[design.md](design.md) section 10 says which background fits which subject and how much motion a page can hold. Its section "Components" lists every React component with its props. Use them before writing new markup.
+[design.md](design.md) section 10 says which background fits which subject and how much motion a page can hold. Its section "Components" lists every React component with its props. Use them before writing new markup. The movements of the content (entrances, titles by words, counters, countdown, sliding rows, stacked cards) are components too: do not write new keyframes for them.
 
 Visitors can stop the motion with the "Pause motion" button of the footer. If their system asks for reduced motion, nothing moves.
 
@@ -205,6 +225,12 @@ Order of a screen: what needs attention, then figures, then records. `"size"` ch
 
 **To connect real data**, replace the content of the block with a request from the browser: make a component with `'use client'` that asks the API in `useEffect` with `credentials: 'include'`, shows a loading and an error state, and passes the rows to `DataTable`, `Board` or `Inbox` of `components/app-client.jsx`. They receive everything by props.
 
+## Dates, figures and money
+
+- `opens.date` (`launch`) is a real moment with its time zone: `2031-03-14T09:00:00-03:00`. It feeds the countdown. Without a confirmed date delete `opens`. When the date passes the page shows `opens.after` in place of the countdown; build it again without `opens` when you can.
+- `goal.raised`, `goal.target` and `use.items[].percent` (`cause`) are numbers without quotes or symbols. The percentages add up to 100. The page does not update them: tell the user that somebody must edit the figure and build again.
+- The buttons of `give` open the payment page of the user. The page does not take payments.
+
 ## Ask the user
 
 | Always | Only if it applies |
@@ -213,6 +239,9 @@ Order of a screen: what needs attention, then figures, then records. `"size"` ch
 | Real prices, dates, phone, address | Photos and screenshots |
 | Brand colors and logo, or permission to choose | Reviews, customers and figures that can be published |
 | | Address of the page, and whether it goes in a subfolder |
+| | Launch: opening date with time and time zone |
+| | Restaurant or hotel: menu or rooms with prices, hours of each day, booking service |
+| | Cause: amount raised, target, use of the money, payment pages, permission of the people in the stories |
 | | Panel: who uses it, what they check first, which records they manage and with which columns and statuses |
 | | Login: ways to enter (password, company account, code) and the address of the server |
 
@@ -274,7 +303,9 @@ If your harness has an image generator, use it for backgrounds, still lifes or i
 | `missing_alt` | Describe the image, or `""` if it is only decorative |
 | `unknown_background` | Use a name of the list |
 | `unknown_view`, `unknown_block`, `unknown_column`, `bad_option` | A name that does not exist. The message lists the valid ones |
-| `chart_mismatch`, `bad_number`, `bad_date` | One value for each label; numbers without quotes; dates as 2026-03-14 |
+| `chart_mismatch`, `bad_number`, `bad_date` | One value for each label; numbers without quotes; dates as 2026-03-14, and `opens.date` with time and time zone |
+| `past_date` | The opening has already passed. Ask for the new date, or delete `opens` |
+| `bad_sum` | The percentages of `use` must add up to 100 |
 | `sample_data` (warning) | A screen still shows the sample records. Replace them, or tell the user that they are examples |
 | `password_in_content`, `insecure_action` | Delete the password from the file; send it only to `https://` |
 | `form_without_action` (warning) | The form does not send anything. Ask for the endpoint |
@@ -309,7 +340,8 @@ The checks measure; they do not know whether the page is good. Look at the scree
 
 - Experimental: tested on Windows with Edge. Not tested in the Linux sandbox.
 - Contrast over a moving background is measured at 0, 4 and 9 seconds of the animation, not at every instant.
-- The rising entrance of the blocks (`Reveal`) uses CSS scroll animations. Browsers without them show the blocks still.
+- `Reveal`, `Parallax`, `Trace` and `ReadBar` use CSS scroll animations. Browsers without them show everything in place, without movement.
+- The cards of `deck` stack only in windows of 900 px or more in width and 720 px in height. On phones they follow one another.
 - No cookie banner, analytics or form backend.
 - Panels and login screens have no server: no users, sessions, permissions, live data or saved changes.
 - The checks open every view in its starting theme, with menus and dialogs closed.
@@ -330,7 +362,7 @@ Measured on Windows with Edge:
 | `build.js --gallery workshop,orbit`, first time | exit 0 | 15.5 s to install packages + 5.2 s to build |
 | `check.js` on those two pages, 6 views | 0 errors, 0 warnings | 8.5 s |
 | `build.js --project`, packages already installed | exit 0 | 3 to 9 s |
-| `build.js --gallery all`, packages already installed | exit 0; per page, compressed: landing pages HTML 6 to 19 KB, CSS 7 to 8 KB, JavaScript 134 KB; panels and logins HTML 5 to 13 KB, CSS 13 KB, JavaScript 140 KB | 8.2 s |
-| `check.js`, the 28 samples with all their screens, 216 views | 0 errors, 0 warnings | 141 s |
-| `check.js`, 60 pages with minimum, medium and maximum content, images, other palettes and the 12 backgrounds, 180 views | 0 errors, 20 warnings (first screen texts at their maximum length) | 240 s |
+| `build.js --gallery all`, packages already installed | exit 0; per page, compressed: landing pages HTML 6 to 19 KB, CSS 9 to 10 KB, JavaScript 135 KB; panels and logins HTML 5 to 13 KB, CSS 14 to 15 KB, JavaScript 141 KB | 6.2 s |
+| `check.js`, the 40 samples with all their screens, 252 views | 0 errors, 0 warnings | 176 s |
+| `check.js`, 96 landing pages with minimum, medium and maximum content, images, other palettes and the 18 backgrounds, 288 views | 0 errors, 40 warnings (texts at their maximum length: tall titles, button below the first screen, long lines) | 383 s |
 | `check.js`, 32 panels and logins with minimum and maximum content, other palettes and the opposite theme, 468 views | 0 errors, 12 warnings (logins with every field at its maximum) | 258 s |

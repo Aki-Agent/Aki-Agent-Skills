@@ -1,0 +1,15 @@
+{
+  "layout": "portfolio",
+  "look": "Printed index: very large high-contrast serif, projects as ruled rows that open their picture while you scroll",
+  "best_for": "Architects, writers, photographers, studios with a quiet and precise voice",
+  "colors": {
+    "primary": "#23443B",
+    "secondary": "#D9583B",
+    "tertiary": "#F2F4F1"
+  },
+  "fonts": [
+    "bodoni-moda",
+    "manrope"
+  ],
+  "background": "none"
+}

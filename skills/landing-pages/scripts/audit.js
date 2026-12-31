@@ -27,7 +27,7 @@
     const g = document.createRange(); g.selectNodeContents(n);
     const r = [...g.getClientRects()].filter(q => q.width > 1);
     // A wide table scrolls inside its block: the part that is not in view is not on the page yet.
-    const roll = el.closest('[data-scroll]'); if (roll && r.some(q => q.right > roll.getBoundingClientRect().right + 1)) continue;
+    const roll = el.closest('[data-scroll]'); if (roll && r.some(q => q.right > roll.getBoundingClientRect().right + 1 || q.left < roll.getBoundingClientRect().left - 1)) continue;
     if (r.length) texts.push({ el, q: r, r: { l: Math.min(...r.map(q => q.left)), t: Math.min(...r.map(q => q.top)), R: Math.max(...r.map(q => q.right)), b: Math.max(...r.map(q => q.bottom)) }, lines: new Set(r.map(q => Math.round(q.top))).size, n: n.data.trim().length });
   }
 
@@ -43,6 +43,7 @@
   for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
     const a = texts[i], b = texts[j];
     if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
+    const title = a.el.closest('[data-words]'); if (title && title === b.el.closest('[data-words]')) continue; // words of one title
     const x = Math.min(a.r.R, b.r.R) - Math.max(a.r.l, b.r.l), y = Math.min(a.r.b, b.r.b) - Math.max(a.r.t, b.r.t);
     if (x > 4 && y > 8 && !(a.el.closest('.nav') && getComputedStyle(a.el.closest('.nav')).position === 'sticky')) add('error', 'overlap', a.el, `Overlaps ${name(b.el)} by ${Math.round(x)} x ${Math.round(y)} px`);
   }

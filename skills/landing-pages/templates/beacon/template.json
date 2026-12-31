@@ -1,0 +1,15 @@
+{
+  "layout": "cause",
+  "look": "Campaign poster: a signal that spreads in rings, full-width condensed capitals and figures that count up",
+  "best_for": "Urgent campaigns, petitions, health, rights, emergencies",
+  "colors": {
+    "primary": "#C9184A",
+    "secondary": "#FFDD57",
+    "tertiary": "#FFFFFF"
+  },
+  "fonts": [
+    "big-shoulders",
+    "manrope"
+  ],
+  "background": "pulse"
+}

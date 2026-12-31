@@ -1,0 +1,15 @@
+{
+  "layout": "launch",
+  "look": "Street poster: one acid color, huge wide letters, halftone dots that breathe and a box that leans when you point at it",
+  "best_for": "Streetwear, drinks, music, collaborations and limited editions",
+  "colors": {
+    "primary": "#D4F23A",
+    "secondary": "#4B1D6B",
+    "tertiary": "#FFFFFF"
+  },
+  "fonts": [
+    "archivo",
+    "manrope"
+  ],
+  "background": "halftone"
+}

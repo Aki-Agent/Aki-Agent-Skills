@@ -1,0 +1,15 @@
+{
+  "layout": "launch",
+  "look": "Night before the opening: stars, a glowing horizon and a countdown in large monospaced figures",
+  "best_for": "Apps, devices, games and shops with a fixed opening date",
+  "colors": {
+    "primary": "#FFD27A",
+    "secondary": "#7FB2FF",
+    "tertiary": "#0D1A30"
+  },
+  "fonts": [
+    "martian-mono",
+    "figtree"
+  ],
+  "background": "stars"
+}

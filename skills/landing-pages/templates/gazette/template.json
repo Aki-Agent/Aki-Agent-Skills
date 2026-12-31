@@ -1,0 +1,15 @@
+{
+  "layout": "cause",
+  "look": "Front page of a newspaper: masthead, columns with thin rules, a big drop cap and a coupon to cut out",
+  "best_for": "Reports, investigations, heritage, libraries, causes that need to be explained",
+  "colors": {
+    "primary": "#8E1F2B",
+    "secondary": "#E9CF9A",
+    "tertiary": "#F5F6F4"
+  },
+  "fonts": [
+    "bodoni-moda",
+    "manrope"
+  ],
+  "background": "none"
+}
